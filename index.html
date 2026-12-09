@@ -1123,7 +1123,7 @@ body {
 // ==============================================================
 // KONFIGURASI PENTING (Kode JS tidak ada yang diubah fungsinya)
 // ==============================================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxyRaEfctSRvyDHvJ77UzHILI2LkO2rgTCANsnK2bm_R10eXX_dd6p00FBtY6Rjl24v/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMmZs6YSsYkmRG4pBUjxqC5U6withzwknqsJM-XLnXOSmM94zw8Lw3CHcL07okbcCMsg/exec";
 const PASSWORD_ADMIN = "admin123";
 const PASSWORD_WARGA = "TPS";
 
@@ -2130,6 +2130,9 @@ async function kirimPesanAiAgent() {
     tambahBubbleAi(res.balasan || "Tidak ada respons dari asisten.", 'bot');
 
     if (res.draftKas) {
+      if (!sudahLogin) {
+        tambahBubbleAi("Draf transaksi terdeteksi, namun silakan buka tab Admin dan masukkan password admin dulu sebelum menyimpan ke buku kas.", 'bot');
+      }
       tampilkanDraftKasAi(res.draftKas);
     } else {
       batalDraftKasAi();
