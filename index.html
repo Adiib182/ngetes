@@ -486,15 +486,23 @@ body {
   position: fixed;
   right: 20px;
   bottom: 20px;
+  left: auto !important;
+  width: auto !important;
+  max-width: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   z-index: 1050;
   background: var(--brand);
   color: #ffffff;
   border: none;
   border-radius: 999px;
-  padding: 11px 16px;
+  padding: 10px 16px;
   font-size: 13px;
   font-weight: 700;
-  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.25);
   cursor: pointer;
 }
 
@@ -702,10 +710,29 @@ body {
     </div>
 
     <div id="aiDraftKasBox" class="p-2 border-top bg-light hidden" style="font-size:12px;">
-      <div class="fw-bold text-primary mb-1">Draf Pencatatan Kas Admin</div>
-      <div id="aiDraftKasDetail" class="text-dark mb-2"></div>
+      <div class="fw-bold text-primary mb-1">Draf Pencatatan Kas (Cek &amp; Edit Dulu)</div>
+      <div class="row g-1 mb-1">
+        <div class="col-6">
+          <select id="aiDraftJenis" class="form-select form-select-sm" onchange="isiOpsiKategoriDraftAi()">
+            <option value="Keluar">Keluar</option>
+            <option value="Masuk">Masuk</option>
+          </select>
+        </div>
+        <div class="col-6">
+          <input type="date" id="aiDraftTanggal" class="form-control form-control-sm">
+        </div>
+      </div>
+      <div class="row g-1 mb-1">
+        <div class="col-6">
+          <select id="aiDraftKategori" class="form-select form-select-sm"></select>
+        </div>
+        <div class="col-6">
+          <input type="text" id="aiDraftNominal" class="form-control form-control-sm" placeholder="Nominal" onkeyup="formatRibuan(this)">
+        </div>
+      </div>
+      <input type="text" id="aiDraftKeterangan" class="form-control form-control-sm mb-2" placeholder="Keterangan">
       <div class="d-flex gap-2">
-        <button type="button" class="btn btn-sm btn-success fw-bold" id="btnSimpanDraftAi" onclick="simpanDraftKasDariAi()">Simpan ke Kas</button>
+        <button type="button" class="btn btn-sm btn-success fw-bold flex-grow-1" id="btnSimpanDraftAi" onclick="simpanDraftKasDariAi()">Simpan ke Buku Kas</button>
         <button type="button" class="btn btn-sm btn-outline-secondary" onclick="batalDraftKasAi()">Batal</button>
       </div>
     </div>
@@ -2019,27 +2046,63 @@ function tambahBubbleAi(teks, tipe) {
   box.scrollTop = box.scrollHeight;
 }
 
+function isiOpsiKategoriDraftAi(pilihanTerpilih) {
+  const jenis = document.getElementById('aiDraftJenis')?.value || 'Keluar';
+  const sel = document.getElementById('aiDraftKategori');
+  if (!sel) return;
+  sel.innerHTML = '';
+  const daftar = jenis === 'Masuk'
+    ? ["Donasi / Sukarela", "Sewa Lapangan / Fasilitas", "Dana Sponsor", "Bunga Bank / Kas RT", "Pemasukan Lain-lain"]
+    : ["Keamanan / Satpam", "Kebersihan / Sampah", "Perbaikan / Maintenance", "Sosial / Kegiatan Warga", "Pengeluaran Lain-lain"];
+  daftar.forEach(item => {
+    const opt = new Option(item, item);
+    if (pilihanTerpilih && pilihanTerpilih === item) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+function tampilkanDraftKasAi(draft) {
+  draftKasAiAktif = draft;
+  document.getElementById('aiDraftJenis').value = draft.jenis || 'Keluar';
+  document.getElementById('aiDraftTanggal').value = draft.tanggal || new Date().toISOString().slice(0, 10);
+  isiOpsiKategoriDraftAi(draft.kategori);
+  const nom = Number(draft.nominal || 0);
+  document.getElementById('aiDraftNominal').value = nom > 0 ? nom.toLocaleString('id-ID') : '';
+  document.getElementById('aiDraftKeterangan').value = draft.keterangan || '';
+  document.getElementById('aiDraftKasBox')?.classList.remove('hidden');
+}
+
 function batalDraftKasAi() {
   draftKasAiAktif = null;
   document.getElementById('aiDraftKasBox')?.classList.add('hidden');
-  document.getElementById('aiDraftKasDetail').innerText = '';
 }
 
 async function simpanDraftKasDariAi() {
   if (!sudahLogin) {
-    alert("Aksi simpan kas hanya untuk Admin yang sudah login.");
+    alert("Masuk ke menu Admin dulu agar AI bisa menyimpan transaksi ke buku kas.");
     return;
   }
-  if (!draftKasAiAktif) return;
+  const jenis = document.getElementById('aiDraftJenis').value;
+  const tanggal = document.getElementById('aiDraftTanggal').value;
+  const kategori = document.getElementById('aiDraftKategori').value;
+  const nominal = document.getElementById('aiDraftNominal').value.replace(/[^0-9]/g, '');
+  const keterangan = document.getElementById('aiDraftKeterangan').value.trim();
+
+  if (!tanggal || !kategori || !nominal || Number(nominal) <= 0 || !keterangan) {
+    alert("Lengkapi tanggal, kategori, nominal, dan keterangan draf terlebih dahulu.");
+    return;
+  }
+
   const btn = document.getElementById('btnSimpanDraftAi');
   btn.disabled = true;
   try {
-    const respon = await apiPost('simpanTransaksiKasAdmin', { data: draftKasAiAktif });
-    tambahBubbleAi(typeof respon === 'string' ? respon : "Draf transaksi berhasil diproses.", 'bot');
+    const payloadKas = { jenis, tanggal, kategori, nominal, keterangan };
+    const respon = await apiPost('simpanTransaksiKasAdmin', { data: payloadKas });
+    tambahBubbleAi(typeof respon === 'string' ? respon : "Transaksi berhasil disimpan ke buku kas.", 'bot');
     batalDraftKasAi();
     if (document.getElementById('filterTahun')) muatDashboard();
   } catch (e) {
-    tambahBubbleAi("Gagal menyimpan draf transaksi kas.", 'bot');
+    tambahBubbleAi("Gagal menyimpan transaksi ke buku kas.", 'bot');
   }
   btn.disabled = false;
 }
@@ -2066,11 +2129,8 @@ async function kirimPesanAiAgent() {
 
     tambahBubbleAi(res.balasan || "Tidak ada respons dari asisten.", 'bot');
 
-    if (res.draftKas && sudahLogin) {
-      draftKasAiAktif = res.draftKas;
-      document.getElementById('aiDraftKasDetail').innerText =
-        `${res.draftKas.jenis} | ${res.draftKas.tanggal} | Rp ${Number(res.draftKas.nominal || 0).toLocaleString('id-ID')} | ${res.draftKas.keterangan}`;
-      document.getElementById('aiDraftKasBox')?.classList.remove('hidden');
+    if (res.draftKas) {
+      tampilkanDraftKasAi(res.draftKas);
     } else {
       batalDraftKasAi();
     }
