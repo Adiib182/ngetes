@@ -669,21 +669,7 @@ body {
               </div>
             </div>
           </div>
-        </div>
-        <div class="row g-2 mt-2">
-          <div class="col-6">
-            <div class="finance-card bg-white h-100" style="border: 1px solid #cbd5e1; padding: 10px;">
-              <span class="text-muted fw-bold d-block mb-1" style="font-size: 10px; text-transform: uppercase;">Sudah Dihuni</span>
-              <h6 class="text-primary m-0 fw-bold" id="totalHuniDashboard">0 Warga</h6>
-            </div>
-          </div>
-          <div class="col-6">
-            <div class="finance-card bg-white h-100" style="border: 1px solid #cbd5e1; padding: 10px;">
-              <span class="text-muted fw-bold d-block mb-1" style="font-size: 10px; text-transform: uppercase;">Belum Dihuni</span>
-              <h6 class="text-secondary m-0 fw-bold" id="totalBelumHuniDashboard">0 Warga</h6>
-            </div>
-          </div>
-        </div>
+        </div>     
         <div class="mb-4 mt-3" style="position: relative; height:220px; width:100%"><canvas id="chartIuran"></canvas></div>
         <div class="border-top pt-3 mt-3">
           <div class="mb-3">
@@ -1247,7 +1233,7 @@ function tampilkanTabelMasuk() {
   const start = (pageMasuk - 1) * LIMIT_PER_PAGE; const end = start + LIMIT_PER_PAGE;
   const dataTampil = sumberMasuk.slice(start, end);
   dataTampil.forEach(i => tbody.insertAdjacentHTML('beforeend', `<tr><td>${i.tanggal}</td><td><span class="badge badge-masuk-tag">${i.kategori}</span></td><td class="fw-bold text-success">Rp ${i.nominal.toLocaleString('id-ID')}</td><td class="text-muted text-wrap">${i.keterangan}</td></tr>`));
-  renderPaginasi('paginasiMasuk', dataMasukGlobal.length, pageMasuk, 'ubahHalamanMasuk');
+  renderPaginasi('paginasiMasuk', sumberMasuk.length, pageMasuk, 'ubahHalamanMasuk');
 }
 
 function tampilkanTabelKeluar() {
@@ -1261,7 +1247,7 @@ function tampilkanTabelKeluar() {
   const start = (pageKeluar - 1) * LIMIT_PER_PAGE; const end = start + LIMIT_PER_PAGE;
   const dataTampil = sumberKeluar.slice(start, end);
   dataTampil.forEach(i => tbody.insertAdjacentHTML('beforeend', `<tr><td>${i.tanggal}</td><td><span class="badge badge-keluar-tag">${i.kategori}</span></td><td class="fw-bold text-danger">Rp ${i.nominal.toLocaleString('id-ID')}</td><td class="text-muted text-wrap">${i.keterangan}</td></tr>`));
-  renderPaginasi('paginasiKeluar', dataKeluarGlobal.length, pageKeluar, 'ubahHalamanKeluar');
+  renderPaginasi('paginasiKeluar', sumberKeluar.length, pageKeluar, 'ubahHalamanKeluar');
 }
 
 document.getElementById('formPengeluaran').addEventListener('submit', async function(e) {
