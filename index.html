@@ -737,6 +737,15 @@ body {
       </div>
     </div>
 
+    <div id="aiDraftAksiBox" class="p-2 border-top bg-warning-subtle hidden" style="font-size:12px;">
+      <div class="fw-bold text-dark mb-1" id="aiDraftAksiJudul">Konfirmasi Aksi Data Admin</div>
+      <div id="aiDraftAksiDetail" class="text-dark mb-2" style="white-space:pre-line;"></div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-primary fw-bold flex-grow-1" id="btnEksekusiAksiAi" onclick="eksekusiDraftAksiAi()">Jalankan Aksi</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="batalDraftAksiAi()">Batal</button>
+      </div>
+    </div>
+
     <div class="ai-input-bar">
       <input type="text" id="inputPesanAi" class="form-control form-control-sm" placeholder="Ketik perintah atau tanya..." onkeypress="if(event.key==='Enter') kirimPesanAiAgent()">
       <button type="button" class="btn btn-sm btn-primary fw-bold px-3" id="btnKirimAi" onclick="kirimPesanAiAgent()">Kirim</button>
@@ -2099,6 +2108,60 @@ function batalDraftKasAi() {
   document.getElementById('aiDraftKasBox')?.classList.add('hidden');
 }
 
+let draftAksiAiAktif = null;
+
+function tampilkanDraftAksiAi(tipe, payload) {
+  draftAksiAiAktif = { tipe, ...payload };
+  const box = document.getElementById('aiDraftAksiBox');
+  const judul = document.getElementById('aiDraftAksiJudul');
+  const detail = document.getElementById('aiDraftAksiDetail');
+  const btn = document.getElementById('btnEksekusiAksiAi');
+  if (!box || !judul || !detail || !btn) return;
+
+  if (tipe === 'edit') {
+    judul.innerText = 'Konfirmasi Edit Data Kas';
+    detail.innerText = `Sheet: ${payload.namaSheet} | Baris: ${payload.rowId}\nData Baru: ${payload.dataBaru.join(' | ')}`;
+    btn.className = 'btn btn-sm btn-primary fw-bold flex-grow-1';
+    btn.innerText = 'Simpan Perubahan';
+  } else {
+    judul.innerText = 'Konfirmasi Hapus Data Kas';
+    detail.innerText = `Sheet: ${payload.namaSheet} | Baris: ${payload.rowId}\n${payload.ringkasan || 'Baris data terpilih akan dihapus.'}`;
+    btn.className = 'btn btn-sm btn-danger fw-bold flex-grow-1';
+    btn.innerText = 'Hapus Baris';
+  }
+  box.classList.remove('hidden');
+}
+
+function batalDraftAksiAi() {
+  draftAksiAiAktif = null;
+  document.getElementById('aiDraftAksiBox')?.classList.add('hidden');
+}
+
+async function eksekusiDraftAksiAi() {
+  if (!sudahLogin) {
+    alert("Aksi edit/hapus data hanya untuk Admin yang sudah login.");
+    return;
+  }
+  if (!draftAksiAiAktif) return;
+  if (draftAksiAiAktif.tipe === 'hapus' && !confirm(`Yakin hapus data di ${draftAksiAiAktif.namaSheet} baris ke-${draftAksiAiAktif.rowId}?`)) {
+    return;
+  }
+
+  const btn = document.getElementById('btnEksekusiAksiAi');
+  btn.disabled = true;
+  try {
+    const res = await apiPost('eksekusiAksiAiAdmin', { aksi: draftAksiAiAktif });
+    const pesanHasil = typeof res === 'string' ? res : (res.pesan || "Aksi selesai diproses.");
+    tambahBubbleAi(pesanHasil, 'bot');
+    batalDraftAksiAi();
+    if (document.getElementById('filterTahun')) muatDashboard();
+    if (!document.getElementById('subKelola')?.classList.contains('hidden')) muatTabelKelola();
+  } catch (e) {
+    tambahBubbleAi("Gagal menjalankan aksi edit/hapus data.", 'bot');
+  }
+  btn.disabled = false;
+}
+
 async function simpanDraftKasDariAi() {
   if (!sudahLogin) {
     alert("Masuk ke menu Admin dulu agar AI bisa menyimpan transaksi ke buku kas.");
@@ -2151,13 +2214,18 @@ async function kirimPesanAiAgent() {
 
     tambahBubbleAi(res.balasan || "Tidak ada respons dari asisten.", 'bot');
 
+    batalDraftKasAi();
+    batalDraftAksiAi();
+
     if (res.draftKas) {
       if (!sudahLogin) {
         tambahBubbleAi("Draf transaksi terdeteksi, namun silakan buka tab Admin dan masukkan password admin dulu sebelum menyimpan ke buku kas.", 'bot');
       }
       tampilkanDraftKasAi(res.draftKas);
-    } else {
-      batalDraftKasAi();
+    } else if (res.draftEdit && sudahLogin) {
+      tampilkanDraftAksiAi('edit', res.draftEdit);
+    } else if (res.draftHapus && sudahLogin) {
+      tampilkanDraftAksiAi('hapus', res.draftHapus);
     }
   } catch (e) {
     tambahBubbleAi("Terjadi kesalahan saat menghubungi server AI Agent.", 'bot');
