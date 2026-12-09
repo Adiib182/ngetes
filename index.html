@@ -2034,16 +2034,14 @@ function updateLabelModeAiAgent() {
     if (chips) {
       chips.innerHTML = `
         <button type="button" onclick="kirimPromptCepatAi('Ringkas kas periode ini')">Ringkas Kas</button>
-        <button type="button" onclick="kirimPromptCepatAi('Siapa saja warga yang tunggakannya paling banyak?')">Rekap Tunggakan</button>
-        <button type="button" onclick="kirimPromptCepatAi('Buatkan draf pesan WA penagihan yang sopan')">Draf WA Tagih</button>
-        <button type="button" onclick="kirimPromptCepatAi('Catat keluar 150rb ket: belanja operasional pos')">Draf Catat Kas</button>
+        <button type="button" onclick="kirimPromptCepatAi('Siapa saja warga yang tunggakannya paling banyak?')">Rekap Tunggakan</button>        
       `;
     }
   } else {
     lbl.innerText = "Asisten AI · Mode Warga & Info";
     if (chips) {
       chips.innerHTML = `
-        <button type="button" onclick="kirimPromptCepatAi('Cek status pembayaran blok A1')">Cek Blok</button>
+        <button type="button" onclick="kirimPromptCepatAi('Cek status pembayaran blok?')">Cek Blok</button>
         <button type="button" onclick="kirimPromptCepatAi('Bagaimana cara kirim konfirmasi pembayaran iuran?')">Cara Bayar</button>
         <button type="button" onclick="kirimPromptCepatAi('Di mana melihat jadwal shift security dan kontak pos?')">Info Security</button>
       `;
