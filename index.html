@@ -480,6 +480,119 @@ body {
   .command-header-wrap { padding: 0 12px; margin: 12px auto 14px auto; }
   .app-wrapper { padding: 0 12px 28px 12px; }
 }
+
+/* AI AGENT DRAWER (FOKUS ADMIN + BANTU WARGA) */
+.ai-fab-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 1050;
+  background: var(--brand);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+  cursor: pointer;
+}
+
+.ai-fab-btn:hover { background: #1d4ed8; }
+
+.ai-panel-drawer {
+  position: fixed;
+  right: 20px;
+  bottom: 72px;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  max-height: 74vh;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  z-index: 1050;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ai-panel-header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-quick-chips {
+  display: flex;
+  gap: 6px;
+  padding: 8px 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+}
+
+.ai-quick-chips button {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.ai-quick-chips button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.ai-messages-box {
+  padding: 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #f8fafc;
+}
+
+.ai-msg-user {
+  align-self: flex-end;
+  background: var(--brand);
+  color: #ffffff;
+  padding: 8px 12px;
+  border-radius: 12px 12px 2px 12px;
+  font-size: 12.5px;
+  max-width: 85%;
+  white-space: pre-line;
+}
+
+.ai-msg-bot {
+  align-self: flex-start;
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  color: var(--ink-primary);
+  padding: 9px 12px;
+  border-radius: 12px 12px 12px 2px;
+  font-size: 12.5px;
+  max-width: 90%;
+  white-space: pre-line;
+}
+
+.ai-input-bar {
+  padding: 10px 12px;
+  border-top: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  gap: 6px;
+}
 </style>
 </head>
 <body>
@@ -565,6 +678,43 @@ body {
         </ul>
       </div>
     </div>
+
+    <!-- ASISTEN AI AGENT (FOKUS ADMIN + BANTU WARGA) -->
+  <button type="button" class="ai-fab-btn" id="btnBukaAiAgent" onclick="toggleAiAgentDrawer()">Asisten AI</button>
+
+  <div id="aiAgentDrawer" class="ai-panel-drawer hidden">
+    <div class="ai-panel-header">
+      <div>
+        <div class="fw-bold small text-dark" id="aiModeLabel">Asisten AI · Mode Warga</div>
+        <div class="text-muted" style="font-size:11px;">Ringkas kas, cek tunggakan &amp; bantu admin</div>
+      </div>
+      <button type="button" class="btn-close btn-sm" onclick="toggleAiAgentDrawer()"></button>
+    </div>
+
+    <div class="ai-quick-chips" id="aiQuickChips">
+      <button type="button" onclick="kirimPromptCepatAi('Ringkas kas periode ini')">Ringkas Kas</button>
+      <button type="button" onclick="kirimPromptCepatAi('Siapa saja yang menunggak?')">Cek Tunggakan</button>
+      <button type="button" onclick="kirimPromptCepatAi('Buatkan draf pesan WA penagihan yang sopan')">Draf WA Tagih</button>
+    </div>
+
+    <div id="aiMessagesBox" class="ai-messages-box">
+      <div class="ai-msg-bot">Halo! Ketik perintah atau pertanyaan. Untuk admin, saya bisa bantu rekap tunggakan, ringkas kas, dan menyiapkan draf pencatatan kas. Untuk warga, saya bisa bantu cek status blok.</div>
+    </div>
+
+    <div id="aiDraftKasBox" class="p-2 border-top bg-light hidden" style="font-size:12px;">
+      <div class="fw-bold text-primary mb-1">Draf Pencatatan Kas Admin</div>
+      <div id="aiDraftKasDetail" class="text-dark mb-2"></div>
+      <div class="d-flex gap-2">
+        <button type="button" class="btn btn-sm btn-success fw-bold" id="btnSimpanDraftAi" onclick="simpanDraftKasDariAi()">Simpan ke Kas</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="batalDraftKasAi()">Batal</button>
+      </div>
+    </div>
+
+    <div class="ai-input-bar">
+      <input type="text" id="inputPesanAi" class="form-control form-control-sm" placeholder="Ketik perintah atau tanya..." onkeypress="if(event.key==='Enter') kirimPesanAiAgent()">
+      <button type="button" class="btn btn-sm btn-primary fw-bold px-3" id="btnKirimAi" onclick="kirimPesanAiAgent()">Kirim</button>
+    </div>
+  </div>
 
     <div class="col-lg-9 col-md-8">
       
@@ -1114,6 +1264,7 @@ function bukaHalaman(menu) {
     if (pass === PASSWORD_ADMIN) { sudahLogin = true;
     } else { alert("Password Salah!"); bukaHalaman('dashboard'); return;
     } }
+    updateLabelModeAiAgent();
     document.getElementById('halamanAdmin').classList.remove('hidden'); document.getElementById('tabAdmin').classList.add('active'); bukaSubAdmin('verifikasi');
   } else if (menu === 'security') {
     document.getElementById('halamanSecurity').classList.remove('hidden'); document.getElementById('tabSecurity').classList.add('active');
@@ -1833,6 +1984,103 @@ async function muatJadwalSecurity() {
     document.getElementById('loadingSecurity').innerText = "Terjadi kesalahan saat memuat jadwal.";
   }
 }
+
+let draftKasAiAktif = null;
+
+function updateLabelModeAiAgent() {
+  const lbl = document.getElementById('aiModeLabel');
+  if (!lbl) return;
+  lbl.innerText = sudahLogin ? "Asisten AI · Mode Admin (Prioritas)" : "Asisten AI · Mode Warga & Info";
+}
+
+function toggleAiAgentDrawer() {
+  updateLabelModeAiAgent();
+  const drawer = document.getElementById('aiAgentDrawer');
+  if (!drawer) return;
+  drawer.classList.toggle('hidden');
+  if (!drawer.classList.contains('hidden')) {
+    document.getElementById('inputPesanAi')?.focus();
+  }
+}
+
+function kirimPromptCepatAi(teks) {
+  const inp = document.getElementById('inputPesanAi');
+  if (inp) inp.value = teks;
+  kirimPesanAiAgent();
+}
+
+function tambahBubbleAi(teks, tipe) {
+  const box = document.getElementById('aiMessagesBox');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = tipe === 'user' ? 'ai-msg-user' : 'ai-msg-bot';
+  div.innerText = teks;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function batalDraftKasAi() {
+  draftKasAiAktif = null;
+  document.getElementById('aiDraftKasBox')?.classList.add('hidden');
+  document.getElementById('aiDraftKasDetail').innerText = '';
+}
+
+async function simpanDraftKasDariAi() {
+  if (!sudahLogin) {
+    alert("Aksi simpan kas hanya untuk Admin yang sudah login.");
+    return;
+  }
+  if (!draftKasAiAktif) return;
+  const btn = document.getElementById('btnSimpanDraftAi');
+  btn.disabled = true;
+  try {
+    const respon = await apiPost('simpanTransaksiKasAdmin', { data: draftKasAiAktif });
+    tambahBubbleAi(typeof respon === 'string' ? respon : "Draf transaksi berhasil diproses.", 'bot');
+    batalDraftKasAi();
+    if (document.getElementById('filterTahun')) muatDashboard();
+  } catch (e) {
+    tambahBubbleAi("Gagal menyimpan draf transaksi kas.", 'bot');
+  }
+  btn.disabled = false;
+}
+
+async function kirimPesanAiAgent() {
+  const inp = document.getElementById('inputPesanAi');
+  const btn = document.getElementById('btnKirimAi');
+  const pesan = (inp?.value || '').trim();
+  if (!pesan) return;
+
+  tambahBubbleAi(pesan, 'user');
+  inp.value = '';
+  btn.disabled = true;
+
+  try {
+    const thn = document.getElementById('filterTahun')?.value || new Date().getFullYear().toString();
+    const bln = document.getElementById('filterBulan')?.value || "Semua";
+    const res = await apiPost('tanyaAiAgent', {
+      pesan: pesan,
+      isAdmin: sudahLogin,
+      tahun: thn,
+      bulan: bln
+    });
+
+    tambahBubbleAi(res.balasan || "Tidak ada respons dari asisten.", 'bot');
+
+    if (res.draftKas && sudahLogin) {
+      draftKasAiAktif = res.draftKas;
+      document.getElementById('aiDraftKasDetail').innerText =
+        `${res.draftKas.jenis} | ${res.draftKas.tanggal} | Rp ${Number(res.draftKas.nominal || 0).toLocaleString('id-ID')} | ${res.draftKas.keterangan}`;
+      document.getElementById('aiDraftKasBox')?.classList.remove('hidden');
+    } else {
+      batalDraftKasAi();
+    }
+  } catch (e) {
+    tambahBubbleAi("Terjadi kesalahan saat menghubungi server AI Agent.", 'bot');
+  }
+
+  btn.disabled = false;
+}
+
 </script>
 </body>
 </html>
