@@ -1123,7 +1123,7 @@ body {
 // ==============================================================
 // KONFIGURASI PENTING (Kode JS tidak ada yang diubah fungsinya)
 // ==============================================================
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwf6KeeAIWjYNCMdpVUTVfVlqWSFmbd1Prc6Ve-nOibbbLhdO8yG4SBaMwtSmjhQJjE/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyMmZs6YSsYkmRG4pBUjxqC5U6withzwknqsJM-XLnXOSmM94zw8Lw3CHcL07okbcCMsg/exec";
 const PASSWORD_ADMIN = "admin123";
 const PASSWORD_WARGA = "TPS";
 
@@ -1174,7 +1174,8 @@ function cekLoginWarga() {
       bikinOpsiTahunOtomatis();
       bikinOpsiTahunFormWarga();
       sesuaikanKategoriFormKas();
-      fetchMasterWarga(); 
+      fetchMasterWarga();
+      updateLabelModeAiAgent(); 
     }, 500);
 
   } else {
@@ -2016,8 +2017,29 @@ let draftKasAiAktif = null;
 
 function updateLabelModeAiAgent() {
   const lbl = document.getElementById('aiModeLabel');
+  const chips = document.getElementById('aiQuickChips');
   if (!lbl) return;
-  lbl.innerText = sudahLogin ? "Asisten AI · Mode Admin (Prioritas)" : "Asisten AI · Mode Warga & Info";
+
+  if (sudahLogin) {
+    lbl.innerText = "Asisten AI · Mode Admin (Prioritas)";
+    if (chips) {
+      chips.innerHTML = `
+        <button type="button" onclick="kirimPromptCepatAi('Ringkas kas periode ini')">Ringkas Kas</button>
+        <button type="button" onclick="kirimPromptCepatAi('Siapa saja warga yang tunggakannya paling banyak?')">Rekap Tunggakan</button>
+        <button type="button" onclick="kirimPromptCepatAi('Buatkan draf pesan WA penagihan yang sopan')">Draf WA Tagih</button>
+        <button type="button" onclick="kirimPromptCepatAi('Catat keluar 150rb ket: belanja operasional pos')">Draf Catat Kas</button>
+      `;
+    }
+  } else {
+    lbl.innerText = "Asisten AI · Mode Warga & Info";
+    if (chips) {
+      chips.innerHTML = `
+        <button type="button" onclick="kirimPromptCepatAi('Cek status pembayaran blok A1')">Cek Blok</button>
+        <button type="button" onclick="kirimPromptCepatAi('Bagaimana cara kirim konfirmasi pembayaran iuran?')">Cara Bayar</button>
+        <button type="button" onclick="kirimPromptCepatAi('Di mana melihat jadwal shift security dan kontak pos?')">Info Security</button>
+      `;
+    }
+  }
 }
 
 function toggleAiAgentDrawer() {
