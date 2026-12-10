@@ -601,6 +601,68 @@ body {
   display: flex;
   gap: 6px;
 }
+
+/* RUANG SAPAAN & ARAHAN CS AI SEBELUM MEMBUKA MENU */
+.cs-gate-wrapper {
+  max-width: 780px;
+  margin: 12px auto 32px auto;
+  padding: 0 20px;
+}
+
+.cs-gate-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+.cs-gate-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--line-subtle);
+  background: #f8fafc;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cs-gate-stream {
+  padding: 18px 22px;
+  max-height: 360px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #f8fafc;
+}
+
+.cs-choice-grid {
+  padding: 14px 22px;
+  border-top: 1px solid var(--line-subtle);
+  background: var(--bg-surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cs-choice-btn {
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--ink-primary);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cs-choice-btn:hover {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
 </style>
 </head>
 <body>
@@ -655,10 +717,44 @@ body {
           <p>Titik Pulang Sawangan · Sistem Informasi Lingkungan</p>
         </div>
       </div>
-      <div class="status-pill-light">Warga &amp; Pengurus</div>
+      <div class="d-flex align-items-center gap-2">
+        <button type="button" class="btn btn-sm btn-outline-primary fw-semibold hidden" id="btnKembaliKeCs" onclick="kembaliKeCsGate()">← Asisten Awal</button>
+        <div class="status-pill-light">Warga &amp; Pengurus</div>
+      </div>
     </header>
   </div>
 
+  <!-- RUANG CS AI AWAL (TAMPIL DULU SEBELUM PILIH MENU) -->
+  <section id="csGateSection" class="cs-gate-wrapper">
+    <div class="cs-gate-card">
+      <div class="cs-gate-header">
+        <div>
+          <div class="fw-bold small text-dark" id="csGateTitle">Asisten .getHome</div>
+          <div class="text-muted" style="font-size:11.5px;">Pilih tujuan menu atau ketik kebutuhan Anda terlebih dahulu</div>
+        </div>
+        <span class="badge bg-primary-subtle text-primary border border-primary-subtle">CS Gate</span>
+      </div>
+
+      <div id="csGateMessages" class="cs-gate-stream"></div>
+
+      <div id="csGateChoices" class="cs-choice-grid">
+        <button type="button" class="cs-choice-btn" onclick="pilihMenuDariCs('dashboard', 'Lihat CashFlow & Grafik Kas')">📊 CashFlow &amp; Kas</button>
+        <button type="button" class="cs-choice-btn" onclick="pilihMenuDariCs('warga', 'Konfirmasi Bayar & Cek Tunggakan')">✍️ Menu Warga</button>
+        <button type="button" class="cs-choice-btn" onclick="pilihMenuDariCs('polling', 'Buka Polling Suara Warga')">🗳️ Polling</button>
+        <button type="button" class="cs-choice-btn" onclick="pilihMenuDariCs('security', 'Lihat Absensi & Kontak Security')">🛡️ Absensi Security</button>
+        <button type="button" class="cs-choice-btn" onclick="bukaDanaSosialDariCs()">🤲 Dana Sosial</button>
+        <button type="button" class="cs-choice-btn" onclick="pilihMenuDariCs('admin', 'Masuk ke Panel Admin')">🔒 Panel Admin</button>
+      </div>
+
+      <div class="ai-input-bar">
+        <input type="text" id="inputCsGate" class="form-control form-control-sm" placeholder="Contoh: mau cek kas, cek blok A5, atau masuk admin..." onkeypress="if(event.key==='Enter') kirimPesanCsGate()">
+        <button type="button" class="btn btn-sm btn-primary fw-bold px-3" id="btnKirimCsGate" onclick="kirimPesanCsGate()">Kirim</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AREA MENU UTAMA (DISEMBUNYIKAN SAMPAI MENU DIPILIH) -->
+  <div id="workspaceArea" class="hidden">
   <div class="app-wrapper">
   <div class="row">
     
@@ -1180,11 +1276,11 @@ function cekLoginWarga() {
       document.getElementById('mainApp').style.display = 'block';
       
       // Jalankan fungsi fetch data Google Sheet
-      bikinOpsiTahunOtomatis();
       bikinOpsiTahunFormWarga();
       sesuaikanKategoriFormKas();
       fetchMasterWarga();
-      updateLabelModeAiAgent(); 
+      updateLabelModeAiAgent();
+      inisialisasiCsGate(); 
     }, 500);
 
   } else {
@@ -2229,6 +2325,125 @@ async function kirimPesanAiAgent() {
     tambahBubbleAi("Terjadi kesalahan saat menghubungi server AI Agent.", 'bot');
   }
 
+  btn.disabled = false;
+}
+
+let menuAktifSaatIni = null;
+
+function tambahBubbleCsGate(teks, tipe) {
+  const box = document.getElementById('csGateMessages');
+  if (!box) return;
+  const div = document.createElement('div');
+  div.className = tipe === 'user' ? 'ai-msg-user' : 'ai-msg-bot';
+  div.innerText = teks;
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+function inisialisasiCsGate() {
+  menuAktifSaatIni = null;
+  document.getElementById('workspaceArea')?.classList.add('hidden');
+  document.getElementById('btnKembaliKeCs')?.classList.add('hidden');
+  document.getElementById('csGateSection')?.classList.remove('hidden');
+
+  const box = document.getElementById('csGateMessages');
+  if (box && box.children.length === 0) {
+    tambahBubbleCsGate(
+      "Halo! Selamat datang di .getHome (Titik Pulang Sawangan).\n\nSebelum membuka halaman, silakan pilih tujuan Anda:\n• CashFlow & Kas (pantau pemasukan, pengeluaran & saldo)\n• Menu Warga (konfirmasi bayar & cek tunggakan blok)\n• Polling & Absensi Security\n• Dana Sosial atau Panel Admin\n\nSilakan klik salah satu tombol di bawah atau ketik kebutuhan Anda.",
+      'bot'
+    );
+  }
+}
+
+function kembaliKeCsGate() {
+  document.getElementById('workspaceArea')?.classList.add('hidden');
+  document.getElementById('btnKembaliKeCs')?.classList.add('hidden');
+  document.getElementById('csGateSection')?.classList.remove('hidden');
+  tambahBubbleCsGate("Kembali ke menu arahan awal. Mau diarahkan ke halaman mana berikutnya?", 'bot');
+}
+
+function bukaDanaSosialDariCs() {
+  tambahBubbleCsGate("Buka Dana Sosial", 'user');
+  window.open('https://tikpul.vercel.app/sosial.html', '_self');
+}
+
+function pilihMenuDariCs(menuTujuan, labelPilihan) {
+  if (labelPilihan) tambahBubbleCsGate(labelPilihan, 'user');
+  menuAktifSaatIni = menuTujuan;
+
+  // Jika memilih admin dan belum login admin, verifikasi password dulu sebelum membuka workspace
+  if (menuTujuan === 'admin' && !sudahLogin) {
+    let pass = prompt("Masukkan Password Admin:");
+    if (pass !== PASSWORD_ADMIN) {
+      alert("Password Salah!");
+      tambahBubbleCsGate("Password admin tidak sesuai. Silakan pilih menu lain atau coba lagi.", 'bot');
+      return;
+    }
+    sudahLogin = true;
+    updateLabelModeAiAgent();
+  }
+
+  document.getElementById('csGateSection')?.classList.add('hidden');
+  document.getElementById('workspaceArea')?.classList.remove('hidden');
+  document.getElementById('btnKembaliKeCs')?.classList.remove('hidden');
+  bukaHalaman(menuTujuan);
+}
+
+async function kirimPesanCsGate() {
+  const inp = document.getElementById('inputCsGate');
+  const btn = document.getElementById('btnKirimCsGate');
+  const teks = (inp?.value || '').trim();
+  if (!teks) return;
+
+  tambahBubbleCsGate(teks, 'user');
+  inp.value = '';
+
+  // Deteksi perintah navigasi langsung secara lokal (0 token Gemini)
+  const lower = teks.toLowerCase();
+  if (/\b(cashflow|kas|grafik|saldo|pemasukan|pengeluaran)\b/.test(lower) && !/\b(catat|input|edit|hapus)\b/.test(lower)) {
+    tambahBubbleCsGate("Baik, saya arahkan ke halaman CashFlow...", 'bot');
+    setTimeout(() => pilihMenuDariCs('dashboard'), 250);
+    return;
+  }
+  if (/\b(tunggakan|nunggak|cek blok|bayar|konfirmasi|warga)\b/.test(lower) && !/\b(rekap|wa|tagih)\b/.test(lower)) {
+    tambahBubbleCsGate("Baik, saya arahkan ke Menu Warga...", 'bot');
+    setTimeout(() => pilihMenuDariCs('warga'), 250);
+    return;
+  }
+  if (/\b(polling|suara|vote)\b/.test(lower)) {
+    tambahBubbleCsGate("Baik, saya arahkan ke halaman Polling...", 'bot');
+    setTimeout(() => pilihMenuDariCs('polling'), 250);
+    return;
+  }
+  if (/\b(security|satpam|absen|jaga|pos)\b/.test(lower)) {
+    tambahBubbleCsGate("Baik, saya arahkan ke Absensi Security...", 'bot');
+    setTimeout(() => pilihMenuDariCs('security'), 250);
+    return;
+  }
+  if (/\b(dana sosial|sosial)\b/.test(lower)) {
+    tambahBubbleCsGate("Membuka halaman Dana Sosial...", 'bot');
+    setTimeout(() => window.open('https://tikpul.vercel.app/sosial.html', '_self'), 250);
+    return;
+  }
+  if (/\b(admin|kelola|verifikasi)\b/.test(lower)) {
+    tambahBubbleCsGate("Baik, saya arahkan ke Panel Admin...", 'bot');
+    setTimeout(() => pilihMenuDariCs('admin'), 250);
+    return;
+  }
+
+  // Untuk pertanyaan/perintah lain (analisis, draf WA, atau catat/edit/hapus kas), panggil AI Agent
+  btn.disabled = true;
+  try {
+    const res = await apiPost('tanyaAiAgent', {
+      pesan: teks,
+      isAdmin: sudahLogin,
+      tahun: new Date().getFullYear().toString(),
+      bulan: "Semua"
+    });
+    tambahBubbleCsGate(res.balasan || "Silakan pilih menu yang ingin dibuka.", 'bot');
+  } catch (e) {
+    tambahBubbleCsGate("Terjadi kendala saat memproses permintaan. Silakan pilih menu lewat tombol di atas.", 'bot');
+  }
   btn.disabled = false;
 }
 
