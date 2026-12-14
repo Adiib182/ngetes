@@ -1148,12 +1148,10 @@
 
     // Fungsi Pintar: Cek apakah edisi 2026 masih dalam mode Teaser atau sudah jadi Galeri Penuh
     function isEditionInTeaserMode(idx) {
-      if (idx !== 0 || !archive[0]) return false;
-      const count = archive[0].totalItems || 0;
-      const eventPassed = Date.now() >= new Date(EVENT_2026.targetDate).getTime();
-      // Jika file sudah lebih dari 2 (bukan cuma 1 foto & 1 video spilan) ATAU hari-H sudah tiba -> otomatis buka galeri penuh!
-      return count <= 2 && !eventPassed;
-    }
+  if (idx !== 0 || !archive[0]) return false;
+  const eventPassed = Date.now() >= new Date(EVENT_2026.targetDate).getTime();
+  return !eventPassed;
+}
 
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
