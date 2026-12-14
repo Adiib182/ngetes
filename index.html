@@ -94,14 +94,14 @@
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 16px;
     }
 
     /* Hero Bento Showcase */
     .hero-bento {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 28px 28px;
+      padding: 12px 28px 20px;
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 20px;
@@ -109,7 +109,7 @@
     }
 
     @media (max-width: 920px) {
-      .hero-bento { grid-template-columns: 1fr; padding: 12px 18px 20px; gap: 14px; }
+      .hero-bento { grid-template-columns: 1fr; padding: 12px 18px 16px; gap: 14px; }
       .header { padding: 20px 18px 12px; }
     }
 
@@ -159,6 +159,13 @@
       max-width: 480px;
     }
 
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .btn-dark {
       display: inline-flex;
       align-items: center;
@@ -166,14 +173,33 @@
       background: var(--text-ink);
       color: #FFFFFF;
       text-decoration: none;
-      padding: 12px 24px;
+      padding: 12px 22px;
       border-radius: 99px;
       font-size: 13px;
       font-weight: 600;
-      width: fit-content;
       transition: transform 0.25s var(--ease), background 0.2s;
     }
     .btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-upload {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-canvas);
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: all 0.25s var(--ease);
+    }
+    .btn-upload:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-2px);
+    }
 
     /* Hero Auto-Slideshow Frame */
     .hero-media-box {
@@ -229,6 +255,60 @@
       font-size: 11px;
       font-weight: 600;
       font-variant-numeric: tabular-nums;
+    }
+
+    /* =====================================================================
+       KILAS BALIK PERJALANAN (Bento Milestone Ribbon)
+       ===================================================================== */
+    .flashback-wrap {
+      max-width: 1360px;
+      margin: 0 auto 28px;
+      padding: 0 28px;
+    }
+    @media (max-width: 920px) { .flashback-wrap { padding: 0 18px; } }
+
+    .flashback-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 920px) { .flashback-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .flashback-grid { grid-template-columns: 1fr; } }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .stat-num {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 38px;
+      line-height: 1;
+      color: var(--text-ink);
+    }
+
+    .stat-num span {
+      color: var(--accent);
+    }
+
+    .stat-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
     }
 
     /* Sticky Floating Pill Bar */
@@ -351,7 +431,7 @@
     @media (max-width: 920px) { .main-wrap { padding: 0 18px 64px; } }
 
     /* =====================================================================
-       2026 "EXTRAORDINARY" SNEAK PEEK STAGE (Natural Ratio Fit)
+       2026 "EXTRAORDINARY" SNEAK PEEK STAGE
        ===================================================================== */
     .extraordinary-stage {
       background: var(--bg-dark);
@@ -563,7 +643,6 @@
       box-shadow: 0 18px 36px -14px rgba(20, 20, 19, 0.18);
     }
 
-    /* Soft-blur unveil saat gambar baru selesai dimuat */
     .media-tile img {
       width: 100%;
       height: auto;
@@ -685,7 +764,7 @@
       border-top: 1px solid rgba(128, 128, 128, 0.18);
     }
 
-    /* Fullscreen Story Lightbox + TV Slideshow + Direct Download */
+    /* Fullscreen Story Lightbox */
     .story-modal {
       position: fixed;
       inset: 0;
@@ -806,6 +885,9 @@
       font-size: 12px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
   </style>
 </head>
@@ -830,15 +912,44 @@
     <div class="hero-card-text">
       <span class="hero-badge">Anniversary Memory Archive</span>
       <div>
-        <h1 class="hero-title">Grow, Synergize &amp; <em>Be Extraordinary</em></h1>
+        <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Extraordinary</em></h1>
         <p class="hero-sub" style="margin-top: 14px;">
           Rekam jejak perjalanan keluarga besar Green Pramuka Square—merangkum cerita di balik layar, kekompakan lintas divisi, dan setiap momen kebersamaan dari tahun ke tahun.
         </p>
       </div>
-      <a href="#archiveGrid" class="btn-dark">Eksplorasi Momen &#8595;</a>
+      <div class="hero-cta-row">
+        <a href="#archiveGrid" class="btn-dark">Eksplorasi Momen &#8595;</a>
+        <a id="heroUploadBtn" href="#" target="_blank" rel="noopener" class="btn-upload">&#8593; Sumbang Foto &amp; Video</a>
+      </div>
     </div>
 
     <div class="hero-media-box" id="heroSlideshow"></div>
+  </section>
+
+  <!-- Kilas Balik Perjalanan (Count-Up Milestone Strip) -->
+  <section class="flashback-wrap" aria-label="Kilas Balik Perjalanan">
+    <div class="flashback-grid">
+      <div class="stat-card">
+        <div class="stat-kicker">Perjalanan</div>
+        <div class="stat-num"><span class="count-up" data-target="10">0</span>+ Tahun</div>
+        <div class="stat-desc">Tumbuh bersama menjadi pusat aktivitas &amp; kebersamaan di Jakarta Pusat.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">Edisi Arsip</div>
+        <div class="stat-num"><span id="statEditions" class="count-up" data-target="2">0</span> Babak</div>
+        <div class="stat-desc">Rangkaian perayaan dari 9lorious hingga Extraordinary 2026.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">Momen Terekam</div>
+        <div class="stat-num"><span id="statMedia" class="count-up" data-target="0">0</span>+ File</div>
+        <div class="stat-desc">Foto &amp; video dokumentasi kolaborasi manajemen, tim, dan tenant.</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-kicker">Tema 2026</div>
+        <div class="stat-num" style="font-size: 32px; color: var(--accent);">Extraordinary</div>
+        <div class="stat-desc">Babak baru perayaan pada 19 Desember 2026.</div>
+      </div>
+    </div>
   </section>
 
   <!-- Sticky Floating Pill Bar -->
@@ -871,7 +982,7 @@
     <span id="syncText"></span>
   </footer>
 
-  <!-- Fullscreen Story Modal (Dilengkapi TV Slideshow & Unduh Foto Asli) -->
+  <!-- Fullscreen Story Modal -->
   <div class="story-modal" id="storyModal">
     <div class="modal-blur-bg" id="modalBlurBg"></div>
     <div class="modal-bar">
@@ -897,7 +1008,14 @@
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyjWKjyuPiVIGerGIC19Gq24wE39CpY6eqPVMGiQYvCyfx6G7laNTZnJe2o3s7TVaUYyg/exec";
 
     // =========================================================================
-    // 2. KONFIGURASI TEMA 2026: "EXTRAORDINARY" (19 Desember 2026)
+    // 2. LINK FOLDER GOOGLE DRIVE UNTUK SUMBANG FOTO & VIDEO ACARA
+    //    Buat 1 folder khusus di Drive Anda -> Share -> "Anyone with the link" -> "Editor"
+    //    Lalu tempel link folder tersebut di bawah ini (dan daftarkan ID-nya di Code.gs).
+    // =========================================================================
+    const CONTRIBUTE_DRIVE_URL = "https://drive.google.com/drive/folders/1e73ShmTeODWV8FeFa64MZWpW99MIJNrr?usp=sharing";
+
+    // =========================================================================
+    // 3. KONFIGURASI TEMA 2026: "EXTRAORDINARY" (19 Desember 2026)
     // =========================================================================
     const EVENT_2026 = {
       isTeaserMode: true,
@@ -908,7 +1026,7 @@
     };
 
     // =========================================================================
-    // 3. KARTU POV & DOA YANG BERBAUR LANGSUNG DI TENGAH FOTO & VIDEO
+    // 4. KARTU POV & DOA YANG BERBAUR LANGSUNG DI TENGAH FOTO & VIDEO
     // =========================================================================
     const POV_PRAYERS = [
       {
@@ -965,6 +1083,14 @@
     const filterControlsEl = document.getElementById("filterControls");
     const stageEl = document.getElementById("stageContainer");
 
+    // Set Link Upload Kontribusi
+    const heroUploadBtn = document.getElementById("heroUploadBtn");
+    if (CONTRIBUTE_DRIVE_URL && !CONTRIBUTE_DRIVE_URL.includes("GANTI_DENGAN")) {
+      heroUploadBtn.href = CONTRIBUTE_DRIVE_URL;
+    } else {
+      heroUploadBtn.style.display = "none";
+    }
+
     // Scroll Progress Bar Listener
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
@@ -973,7 +1099,27 @@
       document.getElementById("scrollProgress").style.width = `${pct}%`;
     });
 
+    // Animasi Count-Up untuk Kilas Balik
+    function runCountUp(el, target) {
+      const duration = 1200;
+      const startTime = performance.now();
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(eased * target);
+        if (progress < 1) requestAnimationFrame(update);
+        else el.textContent = target;
+      }
+      requestAnimationFrame(update);
+    }
+
     async function init() {
+      // Jalankan animasi angka tahun perjalanan
+      document.querySelectorAll(".count-up").forEach(el => {
+        const t = parseInt(el.dataset.target, 10);
+        if (t > 0) runCountUp(el, t);
+      });
+
       try {
         const res = await fetch(GAS_WEB_APP_URL);
         const data = await res.json();
@@ -981,6 +1127,10 @@
           archive = data.archive;
           const total = archive.reduce((sum, y) => sum + y.totalItems, 0);
           document.getElementById("statusBadge").textContent = `${archive.length} Edisi · ${total} Momen`;
+
+          // Update & animasikan angka Kilas Balik dari data nyata
+          runCountUp(document.getElementById("statEditions"), archive.length);
+          runCountUp(document.getElementById("statMedia"), total);
 
           if (data.lastUpdated) {
             const d = new Date(data.lastUpdated);
@@ -1068,6 +1218,7 @@
       filteredItems = yearObj.media || [];
       const sneakPhoto = filteredItems.find(m => m.type === "image");
       const sneakVideo = filteredItems.find(m => m.type === "video");
+      const hasUploadLink = CONTRIBUTE_DRIVE_URL && !CONTRIBUTE_DRIVE_URL.includes("GANTI_DENGAN");
 
       let sneakMasonryHtml = "";
       if (sneakPhoto || sneakVideo) {
@@ -1120,13 +1271,18 @@
 
           ${sneakMasonryHtml}
 
-          ${archive.length > 1 ? `
-            <div style="margin-top: 28px; text-align: center;">
+          <div style="margin-top: 28px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+            ${hasUploadLink ? `
+              <a href="${CONTRIBUTE_DRIVE_URL}" target="_blank" rel="noopener" class="btn-dark" style="background: var(--accent-gold); color: #141413;">
+                &#8593; Sumbang Foto &amp; Video 2026
+              </a>
+            ` : ""}
+            ${archive.length > 1 ? `
               <button class="btn-dark" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); cursor:pointer;" onclick="selectEdition(1)">
                 Telusuri Arsip Tahun Sebelumnya &#8594;
               </button>
-            </div>
-          ` : ""}
+            ` : ""}
+          </div>
         </div>
       `;
 
@@ -1288,13 +1444,11 @@
       document.getElementById("modalCaption").textContent = (item.caption && item.caption.trim()) ? item.caption.trim() : "";
       modalBlurEl.style.backgroundImage = `url('${item.thumbUrl}')`;
 
-      // Link langsung ke download file asli Google Drive
       downloadBtnEl.href = `https://drive.google.com/uc?export=download&id=${item.id}`;
 
       if (item.type === "image") {
         modalMediaEl.innerHTML = `<img src="${item.fullUrl}" alt="" />`;
       } else {
-        // Hentikan autoplay jika masuk ke item video agar tidak terpotong di tengah jalan
         if (modalAutoplayTimer) stopModalAutoplay();
         modalMediaEl.innerHTML = `<iframe src="${item.fullUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
       }
