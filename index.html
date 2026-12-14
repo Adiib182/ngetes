@@ -942,7 +942,7 @@
     <div class="hero-card-text">
       <span class="hero-badge">Anniversary Memory Archive</span>
       <div>
-        <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Extraordinary</em></h1>
+        <h1 class="hero-title">Grow, Synergize &amp; <em>Be Extraordinary</em></h1>
         <p class="hero-sub" style="margin-top: 12px;">
           Rekam jejak perjalanan keluarga besar Green Pramuka Square—merangkum cerita di balik layar, kekompakan lintas divisi, dan setiap momen kebersamaan dari tahun ke tahun.
         </p>
@@ -1055,44 +1055,71 @@
     };
 
     // =========================================================================
-    // 4. KARTU POV & DOA YANG BERBAUR LANGSUNG DI TENGAH FOTO & VIDEO
+    // 4. KARTU POV & DOA BERBEDA PER ERA (2026 Extraordinary vs Arsip Sebelumnya)
     // =========================================================================
-    const POV_PRAYERS = [
+    const POV_PRAYERS_2026 = [
       {
-        pov: "POV · Keberkahan & Kemajuan",
-        text: "“Semoga setiap langkah dan ikhtiar bersama menjadikan Green Pramuka Square semakin maju, ramai pengunjung, dan tumbuh penuh berkah.”",
-        sub: "Doa Perjalanan Perusahaan",
+        pov: "EXTRAORDINARY · 2026",
+        text: "“Melampaui kebiasaan, menembus batas baru. Semoga 2026 menjadi tahun di mana setiap karya dan sinergi tim Green Pramuka Square menghadirkan dampak yang luar biasa.”",
+        sub: "Harapan Babak Extraordinary",
         theme: "pov-theme-dark"
+      },
+      {
+        pov: "POV · Energi Baru",
+        text: "“Bukan sekadar merayakan bertambahnya usia, tapi merayakan keberanian kita untuk terus berinovasi, bertumbuh lebih solid, dan bersinar lebih terang.”",
+        sub: "Semangat 19 Desember 2026",
+        theme: "pov-theme-warm"
+      },
+      {
+        pov: "Doa · Keberkahan Melimpah",
+        text: "“Semoga Allah SWT melimpahkan keberkahan yang berlipat ganda, kesehatan bagi seluruh kru, serta kemajuan yang kian pesat bagi perusahaan dan seluruh mitra tenant.”",
+        sub: "Doa Keluarga Besar GPS",
+        theme: "pov-theme-light"
+      },
+      {
+        pov: "POV · Satu Visi",
+        text: "“Ketika setiap divisi bergerak dalam irama yang sama, hal yang tampak mustahil berubah menjadi pencapaian yang membanggakan.”",
+        sub: "Sinergi Lintas Divisi",
+        theme: "pov-theme-dark"
+      },
+      {
+        pov: "Doa · Rumah Kebanggaan",
+        text: "“Semoga Green Pramuka Square senantiasa menjadi destinasi penuh kehangatan bagi pengunjung dan rumah kedua yang membawa kesejahteraan bagi kita semua.”",
+        sub: "Doa & Harapan 2026",
+        theme: "pov-theme-warm"
+      },
+      {
+        pov: "POV · Langkah Gemilang",
+        text: "“Terima kasih telah menjadi bagian dari cerita hebat ini. Mari ukir sejarah baru yang jauh lebih gemilang di tahun-tahun mendatang.”",
+        sub: "Extraordinary Celebration",
+        theme: "pov-theme-light"
+      }
+    ];
+
+    const POV_PRAYERS_ARCHIVE = [
+      {
+        pov: "Kilas Balik · Pondasi",
+        text: "“Setiap langkah besar hari ini lahir dari kerja keras, peluh, dan kebersamaan yang telah kita bangun sejak tahun-tahun sebelumnya.”",
+        sub: "Jejak Perjalanan GPS",
+        theme: "pov-theme-warm"
       },
       {
         pov: "POV · Di Balik Layar",
-        text: "“Bukan cuma soal gedung yang berdiri megah, tapi soal tangan-tangan tangguh lintas divisi yang bekerja sepenuh hati menjaga rumah ini tetap bersinar.”",
-        sub: "Keluarga Besar Karyawan GPS",
-        theme: "pov-theme-warm"
-      },
-      {
-        pov: "POV · Sinergi & Mitra",
-        text: "“Semoga kemitraan bersama seluruh tenant terus bertumbuh harmonis, saling menguatkan, dan membawa kesuksesan usaha bagi semua.”",
-        sub: "Harapan Kemitraan",
+        text: "“Bukan cuma soal gedung yang berdiri megah, tapi soal tangan-tangan tangguh yang bekerja sepenuh hati menjaga rumah ini tetap hidup.”",
+        sub: "Dedikasi Tim Operasional",
         theme: "pov-theme-light"
       },
       {
-        pov: "POV · Garda Terdepan",
-        text: "“Semoga seluruh tim selalu diberi kesehatan, keselamatan dalam bertugas, serta kesejahteraan dan kebahagiaan bagi keluarga di rumah.”",
-        sub: "Doa Perlindungan & Kesehatan",
+        pov: "Doa · Sinergi & Mitra",
+        text: "“Terima kasih atas kepercayaan seluruh mitra tenant dan pengunjung setia yang terus tumbuh bersama Green Pramuka Square.”",
+        sub: "Kemitraan & Kebersamaan",
         theme: "pov-theme-dark"
       },
       {
-        pov: "POV · Rumah Kedua",
-        text: "“Terima kasih atas setiap peluh, tawa, dan cerita yang diukir bersama. Selamat ulang tahun rumah kedua kita—semoga tahun depan jauh lebih gemilang.”",
-        sub: "Refleksi Ulang Tahun GPS",
+        pov: "POV · Memori",
+        text: "“Waktu boleh berlalu dan tema perayaan terus berganti, namun semangat kekeluargaan di tempat ini selalu tetap sama.”",
+        sub: "Arsip Kenangan GPS",
         theme: "pov-theme-warm"
-      },
-      {
-        pov: "POV · Babak Baru",
-        text: "“Melangkah ke tahun berikutnya dengan semangat baru—terus melahirkan inovasi segar dan menjadi ruang publik yang dicintai masyarakat Jakarta.”",
-        sub: "Harapan Masa Depan",
-        theme: "pov-theme-light"
       }
     ];
 
@@ -1357,6 +1384,9 @@
 
     function renderGallery() {
       const yearObj = archive[selectedEdition];
+      // Otomatis pilih set kartu POV/Doa yang sesuai dengan edisi yang sedang dibuka
+      const activePrayers = (selectedEdition === 0) ? POV_PRAYERS_2026 : POV_PRAYERS_ARCHIVE;
+
       filteredItems = yearObj.media.filter(item => {
         const okCat = activeCategory === "Semua" || item.category === activeCategory;
         const okType = activeType === "all" || item.type === activeType;
@@ -1387,8 +1417,8 @@
           </article>
         `;
 
-        if ((idx + 1) % 5 === 0 && prayerCursor < POV_PRAYERS.length) {
-          const p = POV_PRAYERS[prayerCursor];
+        if ((idx + 1) % 5 === 0 && prayerCursor < activePrayers.length) {
+          const p = activePrayers[prayerCursor];
           prayerCursor++;
           streamHtml += `
             <div class="pov-prayer-tile ${p.theme}">
@@ -1400,8 +1430,8 @@
         }
       });
 
-      while (prayerCursor < Math.min(3, POV_PRAYERS.length)) {
-        const p = POV_PRAYERS[prayerCursor];
+      while (prayerCursor < Math.min(3, activePrayers.length)) {
+        const p = activePrayers[prayerCursor];
         prayerCursor++;
         streamHtml += `
           <div class="pov-prayer-tile ${p.theme}">
