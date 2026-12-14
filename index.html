@@ -176,12 +176,12 @@
     }
     .btn-ghost:hover { border-color: var(--text-ink); }
 
-    /* Hero Auto-Slideshow Frame */
+    /* Hero Auto-Slideshow Frame (Juga Zero-Crop dengan Ambient Blur) */
     .hero-media-box {
       position: relative;
       border-radius: 20px;
       overflow: hidden;
-      background: var(--bg-soft);
+      background: #1B1A18;
       border: 1px solid var(--border);
       min-height: 360px;
       aspect-ratio: 4 / 3;
@@ -192,21 +192,37 @@
       inset: 0;
       opacity: 0;
       transition: opacity 1.2s ease-in-out;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .slide-item.active { opacity: 1; }
 
+    .slide-blur {
+      position: absolute;
+      inset: -12%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(26px) brightness(0.55) saturate(1.2);
+      transform: scale(1.1);
+    }
+
     .slide-item img {
-      width: 100%; height: 100%;
-      object-fit: cover;
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
       transform: scale(1);
       transition: transform 7.5s linear;
     }
-    .slide-item.active img { transform: scale(1.07); }
+    .slide-item.active img { transform: scale(1.04); }
 
     .slide-bar {
       position: absolute;
+      z-index: 3;
       bottom: 14px; left: 14px; right: 14px;
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       padding: 10px 16px;
       border-radius: 12px;
@@ -229,7 +245,7 @@
     @media (max-width: 920px) { .sticky-controls { padding: 0 18px; } }
 
     .pill-dock {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 99px;
@@ -337,20 +353,55 @@
     @media (max-width: 920px) { .main-wrap { padding: 0 18px 56px; } }
 
     /* =====================================================================
-       2026 "EXTRAORDINARY" SNEAK PEEK STAGE (1 Foto + 1 Video Spilan)
+       ZERO-CROP AMBIENT FRAME (Kunci Agar Foto/Video Utuh & Tetap Sejajar)
+       ===================================================================== */
+    .zero-crop-box {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #1A1918;
+    }
+
+    .zero-crop-bg {
+      position: absolute;
+      inset: -15%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) brightness(0.5) saturate(1.25);
+      transform: scale(1.12);
+      pointer-events: none;
+    }
+
+    .zero-crop-img {
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.6s var(--ease);
+    }
+
+    /* =====================================================================
+       2026 "EXTRAORDINARY" SNEAK PEEK STAGE (1 Foto + 1 Video Utuh)
        ===================================================================== */
     .extraordinary-stage {
       background: var(--bg-dark);
       color: #F7F5F0;
       border-radius: 24px;
-      padding: 56px 44px;
+      padding: 52px 44px;
       position: relative;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     @media (max-width: 920px) {
-      .extraordinary-stage { padding: 36px 20px; border-radius: 20px; }
+      .extraordinary-stage { padding: 34px 20px; border-radius: 20px; }
     }
 
     .extraordinary-stage::before {
@@ -368,9 +419,9 @@
       align-items: flex-end;
       flex-wrap: wrap;
       gap: 28px;
-      padding-bottom: 36px;
+      padding-bottom: 34px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      margin-bottom: 36px;
+      margin-bottom: 34px;
     }
 
     .ex-kicker {
@@ -416,11 +467,7 @@
       line-height: 1.65;
     }
 
-    /* Countdown Pill Boxes */
-    .cd-row {
-      display: flex;
-      gap: 10px;
-    }
+    .cd-row { display: flex; gap: 10px; }
 
     .cd-card {
       background: rgba(255, 255, 255, 0.05);
@@ -429,7 +476,6 @@
       padding: 14px 18px;
       min-width: 74px;
       text-align: center;
-      backdrop-filter: blur(8px);
     }
     .cd-val {
       font-family: 'Instrument Serif', Georgia, serif;
@@ -447,7 +493,7 @@
       display: block;
     }
 
-    /* Dual Sneak-Peek Bento (1 Foto + 1 Video Spilan) */
+    /* Dual Sneak-Peek Bento (Tinggi seragam 420px, gambar/video 100% utuh) */
     .sneak-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -469,25 +515,18 @@
     }
 
     .sneak-media {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 10;
+      height: 400px;
       border-radius: 12px;
-      overflow: hidden;
-      background: #1D1D1B;
     }
+    @media (max-width: 600px) { .sneak-media { height: 320px; } }
 
-    .sneak-media img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.7s var(--ease);
-    }
-    .sneak-card:hover .sneak-media img { transform: scale(1.04); }
+    .sneak-card:hover .zero-crop-img { transform: scale(1.03); }
 
     .sneak-badge {
       position: absolute;
+      z-index: 4;
       top: 12px; left: 12px;
-      background: rgba(18, 18, 17, 0.82);
+      background: rgba(18, 18, 17, 0.85);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255,255,255,0.15);
       color: var(--accent-gold);
@@ -497,23 +536,21 @@
       text-transform: uppercase;
       padding: 5px 12px;
       border-radius: 99px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .play-circle {
       position: absolute;
+      z-index: 4;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       width: 56px; height: 56px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: #141413;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.45);
       transition: transform 0.25s var(--ease);
     }
     .sneak-card:hover .play-circle { transform: translate(-50%, -50%) scale(1.1); }
@@ -524,11 +561,11 @@
       justify-content: space-between;
       align-items: center;
       font-size: 13px;
-      color: rgba(247, 245, 240, 0.85);
+      color: rgba(247, 245, 240, 0.88);
     }
 
     /* =====================================================================
-       BENTO GALLERY GRID (Untuk Arsip Lengkap)
+       BENTO GALLERY GRID (Untuk Arsip Lengkap — Semua Foto/Video Utuh)
        ===================================================================== */
     .bento-grid {
       display: grid;
@@ -560,28 +597,17 @@
     }
 
     .tile-frame {
-      position: relative;
-      width: 100%;
       aspect-ratio: 4 / 3;
       border-radius: 12px;
-      overflow: hidden;
-      background: var(--bg-soft);
     }
 
-    .tile-frame img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      object-position: center 20%;
-      display: block;
-      transition: transform 0.65s var(--ease);
-    }
-
-    .media-tile:hover .tile-frame img { transform: scale(1.05); }
+    .media-tile:hover .zero-crop-img { transform: scale(1.04); }
 
     .video-tag {
       position: absolute;
+      z-index: 4;
       top: 10px; right: 10px;
-      background: rgba(20, 20, 19, 0.82);
+      background: rgba(20, 20, 19, 0.85);
       backdrop-filter: blur(8px);
       color: #FFFFFF;
       font-size: 11px;
@@ -873,8 +899,6 @@
   <script>
     // =========================================================================
     // 1. URL WEB APP GOOGLE APPS SCRIPT
-    //    Pastikan folder 2026 didaftarkan di urutan PERTAMA (index 0) pada Code.gs
-    //    agar 1 foto & 1 video spilan otomatis tampil di stage Extraordinary 2026!
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyjWKjyuPiVIGerGIC19Gq24wE39CpY6eqPVMGiQYvCyfx6G7laNTZnJe2o3s7TVaUYyg/exec";
 
@@ -882,7 +906,7 @@
     // 2. KONFIGURASI TEMA 2026: "EXTRAORDINARY" (19 Desember 2026)
     // =========================================================================
     const EVENT_2026 = {
-      isTeaserMode: true, // Ubah ke false setelah acara 19 Des selesai & semua foto masuk
+      isTeaserMode: true,
       tabLabel: "2026 · Extraordinary",
       themeTitle: "Extraordinary",
       subtitle: "Menuju 19 Desember 2026 — sebuah babak perayaan yang dirancang melampaui ekspektasi. Intip cuplikan perdana di bawah ini sebelum seluruh dokumentasi dibuka.",
@@ -960,7 +984,6 @@
         console.warn("Menunggu data GAS:", err);
       }
 
-      // Kumpulkan foto terbaik dari semua edisi untuk Hero Auto-Slideshow
       const allPhotos = archive.flatMap(y => y.media.filter(m => m.type === "image")).slice(0, 6);
       if (allPhotos.length > 0) {
         startHeroSlideshow(allPhotos);
@@ -1003,7 +1026,6 @@
         return;
       }
 
-      // Jika ini edisi 2026 dan mode teaser masih aktif (misal baru berisi 1 foto & 1 video spilan)
       if (idx === 0 && EVENT_2026.isTeaserMode) {
         filterControlsEl.style.display = "none";
         renderExtraordinaryTeaser(yearObj);
@@ -1018,6 +1040,7 @@
       if (slideTimer) clearInterval(slideTimer);
       heroEl.innerHTML = photos.map((p, i) => `
         <div class="slide-item ${i === 0 ? 'active' : ''}">
+          <div class="slide-blur" style="background-image:url('${p.thumbUrl}')"></div>
           <img src="${p.fullUrl}" alt="${escapeHtml(p.caption || p.name)}" />
           <div class="slide-bar">
             <span>${escapeHtml(p.caption || "Green Pramuka Square")}</span>
@@ -1037,7 +1060,7 @@
       }
     }
 
-    // Tampilan Khusus Tema "EXTRAORDINARY" 2026 + 1 Foto & 1 Video Spilan dari Drive
+    // Teaser 2026 dengan Bingkai Zero-Crop (Poster & Video Utuh Tanpa Terpotong)
     function renderExtraordinaryTeaser(yearObj) {
       filteredItems = yearObj.media || [];
       const sneakPhoto = filteredItems.find(m => m.type === "image");
@@ -1052,8 +1075,9 @@
           <div class="sneak-grid">
             ${sneakPhoto ? `
               <div class="sneak-card" onclick="openModal(${photoIdx})">
-                <div class="sneak-media">
-                  <img src="${sneakPhoto.fullUrl}" alt="Sneak Peek Photo 2026" />
+                <div class="zero-crop-box sneak-media">
+                  <div class="zero-crop-bg" style="background-image:url('${sneakPhoto.thumbUrl}')"></div>
+                  <img class="zero-crop-img" src="${sneakPhoto.fullUrl}" alt="Sneak Peek Photo 2026" />
                   <span class="sneak-badge">First Look · Foto</span>
                 </div>
                 <div class="sneak-foot">
@@ -1065,8 +1089,9 @@
 
             ${sneakVideo ? `
               <div class="sneak-card" onclick="openModal(${videoIdx})">
-                <div class="sneak-media">
-                  <img src="${sneakVideo.thumbUrl}" alt="Sneak Peek Video 2026" />
+                <div class="zero-crop-box sneak-media">
+                  <div class="zero-crop-bg" style="background-image:url('${sneakVideo.thumbUrl}')"></div>
+                  <img class="zero-crop-img" src="${sneakVideo.thumbUrl}" alt="Sneak Peek Video 2026" />
                   <span class="sneak-badge">Teaser · Video</span>
                   <div class="play-circle">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
@@ -1146,6 +1171,7 @@
       });
     });
 
+    // Galeri Arsip Lengkap dengan Bingkai Zero-Crop (Utuh & Tetap Sejajar)
     function renderGallery() {
       const yearObj = archive[selectedEdition];
       filteredItems = yearObj.media.filter(item => {
@@ -1164,8 +1190,9 @@
         const text = item.caption || (item.category !== "Umum" ? item.category : "Dokumentasi GPS");
         return `
           <article class="media-tile" onclick="openModal(${idx})">
-            <div class="tile-frame">
-              <img src="${item.thumbUrl}" alt="${escapeHtml(text)}" loading="lazy" />
+            <div class="zero-crop-box tile-frame">
+              <div class="zero-crop-bg" style="background-image:url('${item.thumbUrl}')"></div>
+              <img class="zero-crop-img" src="${item.thumbUrl}" alt="${escapeHtml(text)}" loading="lazy" />
               ${item.type === "video" ? `
                 <span class="video-tag">
                   <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
