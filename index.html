@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Pramuka Square — Anniversary Archive</title>
+  <title>Green Pramuka Square — Extraordinary Anniversary Archive</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,10 +14,11 @@
       --bg-canvas: #F5F4F0;
       --bg-card: #FFFFFF;
       --bg-soft: #EAE7E1;
-      --bg-dark: #141413;
+      --bg-dark: #121211;
       --text-ink: #141413;
       --text-muted: #686660;
       --accent: #8A5A36;
+      --accent-gold: #D4A373;
       --accent-soft: rgba(138, 90, 54, 0.12);
       --border: rgba(20, 20, 19, 0.09);
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -41,7 +42,7 @@
     .header {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 28px 28px 16px;
+      padding: 26px 28px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -118,7 +119,7 @@
       border-radius: 99px;
       font-size: 11.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       width: fit-content;
     }
@@ -216,7 +217,7 @@
       gap: 12px;
     }
 
-    /* Sticky Floating Pill Bar (Tahun & Kategori) */
+    /* Sticky Floating Pill Bar */
     .sticky-controls {
       position: sticky;
       top: 12px;
@@ -228,7 +229,7 @@
     @media (max-width: 920px) { .sticky-controls { padding: 0 18px; } }
 
     .pill-dock {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 99px;
@@ -278,7 +279,7 @@
       letter-spacing: 0.08em;
       background: var(--accent);
       color: #FFFFFF;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 99px;
     }
 
@@ -319,7 +320,6 @@
       font-weight: 500;
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.2s;
     }
     .seg-toggle button.active {
       background: var(--bg-card);
@@ -337,7 +337,198 @@
     @media (max-width: 920px) { .main-wrap { padding: 0 18px 56px; } }
 
     /* =====================================================================
-       KEKINIAN BENTO / MODERN CARD GRID (Foto & Video Drive)
+       2026 "EXTRAORDINARY" SNEAK PEEK STAGE (1 Foto + 1 Video Spilan)
+       ===================================================================== */
+    .extraordinary-stage {
+      background: var(--bg-dark);
+      color: #F7F5F0;
+      border-radius: 24px;
+      padding: 56px 44px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (max-width: 920px) {
+      .extraordinary-stage { padding: 36px 20px; border-radius: 20px; }
+    }
+
+    .extraordinary-stage::before {
+      content: "";
+      position: absolute;
+      top: -160px; right: -100px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(212, 163, 115, 0.22) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .ex-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 36px;
+    }
+
+    .ex-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--accent-gold);
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+
+    .ex-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+      font-weight: 400;
+      line-height: 0.96;
+      letter-spacing: -0.02em;
+    }
+
+    .ex-title span {
+      font-style: italic;
+      background: linear-gradient(120deg, #F7F5F0 10%, #D4A373 50%, #F7F5F0 90%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 5s linear infinite;
+    }
+
+    @keyframes shimmer {
+      to { background-position: 200% center; }
+    }
+
+    .ex-desc {
+      font-size: 14px;
+      color: rgba(247, 245, 240, 0.68);
+      max-width: 460px;
+      margin-top: 14px;
+      line-height: 1.65;
+    }
+
+    /* Countdown Pill Boxes */
+    .cd-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .cd-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 14px 18px;
+      min-width: 74px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .cd-val {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 32px;
+      color: var(--accent-gold);
+      display: block;
+      line-height: 1;
+    }
+    .cd-unit {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(247, 245, 240, 0.5);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Dual Sneak-Peek Bento (1 Foto + 1 Video Spilan) */
+    .sneak-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 768px) { .sneak-grid { grid-template-columns: 1fr; } }
+
+    .sneak-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 18px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease), border-color 0.3s ease;
+    }
+    .sneak-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 163, 115, 0.6);
+    }
+
+    .sneak-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1D1D1B;
+    }
+
+    .sneak-media img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s var(--ease);
+    }
+    .sneak-card:hover .sneak-media img { transform: scale(1.04); }
+
+    .sneak-badge {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: rgba(18, 18, 17, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--accent-gold);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .play-circle {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: #141413;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+      transition: transform 0.25s var(--ease);
+    }
+    .sneak-card:hover .play-circle { transform: translate(-50%, -50%) scale(1.1); }
+
+    .sneak-foot {
+      padding: 14px 8px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      color: rgba(247, 245, 240, 0.85);
+    }
+
+    /* =====================================================================
+       BENTO GALLERY GRID (Untuk Arsip Lengkap)
        ===================================================================== */
     .bento-grid {
       display: grid;
@@ -385,9 +576,7 @@
       transition: transform 0.65s var(--ease);
     }
 
-    .media-tile:hover .tile-frame img {
-      transform: scale(1.05);
-    }
+    .media-tile:hover .tile-frame img { transform: scale(1.05); }
 
     .video-tag {
       position: absolute;
@@ -429,94 +618,13 @@
     }
 
     /* =====================================================================
-       TEASER 2026 (Misterius, Tanpa Bocoran Acara)
-       ===================================================================== */
-    .teaser-panel {
-      background: var(--bg-dark);
-      color: #F7F5F0;
-      border-radius: 24px;
-      padding: 72px 32px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .teaser-panel::before {
-      content: "";
-      position: absolute;
-      top: -120px; left: 50%;
-      transform: translateX(-50%);
-      width: 480px; height: 480px;
-      background: radial-gradient(circle, rgba(200, 157, 108, 0.2) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .teaser-kicker {
-      display: inline-block;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: #D4A373;
-      border: 1px solid rgba(212, 163, 115, 0.35);
-      padding: 6px 16px;
-      border-radius: 99px;
-      margin-bottom: 20px;
-    }
-
-    .teaser-heading {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
-      font-weight: 400;
-      line-height: 1.05;
-      max-width: 660px;
-      margin: 0 auto 14px;
-    }
-
-    .teaser-copy {
-      font-size: 14.5px;
-      color: rgba(247, 245, 240, 0.68);
-      max-width: 500px;
-      margin: 0 auto 32px;
-      line-height: 1.65;
-    }
-
-    .cd-row {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-
-    .cd-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 14px 20px;
-      min-width: 80px;
-    }
-    .cd-val {
-      font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 32px;
-      color: #D4A373;
-      display: block;
-      line-height: 1;
-    }
-    .cd-unit {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: rgba(247, 245, 240, 0.5);
-      margin-top: 6px;
-      display: block;
-    }
-
-    /* =====================================================================
        DOA & HARAPAN TERBAIK UNTUK GREEN PRAMUKA SQUARE
        ===================================================================== */
     .prayers-band {
       background: var(--bg-dark);
       color: #F7F5F0;
       padding: 84px 28px;
+      border-top: 1px solid rgba(255,255,255,0.08);
     }
     @media (max-width: 920px) { .prayers-band { padding: 64px 18px; } }
 
@@ -557,7 +665,7 @@
       font-size: 11px;
       text-transform: uppercase;
       letter-spacing: 0.14em;
-      color: #D4A373;
+      color: var(--accent-gold);
       font-weight: 600;
     }
 
@@ -694,13 +802,13 @@
     <div class="hero-card-text">
       <span class="hero-badge">Anniversary Memory Archive</span>
       <div>
-        <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Menginspirasi</em></h1>
+        <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Extraordinary</em></h1>
         <p class="hero-sub" style="margin-top: 14px;">
-          Album kenangan ulang tahun Green Pramuka Square—merangkum cerita kebersamaan, kekompakan tim, dan setiap momen berharga dari tahun ke tahun.
+          Rekam jejak perjalanan keluarga besar Green Pramuka Square—merangkum dedikasi di balik layar, kekompakan lintas divisi, dan setiap momen perayaan dari tahun ke tahun.
         </p>
       </div>
       <div class="hero-cta-row">
-        <a href="#archiveGrid" class="btn-dark">Lihat Foto &amp; Video &#8595;</a>
+        <a href="#archiveGrid" class="btn-dark">Eksplorasi Momen &#8595;</a>
         <a href="#prayers" class="btn-ghost">Doa Terbaik untuk GPS</a>
       </div>
     </div>
@@ -724,7 +832,7 @@
     </div>
   </div>
 
-  <!-- Main Gallery / Teaser Stage -->
+  <!-- Main Content: Teaser Extraordinary 2026 ATAU Galeri Lengkap -->
   <main class="main-wrap">
     <div id="stageContainer">
       <div style="padding: 72px 20px; text-align: center; color: var(--text-muted);">
@@ -765,18 +873,20 @@
   <script>
     // =========================================================================
     // 1. URL WEB APP GOOGLE APPS SCRIPT
+    //    Pastikan folder 2026 didaftarkan di urutan PERTAMA (index 0) pada Code.gs
+    //    agar 1 foto & 1 video spilan otomatis tampil di stage Extraordinary 2026!
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyjWKjyuPiVIGerGIC19Gq24wE39CpY6eqPVMGiQYvCyfx6G7laNTZnJe2o3s7TVaUYyg/exec";
 
     // =========================================================================
-    // 2. TEASER MISTERIUS 2026 (Tanpa Bocoran Acara)
+    // 2. KONFIGURASI TEMA 2026: "EXTRAORDINARY" (19 Desember 2026)
     // =========================================================================
-    const TEASER_2026 = {
-      enabled: true,
-      tabLabel: "2026 · Anniversary",
-      headline: "Sebuah Perayaan Baru Sedang Disiapkan",
-      description: "Momen spesial ulang tahun Green Pramuka Square 2026 segera hadir. Dokumentasi foto dan video akan langsung tampil di sini setelah acara berlangsung.",
-      targetDate: "2026-12-20T09:00:00+07:00"
+    const EVENT_2026 = {
+      isTeaserMode: true, // Ubah ke false setelah acara 19 Des selesai & semua foto masuk
+      tabLabel: "2026 · Extraordinary",
+      themeTitle: "Extraordinary",
+      subtitle: "Menuju 19 Desember 2026 — sebuah babak perayaan yang dirancang melampaui ekspektasi. Intip cuplikan perdana di bawah ini sebelum seluruh dokumentasi dibuka.",
+      targetDate: "2026-12-19T09:00:00+07:00"
     };
 
     // =========================================================================
@@ -816,7 +926,7 @@
     ];
 
     let archive = [];
-    let selectedEdition = TEASER_2026.enabled ? "teaser-2026" : 0;
+    let selectedEdition = 0;
     let activeCategory = "Semua";
     let activeType = "all";
     let filteredItems = [];
@@ -850,66 +960,67 @@
         console.warn("Menunggu data GAS:", err);
       }
 
-      if (archive.length > 0) {
-        startHeroSlideshow(archive[0]);
+      // Kumpulkan foto terbaik dari semua edisi untuk Hero Auto-Slideshow
+      const allPhotos = archive.flatMap(y => y.media.filter(m => m.type === "image")).slice(0, 6);
+      if (allPhotos.length > 0) {
+        startHeroSlideshow(allPhotos);
       }
 
       renderYearTabs();
-      selectEdition(selectedEdition);
+      selectEdition(0);
     }
 
     function renderYearTabs() {
-      let html = "";
-      if (TEASER_2026.enabled) {
-        html += `
-          <button class="year-pill ${selectedEdition === 'teaser-2026' ? 'active' : ''}" onclick="selectEdition('teaser-2026')">
-            <span>${escapeHtml(TEASER_2026.tabLabel)}</span>
-            <span class="soon-chip">Segera</span>
-          </button>
-        `;
+      if (!archive.length) {
+        yearTabsEl.innerHTML = `<button class="year-pill active">${escapeHtml(EVENT_2026.tabLabel)}</button>`;
+        return;
       }
 
-      archive.forEach((yr, idx) => {
-        html += `
+      yearTabsEl.innerHTML = archive.map((yr, idx) => {
+        const is2026 = idx === 0 && EVENT_2026.isTeaserMode;
+        const label = is2026 ? EVENT_2026.tabLabel : yr.yearTitle;
+        return `
           <button class="year-pill ${selectedEdition === idx ? 'active' : ''}" onclick="selectEdition(${idx})">
-            <span>${escapeHtml(yr.yearTitle)}</span>
-            <span style="opacity:0.65; font-size:11px;">${yr.totalItems}</span>
+            <span>${escapeHtml(label)}</span>
+            ${is2026
+              ? `<span class="soon-chip">19 Des</span>`
+              : `<span style="opacity:0.65; font-size:11px;">${yr.totalItems}</span>`
+            }
           </button>
         `;
-      });
-
-      yearTabsEl.innerHTML = html;
+      }).join("");
     }
 
-    function selectEdition(ed) {
-      selectedEdition = ed;
+    function selectEdition(idx) {
+      selectedEdition = idx;
       activeCategory = "Semua";
       renderYearTabs();
       if (countdownTimer) clearInterval(countdownTimer);
 
-      if (ed === "teaser-2026") {
+      const yearObj = archive[idx];
+      if (!yearObj) {
+        renderExtraordinaryTeaser({ media: [] });
+        return;
+      }
+
+      // Jika ini edisi 2026 dan mode teaser masih aktif (misal baru berisi 1 foto & 1 video spilan)
+      if (idx === 0 && EVENT_2026.isTeaserMode) {
         filterControlsEl.style.display = "none";
-        renderTeaser();
-      } else if (archive[ed]) {
-        filterControlsEl.style.display = "flex";
-        startHeroSlideshow(archive[ed]);
-        populateCategoryDropdown(archive[ed]);
-        renderGallery();
+        renderExtraordinaryTeaser(yearObj);
       } else {
-        stageEl.innerHTML = `<div style="padding:64px; text-align:center; color:var(--text-muted);">Belum ada dokumentasi tersedia.</div>`;
+        filterControlsEl.style.display = "flex";
+        populateCategoryDropdown(yearObj);
+        renderGallery();
       }
     }
 
-    function startHeroSlideshow(yearObj) {
+    function startHeroSlideshow(photos) {
       if (slideTimer) clearInterval(slideTimer);
-      const photos = yearObj.media.filter(m => m.type === "image").slice(0, 6);
-      if (!photos.length) return;
-
       heroEl.innerHTML = photos.map((p, i) => `
         <div class="slide-item ${i === 0 ? 'active' : ''}">
           <img src="${p.fullUrl}" alt="${escapeHtml(p.caption || p.name)}" />
           <div class="slide-bar">
-            <span>${escapeHtml(p.caption || yearObj.yearTitle)}</span>
+            <span>${escapeHtml(p.caption || "Green Pramuka Square")}</span>
             <span style="opacity:0.6; font-weight:600;">0${i + 1}/0${photos.length}</span>
           </div>
         </div>
@@ -926,26 +1037,80 @@
       }
     }
 
-    function renderTeaser() {
-      stageEl.innerHTML = `
-        <div class="teaser-panel">
-          <span class="teaser-kicker">2026 · Segera Hadir</span>
-          <h2 class="teaser-heading">${escapeHtml(TEASER_2026.headline)}</h2>
-          <p class="teaser-copy">${escapeHtml(TEASER_2026.description)}</p>
-          <div class="cd-row">
-            <div class="cd-card"><span class="cd-val" id="cdD">--</span><span class="cd-unit">Hari</span></div>
-            <div class="cd-card"><span class="cd-val" id="cdH">--</span><span class="cd-unit">Jam</span></div>
-            <div class="cd-card"><span class="cd-val" id="cdM">--</span><span class="cd-unit">Menit</span></div>
+    // Tampilan Khusus Tema "EXTRAORDINARY" 2026 + 1 Foto & 1 Video Spilan dari Drive
+    function renderExtraordinaryTeaser(yearObj) {
+      filteredItems = yearObj.media || [];
+      const sneakPhoto = filteredItems.find(m => m.type === "image");
+      const sneakVideo = filteredItems.find(m => m.type === "video");
+
+      let sneakCardsHtml = "";
+      if (sneakPhoto || sneakVideo) {
+        const photoIdx = filteredItems.indexOf(sneakPhoto);
+        const videoIdx = filteredItems.indexOf(sneakVideo);
+
+        sneakCardsHtml = `
+          <div class="sneak-grid">
+            ${sneakPhoto ? `
+              <div class="sneak-card" onclick="openModal(${photoIdx})">
+                <div class="sneak-media">
+                  <img src="${sneakPhoto.fullUrl}" alt="Sneak Peek Photo 2026" />
+                  <span class="sneak-badge">First Look · Foto</span>
+                </div>
+                <div class="sneak-foot">
+                  <span>${escapeHtml(sneakPhoto.caption || "Spilan Visual Extraordinary 2026")}</span>
+                  <span style="color:var(--accent-gold); font-size:12px;">Perbesar &#8599;</span>
+                </div>
+              </div>
+            ` : ""}
+
+            ${sneakVideo ? `
+              <div class="sneak-card" onclick="openModal(${videoIdx})">
+                <div class="sneak-media">
+                  <img src="${sneakVideo.thumbUrl}" alt="Sneak Peek Video 2026" />
+                  <span class="sneak-badge">Teaser · Video</span>
+                  <div class="play-circle">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <div class="sneak-foot">
+                  <span>${escapeHtml(sneakVideo.caption || "Cuplikan Teaser Extraordinary 2026")}</span>
+                  <span style="color:var(--accent-gold); font-size:12px;">Putar &#9654;</span>
+                </div>
+              </div>
+            ` : ""}
           </div>
-          ${archive.length > 0 ? `
-            <button class="btn-dark" style="background:#F7F5F0; color:#141413; border:none; cursor:pointer;" onclick="selectEdition(0)">
-              Lihat Arsip Tahun Sebelumnya &#8594;
-            </button>
+        `;
+      }
+
+      stageEl.innerHTML = `
+        <div class="extraordinary-stage">
+          <div class="ex-top">
+            <div>
+              <span class="ex-kicker">19 Desember 2026 · Special Edition</span>
+              <h2 class="ex-title">Beyond The Ordinary:<br/><span>${escapeHtml(EVENT_2026.themeTitle)}</span></h2>
+              <p class="ex-desc">${escapeHtml(EVENT_2026.subtitle)}</p>
+            </div>
+
+            <div class="cd-row">
+              <div class="cd-card"><span class="cd-val" id="cdD">--</span><span class="cd-unit">Hari</span></div>
+              <div class="cd-card"><span class="cd-val" id="cdH">--</span><span class="cd-unit">Jam</span></div>
+              <div class="cd-card"><span class="cd-val" id="cdM">--</span><span class="cd-unit">Menit</span></div>
+            </div>
+          </div>
+
+          ${sneakCardsHtml}
+
+          ${archive.length > 1 ? `
+            <div style="margin-top: 32px; text-align: center;">
+              <button class="btn-dark" style="background:rgba(255,255,255,0.1); border:1px solid rgba(255,255,255,0.18); cursor:pointer;" onclick="selectEdition(1)">
+                Telusuri Arsip Tahun Sebelumnya &#8594;
+              </button>
+            </div>
           ` : ""}
         </div>
       `;
 
-      const target = new Date(TEASER_2026.targetDate).getTime();
+      const target = new Date(EVENT_2026.targetDate).getTime();
       function tick() {
         const diff = Math.max(0, target - Date.now());
         const d = Math.floor(diff / 86400000);
@@ -1048,6 +1213,7 @@
     const modalBlurEl = document.getElementById("modalBlurBg");
 
     function openModal(idx) {
+      if (idx < 0 || !filteredItems[idx]) return;
       currentIndex = idx;
       renderModalItem();
       modalEl.classList.add("open");
@@ -1063,7 +1229,7 @@
     function renderModalItem() {
       const item = filteredItems[currentIndex];
       const yr = archive[selectedEdition];
-      document.getElementById("modalCount").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(filteredItems.length).padStart(2, "0")} · ${yr.yearTitle}`;
+      document.getElementById("modalCount").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(filteredItems.length).padStart(2, "0")} · ${yr ? yr.yearTitle : "2026"}`;
       document.getElementById("modalCaption").textContent = item.caption || item.name;
       modalBlurEl.style.backgroundImage = `url('${item.thumbUrl}')`;
 
