@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <title>Green Pramuka Square — Extraordinary Archive</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,6 +37,7 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       position: relative;
+      width: 100%;
     }
 
     /* Subtle Artbook Paper Grain Overlay */
@@ -46,7 +47,7 @@
       inset: 0;
       pointer-events: none;
       z-index: 9998;
-      opacity: 0.028;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
     }
 
@@ -65,20 +66,20 @@
     .header {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 26px 28px 16px;
+      padding: 24px 28px 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.12em;
+      font-size: 12.5px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
@@ -87,30 +88,25 @@
       border-radius: 50%;
       background: var(--accent);
       box-shadow: 0 0 0 4px var(--accent-soft);
+      flex-shrink: 0;
     }
 
     .header-meta {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 16px;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     /* Hero Bento Showcase */
     .hero-bento {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 12px 28px 20px;
+      padding: 8px 28px 20px;
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 20px;
       align-items: stretch;
-    }
-
-    @media (max-width: 920px) {
-      .hero-bento { grid-template-columns: 1fr; padding: 12px 18px 16px; gap: 14px; }
-      .header { padding: 20px 18px 12px; }
     }
 
     .hero-card-text {
@@ -141,9 +137,9 @@
 
     .hero-title {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.6rem, 4.6vw, 4.3rem);
+      font-size: clamp(2.4rem, 4.6vw, 4.3rem);
       font-weight: 400;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.02em;
     }
 
@@ -169,6 +165,7 @@
     .btn-dark {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--text-ink);
       color: #FFFFFF;
@@ -184,6 +181,7 @@
     .btn-upload {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       background: var(--bg-canvas);
       color: var(--text-ink);
@@ -257,29 +255,24 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* =====================================================================
-       KILAS BALIK PERJALANAN (Bento Milestone Ribbon)
-       ===================================================================== */
+    /* Kilas Balik Perjalanan */
     .flashback-wrap {
       max-width: 1360px;
-      margin: 0 auto 28px;
+      margin: 0 auto 24px;
       padding: 0 28px;
     }
-    @media (max-width: 920px) { .flashback-wrap { padding: 0 18px; } }
 
     .flashback-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-    @media (max-width: 920px) { .flashback-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 480px) { .flashback-grid { grid-template-columns: 1fr; } }
 
     .stat-card {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 22px 24px;
+      padding: 20px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -287,7 +280,7 @@
     }
 
     .stat-kicker {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--text-muted);
@@ -296,34 +289,29 @@
 
     .stat-num {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 38px;
+      font-size: 36px;
       line-height: 1;
       color: var(--text-ink);
     }
 
-    .stat-num span {
-      color: var(--accent);
-    }
-
     .stat-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--text-muted);
       line-height: 1.45;
     }
 
-    /* Sticky Floating Pill Bar */
+    /* Sticky Floating Pill Bar (Desktop Capsule, Mobile Rounded Card) */
     .sticky-controls {
       position: sticky;
-      top: 12px;
+      top: 10px;
       z-index: 90;
       max-width: 1360px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       padding: 0 28px;
     }
-    @media (max-width: 920px) { .sticky-controls { padding: 0 18px; } }
 
     .pill-dock {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 99px;
@@ -333,7 +321,6 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      flex-wrap: wrap;
     }
 
     .year-group {
@@ -341,6 +328,7 @@
       gap: 6px;
       overflow-x: auto;
       scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
     }
     .year-group::-webkit-scrollbar { display: none; }
 
@@ -359,6 +347,7 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
+      flex-shrink: 0;
     }
 
     .year-pill:hover { color: var(--text-ink); background: var(--bg-canvas); }
@@ -381,7 +370,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-shrink: 0;
     }
 
     .cat-select {
@@ -394,6 +383,7 @@
       color: var(--text-ink);
       cursor: pointer;
       outline: none;
+      max-width: 180px;
     }
 
     .seg-toggle {
@@ -426,9 +416,8 @@
     .main-wrap {
       max-width: 1360px;
       margin: 0 auto;
-      padding: 0 28px 88px;
+      padding: 0 28px 80px;
     }
-    @media (max-width: 920px) { .main-wrap { padding: 0 18px 64px; } }
 
     /* =====================================================================
        2026 "EXTRAORDINARY" SNEAK PEEK STAGE
@@ -441,10 +430,6 @@
       position: relative;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    @media (max-width: 920px) {
-      .extraordinary-stage { padding: 32px 20px; border-radius: 20px; }
     }
 
     .extraordinary-stage::before {
@@ -471,9 +456,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       color: var(--accent-gold);
       border: 1px solid rgba(212, 163, 115, 0.35);
       padding: 6px 14px;
@@ -483,9 +468,9 @@
 
     .ex-title {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: clamp(2.6rem, 5vw, 4.4rem);
+      font-size: clamp(2.4rem, 5vw, 4.4rem);
       font-weight: 400;
-      line-height: 0.98;
+      line-height: 1.02;
       letter-spacing: -0.02em;
     }
 
@@ -515,7 +500,7 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 14px;
       padding: 12px 16px;
-      min-width: 70px;
+      min-width: 68px;
       text-align: center;
     }
     .cd-val {
@@ -538,8 +523,6 @@
       column-count: 3;
       column-gap: 20px;
     }
-    @media (max-width: 900px) { .sneak-masonry { column-count: 2; } }
-    @media (max-width: 580px) { .sneak-masonry { column-count: 1; } }
 
     .sneak-item {
       break-inside: avoid;
@@ -561,9 +544,7 @@
       width: 100%;
       height: auto;
       display: block;
-      transition: transform 0.6s var(--ease);
     }
-    .sneak-item:hover img { transform: scale(1.03); }
 
     .sneak-badge {
       position: absolute;
@@ -592,9 +573,7 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 12px 30px rgba(0,0,0,0.45);
-      transition: transform 0.25s var(--ease);
     }
-    .sneak-item:hover .play-circle { transform: translate(-50%, -50%) scale(1.1); }
 
     .sneak-pov-card {
       break-inside: avoid;
@@ -602,11 +581,11 @@
       background: linear-gradient(145deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02));
       border: 1px solid rgba(212, 163, 115, 0.28);
       border-radius: 16px;
-      padding: 28px 24px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
     }
 
     /* =====================================================================
@@ -616,8 +595,6 @@
       column-count: 3;
       column-gap: 20px;
     }
-    @media (max-width: 1024px) { .natural-masonry { column-count: 2; column-gap: 16px; } }
-    @media (max-width: 600px)  { .natural-masonry { column-count: 1; } }
 
     .media-tile {
       break-inside: avoid;
@@ -657,10 +634,6 @@
       opacity: 1;
     }
 
-    .media-tile:hover img.loaded {
-      transform: scale(1.03);
-    }
-
     .video-tag {
       position: absolute;
       top: 12px; right: 12px;
@@ -689,16 +662,16 @@
     }
     .media-tile:hover .hover-caption { opacity: 1; }
 
-    /* Kartu Doa & POV yang Berbaur Langsung */
+    /* Kartu Doa & POV */
     .pov-prayer-tile {
       break-inside: avoid;
       margin-bottom: 20px;
       border-radius: 16px;
-      padding: 28px 26px;
+      padding: 26px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 18px;
       opacity: 0;
       transform: translateY(24px);
       transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
@@ -752,7 +725,7 @@
 
     .pov-quote {
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 23px;
+      font-size: 22px;
       line-height: 1.35;
       font-weight: 400;
     }
@@ -772,7 +745,7 @@
       display: none;
       flex-direction: column;
       justify-content: space-between;
-      padding: 20px 28px;
+      padding: 18px 24px;
       background: #111110;
       color: #FFFFFF;
     }
@@ -791,11 +764,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
-    .modal-count { font-size: 13px; color: rgba(255,255,255,0.75); }
+    .modal-count { font-size: 12.5px; color: rgba(255,255,255,0.75); }
 
     .modal-actions {
       display: flex;
@@ -807,19 +780,17 @@
       background: rgba(255,255,255,0.12);
       border: 1px solid rgba(255,255,255,0.2);
       color: #FFFFFF;
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: 99px;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 500;
       text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
+      gap: 5px;
     }
-    .modal-btn:hover { background: rgba(255,255,255,0.24); }
     .modal-btn.playing {
       background: var(--accent-gold);
       border-color: var(--accent-gold);
@@ -833,21 +804,22 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      margin: 14px 0;
+      margin: 12px 0;
+      touch-action: pan-y;
     }
 
     .modal-stage img {
-      max-height: 78vh;
-      max-width: 88vw;
+      max-height: 76vh;
+      max-width: 92vw;
       object-fit: contain;
       border-radius: 10px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
 
     .modal-stage iframe {
-      width: 86vw;
+      width: 90vw;
       max-width: 1000px;
-      height: 74vh;
+      height: 70vh;
       border: none;
       border-radius: 12px;
       background: #000;
@@ -856,24 +828,24 @@
     .modal-nav {
       position: absolute;
       top: 50%; transform: translateY(-50%);
-      width: 44px; height: 44px;
+      width: 42px; height: 42px;
       border-radius: 50%;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.2);
       color: #FFFFFF;
-      font-size: 18px;
+      font-size: 16px;
       cursor: pointer;
     }
-    .nav-prev { left: 0; }
-    .nav-next { right: 0; }
+    .nav-prev { left: 4px; }
+    .nav-next { right: 4px; }
 
     .modal-caption {
       text-align: center;
       font-family: 'Instrument Serif', Georgia, serif;
-      font-size: 22px;
+      font-size: 20px;
       max-width: 720px;
       margin: 0 auto;
-      min-height: 28px;
+      min-height: 24px;
     }
 
     footer {
@@ -881,13 +853,71 @@
       margin: 0 auto;
       border-top: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 24px 28px;
+      padding: 22px 28px;
       font-size: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       MOBILE RESPONSIVE POLISH (Layar <= 768px)
+       ===================================================================== */
+    @media (max-width: 920px) {
+      .hero-bento { grid-template-columns: 1fr; padding: 8px 16px 16px; gap: 14px; }
+      .header { padding: 18px 16px 10px; }
+      .flashback-wrap { padding: 0 16px; margin-bottom: 18px; }
+      .flashback-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .sticky-controls { padding: 0 16px; margin-bottom: 18px; }
+      .main-wrap { padding: 0 16px 64px; }
+      .natural-masonry, .sneak-masonry { column-count: 2; column-gap: 12px; }
+      .media-tile, .pov-prayer-tile, .sneak-item, .sneak-pov-card { margin-bottom: 12px; }
+    }
+
+    @media (max-width: 640px) {
+      .hero-card-text { padding: 24px 20px; border-radius: 18px; gap: 18px; }
+      .hero-cta-row { flex-direction: column; width: 100%; }
+      .hero-cta-row a { width: 100%; }
+      .hero-media-box { min-height: 250px; border-radius: 18px; }
+
+      .stat-card { padding: 16px; border-radius: 14px; }
+      .stat-num { font-size: 28px; }
+
+      /* Ubah pill-dock dari kapsul jadi kartu membulat rapi di HP agar tidak pecah */
+      .pill-dock {
+        border-radius: 16px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .year-group { width: 100%; padding-bottom: 2px; }
+      .year-pill { padding: 7px 13px; font-size: 12px; }
+
+      .filter-right {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .cat-select { flex: 1; max-width: none; font-size: 12px; padding: 7px 10px; }
+      .seg-toggle button { padding: 5px 10px; font-size: 11.5px; }
+
+      .extraordinary-stage { padding: 24px 16px; border-radius: 18px; }
+      .ex-top { gap: 16px; padding-bottom: 22px; margin-bottom: 22px; }
+      .cd-row { width: 100%; justify-content: space-between; }
+      .cd-card { flex: 1; min-width: 0; padding: 10px 8px; }
+      .cd-val { font-size: 26px; }
+
+      /* Di HP kecil pakai 1 kolom penuh agar foto & kartu doa lega terbaca */
+      .natural-masonry, .sneak-masonry { column-count: 1; }
+      .pov-prayer-tile { padding: 22px 20px; }
+      .pov-quote { font-size: 20px; }
+
+      .story-modal { padding: 14px 14px; }
+      .modal-nav { width: 34px; height: 34px; font-size: 14px; }
+      footer { padding: 20px 16px; }
     }
   </style>
 </head>
@@ -903,7 +933,7 @@
       <span>Green Pramuka Square</span>
     </div>
     <div class="header-meta">
-      <span id="statusBadge" style="color: var(--accent); font-weight: 600;">Memuat...</span>
+      <span id="statusBadge">Memuat...</span>
     </div>
   </header>
 
@@ -913,7 +943,7 @@
       <span class="hero-badge">Anniversary Memory Archive</span>
       <div>
         <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Extraordinary</em></h1>
-        <p class="hero-sub" style="margin-top: 14px;">
+        <p class="hero-sub" style="margin-top: 12px;">
           Rekam jejak perjalanan keluarga besar Green Pramuka Square—merangkum cerita di balik layar, kekompakan lintas divisi, dan setiap momen kebersamaan dari tahun ke tahun.
         </p>
       </div>
@@ -926,7 +956,7 @@
     <div class="hero-media-box" id="heroSlideshow"></div>
   </section>
 
-  <!-- Kilas Balik Perjalanan (Count-Up Milestone Strip) -->
+  <!-- Kilas Balik Perjalanan -->
   <section class="flashback-wrap" aria-label="Kilas Balik Perjalanan">
     <div class="flashback-grid">
       <div class="stat-card">
@@ -946,13 +976,13 @@
       </div>
       <div class="stat-card">
         <div class="stat-kicker">Tema 2026</div>
-        <div class="stat-num" style="font-size: 32px; color: var(--accent);">Extraordinary</div>
+        <div class="stat-num" style="font-size: 30px; color: var(--accent);">Extraordinary</div>
         <div class="stat-desc">Babak baru perayaan pada 19 Desember 2026.</div>
       </div>
     </div>
   </section>
 
-  <!-- Sticky Floating Pill Bar -->
+  <!-- Sticky Controls -->
   <div class="sticky-controls" id="archiveGrid">
     <div class="pill-dock">
       <div class="year-group" id="yearTabs"></div>
@@ -982,18 +1012,18 @@
     <span id="syncText"></span>
   </footer>
 
-  <!-- Fullscreen Story Modal -->
+  <!-- Fullscreen Story Modal (Dengan Dukungan Touch Swipe di HP) -->
   <div class="story-modal" id="storyModal">
     <div class="modal-blur-bg" id="modalBlurBg"></div>
     <div class="modal-bar">
       <span class="modal-count" id="modalCount">01 / 10</span>
       <div class="modal-actions">
-        <button class="modal-btn" id="autoplayBtn" onclick="toggleModalAutoplay()">&#9654; Putar Slideshow</button>
-        <a class="modal-btn" id="downloadBtn" href="#" target="_blank" rel="noopener">&#8595; Unduh Asli</a>
-        <button class="modal-btn" id="modalClose">Tutup [ESC]</button>
+        <button class="modal-btn" id="autoplayBtn" onclick="toggleModalAutoplay()">&#9654; Slideshow</button>
+        <a class="modal-btn" id="downloadBtn" href="#" target="_blank" rel="noopener">&#8595; Unduh</a>
+        <button class="modal-btn" id="modalClose">Tutup</button>
       </div>
     </div>
-    <div class="modal-stage">
+    <div class="modal-stage" id="modalStageArea">
       <button class="modal-nav nav-prev" id="prevBtn">&#8592;</button>
       <div id="modalMedia"></div>
       <button class="modal-nav nav-next" id="nextBtn">&#8594;</button>
@@ -1009,16 +1039,15 @@
 
     // =========================================================================
     // 2. LINK FOLDER GOOGLE DRIVE UNTUK SUMBANG FOTO & VIDEO ACARA
-    //    Buat 1 folder khusus di Drive Anda -> Share -> "Anyone with the link" -> "Editor"
-    //    Lalu tempel link folder tersebut di bawah ini (dan daftarkan ID-nya di Code.gs).
     // =========================================================================
     const CONTRIBUTE_DRIVE_URL = "https://drive.google.com/drive/folders/1txq82lvEgyzHJmUViHjSkMaEBp7uWxbj?usp=sharing";
 
     // =========================================================================
     // 3. KONFIGURASI TEMA 2026: "EXTRAORDINARY" (19 Desember 2026)
+    //    Otomatis berubah menjadi galeri penuh begitu file di folder 2026 > 2 item
+    //    ATAU setelah tanggal acara tiba, tanpa perlu edit kode manual.
     // =========================================================================
     const EVENT_2026 = {
-      isTeaserMode: true,
       tabLabel: "2026 · Extraordinary",
       themeTitle: "Extraordinary",
       subtitle: "Menuju 19 Desember 2026 — sebuah babak perayaan yang dirancang melampaui ekspektasi. Intip cuplikan perdana sebelum seluruh dokumentasi dibuka.",
@@ -1083,7 +1112,6 @@
     const filterControlsEl = document.getElementById("filterControls");
     const stageEl = document.getElementById("stageContainer");
 
-    // Set Link Upload Kontribusi
     const heroUploadBtn = document.getElementById("heroUploadBtn");
     if (CONTRIBUTE_DRIVE_URL && !CONTRIBUTE_DRIVE_URL.includes("GANTI_DENGAN")) {
       heroUploadBtn.href = CONTRIBUTE_DRIVE_URL;
@@ -1091,7 +1119,15 @@
       heroUploadBtn.style.display = "none";
     }
 
-    // Scroll Progress Bar Listener
+    // Fungsi Pintar: Cek apakah edisi 2026 masih dalam mode Teaser atau sudah jadi Galeri Penuh
+    function isEditionInTeaserMode(idx) {
+      if (idx !== 0 || !archive[0]) return false;
+      const count = archive[0].totalItems || 0;
+      const eventPassed = Date.now() >= new Date(EVENT_2026.targetDate).getTime();
+      // Jika file sudah lebih dari 2 (bukan cuma 1 foto & 1 video spilan) ATAU hari-H sudah tiba -> otomatis buka galeri penuh!
+      return count <= 2 && !eventPassed;
+    }
+
     window.addEventListener("scroll", () => {
       const scrollTop = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1099,7 +1135,6 @@
       document.getElementById("scrollProgress").style.width = `${pct}%`;
     });
 
-    // Animasi Count-Up untuk Kilas Balik
     function runCountUp(el, target) {
       const duration = 1200;
       const startTime = performance.now();
@@ -1114,7 +1149,6 @@
     }
 
     async function init() {
-      // Jalankan animasi angka tahun perjalanan
       document.querySelectorAll(".count-up").forEach(el => {
         const t = parseInt(el.dataset.target, 10);
         if (t > 0) runCountUp(el, t);
@@ -1128,7 +1162,6 @@
           const total = archive.reduce((sum, y) => sum + y.totalItems, 0);
           document.getElementById("statusBadge").textContent = `${archive.length} Edisi · ${total} Momen`;
 
-          // Update & animasikan angka Kilas Balik dari data nyata
           runCountUp(document.getElementById("statEditions"), archive.length);
           runCountUp(document.getElementById("statMedia"), total);
 
@@ -1157,12 +1190,12 @@
       }
 
       yearTabsEl.innerHTML = archive.map((yr, idx) => {
-        const is2026 = idx === 0 && EVENT_2026.isTeaserMode;
-        const label = is2026 ? EVENT_2026.tabLabel : yr.yearTitle;
+        const teaserActive = isEditionInTeaserMode(idx);
+        const label = teaserActive ? EVENT_2026.tabLabel : yr.yearTitle;
         return `
           <button class="year-pill ${selectedEdition === idx ? 'active' : ''}" onclick="selectEdition(${idx})">
             <span>${escapeHtml(label)}</span>
-            ${is2026
+            ${teaserActive
               ? `<span class="soon-chip">19 Des</span>`
               : `<span style="opacity:0.65; font-size:11px;">${yr.totalItems}</span>`
             }
@@ -1183,7 +1216,7 @@
         return;
       }
 
-      if (idx === 0 && EVENT_2026.isTeaserMode) {
+      if (isEditionInTeaserMode(idx)) {
         filterControlsEl.style.display = "none";
         renderExtraordinaryTeaser(yearObj);
       } else {
@@ -1271,7 +1304,7 @@
 
           ${sneakMasonryHtml}
 
-          <div style="margin-top: 28px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <div style="margin-top: 24px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
             ${hasUploadLink ? `
               <a href="${CONTRIBUTE_DRIVE_URL}" target="_blank" rel="noopener" class="btn-dark" style="background: var(--accent-gold); color: #141413;">
                 &#8593; Sumbang Foto &amp; Video 2026
@@ -1393,7 +1426,7 @@
       document.querySelectorAll(".media-tile, .pov-prayer-tile").forEach(el => observer.observe(el));
     }
 
-    // Story Modal + TV Slideshow + Direct Download
+    // Story Modal + TV Slideshow + Direct Download + Touch Swipe
     const modalEl = document.getElementById("storyModal");
     const modalMediaEl = document.getElementById("modalMedia");
     const modalBlurEl = document.getElementById("modalBlurBg");
@@ -1420,7 +1453,7 @@
         stopModalAutoplay();
       } else {
         autoplayBtnEl.classList.add("playing");
-        autoplayBtnEl.innerHTML = "&#9646;&#9646; Jeda Slideshow";
+        autoplayBtnEl.innerHTML = "&#9646;&#9646; Jeda";
         modalAutoplayTimer = setInterval(() => {
           currentIndex = (currentIndex + 1) % filteredItems.length;
           renderModalItem();
@@ -1434,7 +1467,7 @@
         modalAutoplayTimer = null;
       }
       autoplayBtnEl.classList.remove("playing");
-      autoplayBtnEl.innerHTML = "&#9654; Putar Slideshow";
+      autoplayBtnEl.innerHTML = "&#9654; Slideshow";
     }
 
     function renderModalItem() {
@@ -1443,7 +1476,6 @@
       document.getElementById("modalCount").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(filteredItems.length).padStart(2, "0")} · ${yr ? yr.yearTitle : "2026"}`;
       document.getElementById("modalCaption").textContent = (item.caption && item.caption.trim()) ? item.caption.trim() : "";
       modalBlurEl.style.backgroundImage = `url('${item.thumbUrl}')`;
-
       downloadBtnEl.href = `https://drive.google.com/uc?export=download&id=${item.id}`;
 
       if (item.type === "image") {
@@ -1454,23 +1486,41 @@
       }
     }
 
-    document.getElementById("modalClose").addEventListener("click", closeModal);
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      stopModalAutoplay();
-      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
-      renderModalItem();
-    });
-    document.getElementById("nextBtn").addEventListener("click", () => {
+    function nextItem() {
       stopModalAutoplay();
       currentIndex = (currentIndex + 1) % filteredItems.length;
       renderModalItem();
-    });
+    }
+
+    function prevItem() {
+      stopModalAutoplay();
+      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+      renderModalItem();
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("prevBtn").addEventListener("click", prevItem);
+    document.getElementById("nextBtn").addEventListener("click", nextItem);
+
+    // Dukungan Touch Swipe di Layar Sentuh HP
+    let touchStartX = 0;
+    const modalStageArea = document.getElementById("modalStageArea");
+    modalStageArea.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    modalStageArea.addEventListener("touchend", (e) => {
+      const diffX = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diffX) > 45) {
+        if (diffX < 0) nextItem();
+        else prevItem();
+      }
+    }, { passive: true });
 
     document.addEventListener("keydown", (e) => {
       if (!modalEl.classList.contains("open")) return;
       if (e.key === "Escape") closeModal();
-      if (e.key === "ArrowLeft") { stopModalAutoplay(); currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length; renderModalItem(); }
-      if (e.key === "ArrowRight") { stopModalAutoplay(); currentIndex = (currentIndex + 1) % filteredItems.length; renderModalItem(); }
+      if (e.key === "ArrowLeft") prevItem();
+      if (e.key === "ArrowRight") nextItem();
     });
 
     function escapeHtml(str) {
