@@ -3,604 +3,671 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Green Pramuka Square — Digital Memory Book</title>
+  <title>Green Pramuka Square — Anniversary Archive</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg-canvas: #F5F2EB;
-      --bg-paper: #FFFFFF;
-      --bg-stone: #E8E3D8;
-      --bg-dark: #161615;
-      --text-ink: #181817;
-      --text-muted: #66635C;
-      --accent-bronze: #8A5A36;
-      --accent-gold: #C89D6C;
-      --border-fine: rgba(24, 24, 23, 0.12);
-      --ease-book: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-canvas: #F5F4F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #EAE7E1;
+      --bg-dark: #141413;
+      --text-ink: #141413;
+      --text-muted: #686660;
+      --accent: #8A5A36;
+      --accent-soft: rgba(138, 90, 54, 0.12);
+      --border: rgba(20, 20, 19, 0.09);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
-    body {
-      background-color: var(--bg-canvas);
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-canvas);
       color: var(--text-ink);
       font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
-      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     /* Top Header */
-    .topbar {
-      max-width: 1280px;
+    .header {
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 24px 28px;
+      padding: 28px 28px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border-fine);
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.15em;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
-    .brand-dot {
-      width: 7px; height: 7px;
+    .pulse-dot {
+      width: 8px; height: 8px;
       border-radius: 50%;
-      background: var(--accent-bronze);
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
     }
 
-    .top-nav {
-      display: flex;
-      gap: 20px;
-      font-size: 13px;
-    }
-
-    .top-nav a {
-      text-decoration: none;
-      color: var(--text-muted);
-      transition: color 0.2s;
-    }
-    .top-nav a:hover { color: var(--text-ink); }
-
-    /* Edition Selector (Timeline Tabs) */
-    .edition-bar {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 24px 28px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .edition-tabs {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-    .edition-tabs::-webkit-scrollbar { display: none; }
-
-    .ed-tab {
-      background: transparent;
-      border: 1px solid var(--border-fine);
-      padding: 10px 20px;
-      border-radius: 99px;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.25s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ed-tab:hover { border-color: var(--text-ink); color: var(--text-ink); }
-
-    .ed-tab.active {
-      background: var(--text-ink);
-      border-color: var(--text-ink);
-      color: #FFFFFF;
-    }
-
-    .badge-soon {
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 2px 7px;
-      border-radius: 99px;
-      background: var(--accent-bronze);
-      color: #FFFFFF;
-      font-weight: 600;
-    }
-
-    /* Sub-category Filter */
-    .sub-filter {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .sub-pill {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-fine);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-family: inherit;
+    .header-meta {
       font-size: 12.5px;
       color: var(--text-muted);
-      cursor: pointer;
-    }
-    .sub-pill.active {
-      border-color: var(--accent-bronze);
-      color: var(--accent-bronze);
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 20px;
     }
 
-    /* =====================================================================
-       1. COFFEE-TABLE PHOTOBOOK VIEWER (Rapi, Seragam, Efek Balik Halaman)
-       ===================================================================== */
-    .book-wrapper {
-      max-width: 1280px;
-      margin: 8px auto 64px;
-      padding: 0 28px;
+    .header-meta a {
+      color: var(--text-ink);
+      text-decoration: none;
+      font-weight: 500;
     }
+    .header-meta a:hover { color: var(--accent); }
 
-    .photobook-stage {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-fine);
-      border-radius: 16px;
-      box-shadow: 0 24px 60px -20px rgba(24, 24, 23, 0.12), 0 4px 12px rgba(0,0,0,0.03);
-      overflow: hidden;
+    /* Hero Bento Showcase */
+    .hero-bento {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 12px 28px 28px;
       display: grid;
-      grid-template-columns: 1.55fr 1fr;
-      min-height: 540px;
-      position: relative;
-    }
-
-    /* Garis lipatan tengah buku (Spine Crease) */
-    .photobook-stage::after {
-      content: "";
-      position: absolute;
-      top: 0; bottom: 0;
-      left: 60.7%;
-      width: 24px;
-      background: linear-gradient(90deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.04) 50%, rgba(0,0,0,0) 100%);
-      pointer-events: none;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: stretch;
     }
 
     @media (max-width: 920px) {
-      .photobook-stage { grid-template-columns: 1fr; min-height: auto; }
-      .photobook-stage::after { display: none; }
-      .topbar, .edition-bar, .book-wrapper { padding-left: 18px; padding-right: 18px; }
+      .hero-bento { grid-template-columns: 1fr; padding: 12px 18px 20px; gap: 14px; }
+      .header { padding: 20px 18px 12px; }
+      .header-meta .hide-sm { display: none; }
     }
 
-    /* Halaman Kiri: Bingkai Foto Seragam */
-    .book-left {
-      background: #1C1B1A;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-    }
-
-    /* Background blur halus agar foto portrait maupun landscape tetap penuh & rapi */
-    .book-photo-backdrop {
-      position: absolute;
-      inset: -10%;
-      background-size: cover;
-      background-position: center;
-      filter: blur(28px) brightness(0.45);
-      transition: background-image 0.5s ease;
-    }
-
-    .book-photo-main {
-      position: relative;
-      z-index: 2;
-      max-width: 92%;
-      max-height: 90%;
-      object-fit: contain;
-      border-radius: 4px;
-      box-shadow: 0 12px 32px rgba(0,0,0,0.45);
-      transition: opacity 0.4s var(--ease-book), transform 0.45s var(--ease-book);
-    }
-
-    .book-photo-main.flipping {
-      opacity: 0;
-      transform: scale(0.97) translateX(-12px);
-    }
-
-    .book-left iframe {
-      position: relative;
-      z-index: 2;
-      width: 92%;
-      height: 88%;
-      border: none;
-      border-radius: 6px;
-      background: #000;
-    }
-
-    /* Tombol Prev/Next di atas foto */
-    .page-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 5;
-      width: 42px; height: 42px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border-fine);
-      color: var(--text-ink);
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      transition: transform 0.2s, background 0.2s;
-    }
-    .page-arrow:hover { background: #FFFFFF; transform: translateY(-50%) scale(1.08); }
-    .arrow-prev { left: 14px; }
-    .arrow-next { right: 14px; }
-
-    /* Halaman Kanan: Catatan Momen & Navigasi Halaman */
-    .book-right {
-      padding: 40px 36px;
+    .hero-card-text {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: var(--bg-paper);
+      gap: 24px;
     }
 
-    .page-header-meta {
-      display: flex;
-      justify-content: space-between;
+    .hero-badge {
+      display: inline-flex;
       align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 6px 14px;
+      border-radius: 99px;
       font-size: 11.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-bronze);
       font-weight: 600;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border-fine);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      width: fit-content;
     }
 
-    .page-story {
-      margin: auto 0;
-      padding: 24px 0;
+    .hero-title {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.6rem, 4.6vw, 4.2rem);
+      font-weight: 400;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
     }
 
-    .page-edition-label {
-      font-size: 12.5px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
     }
 
-    .page-caption {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--text-ink);
-      margin-bottom: 16px;
-    }
-
-    .page-note {
-      font-size: 13.5px;
+    .hero-sub {
+      font-size: 14.5px;
       color: var(--text-muted);
       line-height: 1.65;
+      max-width: 480px;
     }
 
-    .page-controls {
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-dark {
+      background: var(--text-ink);
+      color: #FFFFFF;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: transform 0.25s var(--ease), background 0.2s;
+    }
+    .btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: var(--bg-canvas);
+      color: var(--text-ink);
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: var(--text-ink); }
+
+    /* Hero Auto-Slideshow Frame */
+    .hero-media-box {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      min-height: 360px;
+      aspect-ratio: 4 / 3;
+    }
+
+    .slide-item {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1.2s ease-in-out;
+    }
+    .slide-item.active { opacity: 1; }
+
+    .slide-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transform: scale(1);
+      transition: transform 7.5s linear;
+    }
+    .slide-item.active img { transform: scale(1.07); }
+
+    .slide-bar {
+      position: absolute;
+      bottom: 14px; left: 14px; right: 14px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 18px;
-      border-top: 1px solid var(--border-fine);
+      gap: 12px;
     }
 
-    .btn-flip {
-      background: var(--bg-canvas);
-      border: 1px solid var(--border-fine);
-      padding: 9px 18px;
+    /* Sticky Floating Pill Bar (Tahun & Kategori) */
+    .sticky-controls {
+      position: sticky;
+      top: 12px;
+      z-index: 90;
+      max-width: 1360px;
+      margin: 0 auto 24px;
+      padding: 0 28px;
+    }
+    @media (max-width: 920px) { .sticky-controls { padding: 0 18px; } }
+
+    .pill-dock {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 8px 12px;
+      box-shadow: 0 12px 32px -12px rgba(20, 20, 19, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .year-group {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .year-group::-webkit-scrollbar { display: none; }
+
+    .year-pill {
+      background: transparent;
+      border: none;
+      padding: 8px 16px;
       border-radius: 99px;
       font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.25s var(--ease);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .year-pill:hover { color: var(--text-ink); background: var(--bg-canvas); }
+    .year-pill.active {
+      background: var(--text-ink);
+      color: #FFFFFF;
+    }
+
+    .soon-chip {
+      font-size: 9.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 2px 7px;
+      border-radius: 99px;
+    }
+
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-select {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 7px 14px;
+      font-family: inherit;
       font-size: 12.5px;
+      color: var(--text-ink);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .seg-toggle {
+      display: flex;
+      background: var(--bg-canvas);
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .seg-toggle button {
+      background: transparent;
+      border: none;
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-family: inherit;
+      font-size: 12px;
       font-weight: 500;
+      color: var(--text-muted);
       cursor: pointer;
       transition: all 0.2s;
     }
-    .btn-flip:hover { background: var(--text-ink); color: #FFFFFF; border-color: var(--text-ink); }
-
-    /* Filmstrip Thumbnail Selector di Bawah Buku */
-    .filmstrip {
-      display: flex;
-      gap: 10px;
-      overflow-x: auto;
-      padding: 18px 4px 8px;
-      margin-top: 12px;
-      scrollbar-width: thin;
+    .seg-toggle button.active {
+      background: var(--bg-card);
+      color: var(--text-ink);
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
 
-    .strip-thumb {
-      flex: 0 0 76px;
-      height: 56px;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 2px solid transparent;
-      opacity: 0.55;
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 28px 72px;
+    }
+    @media (max-width: 920px) { .main-wrap { padding: 0 18px 56px; } }
+
+    /* =====================================================================
+       KEKINIAN BENTO / MODERN CARD GRID (Foto & Video Drive)
+       ===================================================================== */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 1024px) { .bento-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+    @media (max-width: 620px)  { .bento-grid { grid-template-columns: 1fr; } }
+
+    .media-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      background: var(--bg-stone);
-      position: relative;
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      transition: opacity 0.65s var(--ease), transform 0.65s var(--ease), box-shadow 0.3s ease;
     }
-    .strip-thumb img {
+
+    .media-tile.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .media-tile:hover {
+      transform: translateY(-4px) scale(1.005);
+      box-shadow: 0 20px 40px -16px rgba(20, 20, 19, 0.16);
+    }
+
+    .tile-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--bg-soft);
+    }
+
+    .tile-frame img {
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center 20%;
       display: block;
+      transition: transform 0.65s var(--ease);
     }
-    .strip-thumb:hover { opacity: 0.9; }
-    .strip-thumb.active {
-      opacity: 1;
-      border-color: var(--accent-bronze);
-      transform: translateY(-3px);
+
+    .media-tile:hover .tile-frame img {
+      transform: scale(1.05);
+    }
+
+    .video-tag {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: rgba(20, 20, 19, 0.82);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 99px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .tile-caption {
+      padding: 12px 8px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tile-caption p {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .tile-idx {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
     }
 
     /* =====================================================================
-       2. TEASER / SPILAN ACARA 2026 (Saat Foto Belum Ada)
+       TEASER 2026 (Misterius, Tanpa Bocoran Acara)
        ===================================================================== */
-    .teaser-card {
+    .teaser-panel {
       background: var(--bg-dark);
       color: #F7F5F0;
-      border-radius: 16px;
-      padding: 56px 48px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 48px;
-      align-items: center;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-    @media (max-width: 920px) {
-      .teaser-card { grid-template-columns: 1fr; padding: 36px 24px; gap: 32px; }
+      border-radius: 24px;
+      padding: 72px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .teaser-tag {
+    .teaser-panel::before {
+      content: "";
+      position: absolute;
+      top: -120px; left: 50%;
+      transform: translateX(-50%);
+      width: 480px; height: 480px;
+      background: radial-gradient(circle, rgba(200, 157, 108, 0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .teaser-kicker {
       display: inline-block;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-gold);
-      border: 1px solid rgba(200, 157, 108, 0.4);
-      padding: 5px 14px;
+      letter-spacing: 0.18em;
+      color: #D4A373;
+      border: 1px solid rgba(212, 163, 115, 0.35);
+      padding: 6px 16px;
       border-radius: 99px;
       margin-bottom: 20px;
     }
 
-    .teaser-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.4rem, 4vw, 3.6rem);
-      font-weight: 500;
+    .teaser-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.4rem, 4.6vw, 3.8rem);
+      font-weight: 400;
       line-height: 1.05;
-      margin-bottom: 16px;
+      max-width: 660px;
+      margin: 0 auto 14px;
     }
 
-    .teaser-desc {
+    .teaser-copy {
       font-size: 14.5px;
-      color: rgba(247, 245, 240, 0.72);
+      color: rgba(247, 245, 240, 0.68);
+      max-width: 500px;
+      margin: 0 auto 32px;
       line-height: 1.65;
-      margin-bottom: 28px;
     }
 
-    .countdown-grid {
+    .cd-row {
       display: flex;
-      gap: 14px;
-      margin-bottom: 28px;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
     }
 
-    .cd-box {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 8px;
-      padding: 12px 16px;
-      min-width: 72px;
-      text-align: center;
+    .cd-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 14px 20px;
+      min-width: 80px;
     }
-    .cd-num {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--accent-gold);
+    .cd-val {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 32px;
+      color: #D4A373;
       display: block;
       line-height: 1;
     }
-    .cd-lbl {
-      font-size: 10.5px;
+    .cd-unit {
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: rgba(247, 245, 240, 0.55);
-      margin-top: 4px;
+      letter-spacing: 0.1em;
+      color: rgba(247, 245, 240, 0.5);
+      margin-top: 6px;
       display: block;
     }
 
-    .teaser-agenda {
-      background: rgba(255,255,255,0.04);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 12px;
-      padding: 28px;
-    }
-    .teaser-agenda h3 {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-gold);
-      margin-bottom: 18px;
-    }
-    .agenda-item {
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 13.5px;
-    }
-    .agenda-item:last-child { border-bottom: none; }
-    .agenda-item span:last-child { color: rgba(247, 245, 240, 0.55); font-size: 12px; }
-
     /* =====================================================================
-       3. INSTAGRAM REELS & VIDEO HIGHLIGHTS SECTION
+       DOA & HARAPAN TERBAIK UNTUK GREEN PRAMUKA SQUARE
        ===================================================================== */
-    .ig-section {
-      max-width: 1280px;
-      margin: 0 auto 72px;
-      padding: 48px 28px 0;
-      border-top: 1px solid var(--border-fine);
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 28px;
-    }
-
-    .section-eyebrow {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.16em;
-      color: var(--accent-bronze);
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(1.9rem, 3vw, 2.6rem);
-      font-weight: 500;
-    }
-
-    .ig-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-    }
-    @media (max-width: 960px) { .ig-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .ig-grid { grid-template-columns: 1fr; } }
-
-    .ig-card {
-      background: var(--bg-paper);
-      border: 1px solid var(--border-fine);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .ig-frame-wrap {
-      width: 100%;
-      aspect-ratio: 9 / 13;
-      background: #141413;
-      position: relative;
-    }
-
-    .ig-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .ig-meta {
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12.5px;
-      border-top: 1px solid var(--border-fine);
-    }
-
-    .ig-meta a {
-      color: var(--accent-bronze);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    /* =====================================================================
-       4. CURATED PRAYERS & BEST WISHES (Internal Dedication)
-       ===================================================================== */
-    .prayers-section {
+    .prayers-band {
       background: var(--bg-dark);
       color: #F7F5F0;
       padding: 84px 28px;
     }
+    @media (max-width: 920px) { .prayers-band { padding: 64px 18px; } }
 
-    .prayers-inner {
-      max-width: 1280px;
+    .prayers-container {
+      max-width: 1360px;
       margin: 0 auto;
+    }
+
+    .prayers-heading {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.08;
+      margin-top: 8px;
     }
 
     .prayers-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 40px;
+      gap: 18px;
+      margin-top: 36px;
     }
-    @media (max-width: 960px) { .prayers-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 620px) { .prayers-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 920px) { .prayers-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .prayers-grid { grid-template-columns: 1fr; } }
 
-    .prayer-card {
-      background: rgba(255,255,255,0.035);
-      border: 1px solid rgba(255,255,255,0.1);
-      border-radius: 10px;
-      padding: 28px 24px;
+    .prayer-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
     }
 
-    .prayer-tag {
+    .prayer-label {
       font-size: 11px;
-      letter-spacing: 0.12em;
-      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #D4A373;
       font-weight: 600;
     }
 
-    .prayer-quote {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 20px;
-      line-height: 1.45;
+    .prayer-words {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 21px;
+      line-height: 1.42;
       color: #F7F5F0;
     }
 
-    .prayer-sub {
+    .prayer-foot {
       font-size: 11.5px;
-      color: rgba(247,245,240,0.55);
-      border-top: 1px solid rgba(255,255,255,0.08);
+      color: rgba(247, 245, 240, 0.55);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       padding-top: 12px;
     }
 
-    footer {
-      background: #10100F;
-      color: rgba(247,245,240,0.45);
+    /* Fullscreen Story Lightbox */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
       padding: 22px 28px;
+      background: #111110;
+      color: #FFFFFF;
+    }
+    .story-modal.open { display: flex; }
+
+    .modal-blur-bg {
+      position: absolute;
+      inset: -12%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(60px) brightness(0.32) saturate(1.3);
+      z-index: -1;
+    }
+
+    .modal-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-count { font-size: 13px; color: rgba(255,255,255,0.75); }
+
+    .modal-close {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .modal-stage {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin: 14px 0;
+    }
+
+    .modal-stage img {
+      max-height: 76vh;
+      max-width: 88vw;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+
+    .modal-stage iframe {
+      width: 86vw;
+      max-width: 1000px;
+      height: 72vh;
+      border: none;
+      border-radius: 12px;
+      background: #000;
+    }
+
+    .modal-nav {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #FFFFFF;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .nav-prev { left: 0; }
+    .nav-next { right: 0; }
+
+    .modal-caption {
+      text-align: center;
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-size: 23px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    footer {
+      background: #0D0D0C;
+      color: rgba(247, 245, 240, 0.45);
+      padding: 20px 28px;
       font-size: 12px;
       display: flex;
       justify-content: space-between;
@@ -609,112 +676,113 @@
 </head>
 <body>
 
-  <!-- Topbar -->
-  <header class="topbar">
+  <!-- Header -->
+  <header class="header">
     <div class="brand">
-      <span class="brand-dot"></span>
+      <span class="pulse-dot"></span>
       <span>Green Pramuka Square</span>
     </div>
-    <nav class="top-nav">
-      <a href="#albumSection">Buku Kenangan</a>
-      <a href="#igSection">Reels Instagram</a>
-      <a href="#prayerSection">Doa &amp; Harapan</a>
-    </nav>
+    <div class="header-meta">
+      <a href="#archiveGrid" class="hide-sm">Galeri</a>
+      <a href="#prayers">Doa &amp; Harapan</a>
+      <span id="statusBadge" style="color: var(--accent); font-weight: 600;">Memuat...</span>
+    </div>
   </header>
 
-  <!-- Edition / Year Selector -->
-  <section class="edition-bar" id="albumSection">
-    <div class="edition-tabs" id="editionTabs"></div>
-    <div class="sub-filter" id="subFilter"></div>
-  </section>
-
-  <!-- Main Stage: Photobook Flip-Page ATAU Teaser 2026 -->
-  <main class="book-wrapper">
-    <div id="mainStage">
-      <div style="padding: 80px; text-align: center; color: var(--text-muted);">
-        Membuka halaman buku kenangan...
+  <!-- Hero Bento + Auto Slideshow -->
+  <section class="hero-bento">
+    <div class="hero-card-text">
+      <span class="hero-badge">Anniversary Memory Archive</span>
+      <div>
+        <h1 class="hero-title">Bertumbuh, Bersinergi &amp; <em>Menginspirasi</em></h1>
+        <p class="hero-sub" style="margin-top: 14px;">
+          Album kenangan ulang tahun Green Pramuka Square—merangkum cerita kebersamaan, kekompakan tim, dan setiap momen berharga dari tahun ke tahun.
+        </p>
+      </div>
+      <div class="hero-cta-row">
+        <a href="#archiveGrid" class="btn-dark">Lihat Foto &amp; Video &#8595;</a>
+        <a href="#prayers" class="btn-ghost">Doa Terbaik untuk GPS</a>
       </div>
     </div>
-    <div class="filmstrip" id="filmstrip"></div>
+
+    <div class="hero-media-box" id="heroSlideshow"></div>
+  </section>
+
+  <!-- Sticky Floating Pill Bar -->
+  <div class="sticky-controls" id="archiveGrid">
+    <div class="pill-dock">
+      <div class="year-group" id="yearTabs"></div>
+
+      <div class="filter-right" id="filterControls" style="display:none;">
+        <select class="cat-select" id="catSelect"></select>
+        <div class="seg-toggle">
+          <button class="active" data-type="all">Semua</button>
+          <button data-type="image">Foto</button>
+          <button data-type="video">Video</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Gallery / Teaser Stage -->
+  <main class="main-wrap">
+    <div id="stageContainer">
+      <div style="padding: 72px 20px; text-align: center; color: var(--text-muted);">
+        Menyiapkan koleksi foto &amp; video...
+      </div>
+    </div>
   </main>
 
-  <!-- Instagram Video Highlights (Langsung Embed Tanpa Download) -->
-  <section class="ig-section" id="igSection">
-    <div class="section-head">
-      <div>
-        <div class="section-eyebrow">Instagram Reels &amp; Highlights</div>
-        <h2 class="section-title">Cuplikan Video Perayaan</h2>
-      </div>
-      <a href="https://www.instagram.com/greenpramukasquare/" target="_blank" rel="noopener" style="font-size: 13px; color: var(--accent-bronze); text-decoration: none; font-weight: 600;">
-        @greenpramukasquare &#8599;
-      </a>
-    </div>
-    <div class="ig-grid" id="igGrid"></div>
-  </section>
-
-  <!-- Curated Prayers -->
-  <section class="prayers-section" id="prayerSection">
-    <div class="prayers-inner">
-      <div class="section-eyebrow" style="color: var(--accent-gold);">Prayers &amp; Best Wishes</div>
-      <h2 class="section-title" style="color: #FFFFFF;">Doa Terbaik untuk Rumah Kita</h2>
+  <!-- Doa & Harapan Terbaik -->
+  <section class="prayers-band" id="prayers">
+    <div class="prayers-container">
+      <span class="prayer-label">Prayers &amp; Best Wishes</span>
+      <h2 class="prayers-heading">Doa Terbaik untuk Green Pramuka Square</h2>
       <div class="prayers-grid" id="prayersGrid"></div>
     </div>
   </section>
 
   <footer>
-    <span>Green Pramuka Square — Internal Memory Archive</span>
-    <span>Dokumentasi Internal Manajemen &amp; Tim</span>
+    <span>Green Pramuka Square — Internal Archive</span>
+    <span id="syncText"></span>
   </footer>
+
+  <!-- Fullscreen Story Modal -->
+  <div class="story-modal" id="storyModal">
+    <div class="modal-blur-bg" id="modalBlurBg"></div>
+    <div class="modal-bar">
+      <span class="modal-count" id="modalCount">01 / 10</span>
+      <button class="modal-close" id="modalClose">Tutup [ESC]</button>
+    </div>
+    <div class="modal-stage">
+      <button class="modal-nav nav-prev" id="prevBtn">&#8592;</button>
+      <div id="modalMedia"></div>
+      <button class="modal-nav nav-next" id="nextBtn">&#8594;</button>
+    </div>
+    <div class="modal-caption" id="modalCaption"></div>
+  </div>
 
   <script>
     // =========================================================================
-    // 1. KONFIGURASI GOOGLE APPS SCRIPT (Foto dari Shared Drive)
+    // 1. URL WEB APP GOOGLE APPS SCRIPT
     // =========================================================================
     const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyjWKjyuPiVIGerGIC19Gq24wE39CpY6eqPVMGiQYvCyfx6G7laNTZnJe2o3s7TVaUYyg/exec";
 
     // =========================================================================
-    // 2. KONFIGURASI TEASER ACARA 2026 (Spilan sebelum foto/video tersedia)
+    // 2. TEASER MISTERIUS 2026 (Tanpa Bocoran Acara)
     // =========================================================================
     const TEASER_2026 = {
       enabled: true,
-      tabTitle: "2026 · Anniversary",
-      badge: "Segera",
-      headline: "Babak Baru 2026: Satu Langkah Lebih Dekat",
-      description: "Rangkaian perayaan ulang tahun Green Pramuka Square tahun 2026 tengah dipersiapkan. Dokumentasi lengkap foto dan video akan otomatis menghiasi halaman ini begitu tirai acara dibuka.",
-      targetDate: "2026-12-20T09:00:00+07:00", // Sesuaikan tanggal acara GPS 2026
-      sneakPeekAgenda: [
-        { title: "Grand Opening & Ceremonial Manajemen", tag: "Main Atrium" },
-        { title: "Apresiasi Dedikasi Karyawan & Mitra Tenant", tag: "Internal Award" },
-        { title: "Parade Kuliner & Hiburan Akhir Pekan", tag: "All Floor" },
-        { title: "Dokumentasi & Kilas Balik Kebersamaan", tag: "Segera Hadir" }
-      ]
+      tabLabel: "2026 · Anniversary",
+      headline: "Sebuah Perayaan Baru Sedang Disiapkan",
+      description: "Momen spesial ulang tahun Green Pramuka Square 2026 segera hadir. Dokumentasi foto dan video akan langsung tampil di sini setelah acara berlangsung.",
+      targetDate: "2026-12-20T09:00:00+07:00"
     };
 
     // =========================================================================
-    // 3. DAFTAR VIDEO INSTAGRAM (Tempel URL Reels / Post IG di sini, tanpa download)
+    // 3. DOA & HARAPAN TERBAIK UNTUK GREEN PRAMUKA SQUARE
     // =========================================================================
-    const INSTAGRAM_VIDEOS = [
-      {
-        title: "Moment Potong Kue",
-        year: "Highlight",
-        url: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODkzMDI4NTk1Mzg1NzIx?story_media_id=3792554564679967875_4455526213&dmpr=MXQ4aXdyYncxYm45eA=="
-      },
-      {
-        title: "Keseruan Main Atrium",
-        year: "Highlight",
-        url: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODkzMDI4NTk1Mzg1NzIx?story_media_id=3793110976543979629_4455526213&evlk=MXQ4aXdyYncxYm45eA=="
-      },
-      {
-        title: "Aftermovie Perayaan Ulang Tahun GPS",
-        year: "Highlight",
-        url: "https://www.instagram.com/s/aGlnaGxpZ2h0OjE3ODkzMDI4NTk1Mzg1NzIx?story_media_id=3798045269502319493_4455526213&knvt=MXQ4aXdyYncxYm45eA=="
-      }
-    ];
-
-    // =========================================================================
-    // 4. DOA & HARAPAN TERBAIK UNTUK GREEN PRAMUKA SQUARE
-    // =========================================================================
-    const CURATED_PRAYERS = [
+    const PRAYERS = [
       {
         tag: "01 · Keberkahan & Kemajuan",
         text: "Semoga Allah SWT senantiasa melimpahkan keberkahan atas setiap langkah dan usaha kita, menjadikan Green Pramuka Square semakin maju, ramai pengunjung, dan tumbuh berkelanjutan.",
@@ -747,299 +815,281 @@
       }
     ];
 
-    // State Aplikasi
-    let driveArchive = [];
+    let archive = [];
     let selectedEdition = TEASER_2026.enabled ? "teaser-2026" : 0;
-    let selectedCategory = "Semua";
-    let filteredMedia = [];
-    let currentPage = 0;
+    let activeCategory = "Semua";
+    let activeType = "all";
+    let filteredItems = [];
+    let currentIndex = 0;
+    let slideTimer = null;
     let countdownTimer = null;
 
-    // Inisialisasi
+    const heroEl = document.getElementById("heroSlideshow");
+    const yearTabsEl = document.getElementById("yearTabs");
+    const catSelectEl = document.getElementById("catSelect");
+    const filterControlsEl = document.getElementById("filterControls");
+    const stageEl = document.getElementById("stageContainer");
+
     async function init() {
-      renderInstagramGrid();
-      renderPrayersGrid();
+      renderPrayers();
 
       try {
         const res = await fetch(GAS_WEB_APP_URL);
-        const json = await res.json();
-        if (json.status === "success" && Array.isArray(json.archive)) {
-          driveArchive = json.archive;
+        const data = await res.json();
+        if (data.status === "success" && Array.isArray(data.archive)) {
+          archive = data.archive;
+          const total = archive.reduce((sum, y) => sum + y.totalItems, 0);
+          document.getElementById("statusBadge").textContent = `${archive.length} Edisi · ${total} Item`;
+
+          if (data.lastUpdated) {
+            const d = new Date(data.lastUpdated);
+            document.getElementById("syncText").textContent = `Sinkronisasi: ${d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}`;
+          }
         }
-      } catch (e) {
-        console.warn("Menunggu koneksi GAS:", e);
+      } catch (err) {
+        console.warn("Menunggu data GAS:", err);
       }
 
-      renderEditionTabs();
+      if (archive.length > 0) {
+        startHeroSlideshow(archive[0]);
+      }
+
+      renderYearTabs();
       selectEdition(selectedEdition);
     }
 
-    // Render Tab Edisi (Teaser 2026 + Tahun-tahun dari Drive)
-    function renderEditionTabs() {
-      const tabsEl = document.getElementById("editionTabs");
+    function renderYearTabs() {
       let html = "";
-
       if (TEASER_2026.enabled) {
         html += `
-          <button class="ed-tab ${selectedEdition === 'teaser-2026' ? 'active' : ''}" onclick="selectEdition('teaser-2026')">
-            <span>${escapeHtml(TEASER_2026.tabTitle)}</span>
-            <span class="badge-soon">${escapeHtml(TEASER_2026.badge)}</span>
+          <button class="year-pill ${selectedEdition === 'teaser-2026' ? 'active' : ''}" onclick="selectEdition('teaser-2026')">
+            <span>${escapeHtml(TEASER_2026.tabLabel)}</span>
+            <span class="soon-chip">Segera</span>
           </button>
         `;
       }
 
-      driveArchive.forEach((yr, idx) => {
+      archive.forEach((yr, idx) => {
         html += `
-          <button class="ed-tab ${selectedEdition === idx ? 'active' : ''}" onclick="selectEdition(${idx})">
+          <button class="year-pill ${selectedEdition === idx ? 'active' : ''}" onclick="selectEdition(${idx})">
             <span>${escapeHtml(yr.yearTitle)}</span>
-            <span style="opacity:0.65; font-size:11.5px;">(${yr.totalItems})</span>
+            <span style="opacity:0.65; font-size:11px;">${yr.totalItems}</span>
           </button>
         `;
       });
 
-      tabsEl.innerHTML = html;
+      yearTabsEl.innerHTML = html;
     }
 
     function selectEdition(ed) {
       selectedEdition = ed;
-      selectedCategory = "Semua";
-      currentPage = 0;
-      renderEditionTabs();
-
+      activeCategory = "Semua";
+      renderYearTabs();
       if (countdownTimer) clearInterval(countdownTimer);
 
       if (ed === "teaser-2026") {
-        document.getElementById("subFilter").innerHTML = "";
-        document.getElementById("filmstrip").innerHTML = "";
-        renderTeaser2026();
-      } else if (driveArchive[ed]) {
-        renderSubCategories(driveArchive[ed]);
-        filterAndRenderBook();
+        filterControlsEl.style.display = "none";
+        renderTeaser();
+      } else if (archive[ed]) {
+        filterControlsEl.style.display = "flex";
+        startHeroSlideshow(archive[ed]);
+        populateCategoryDropdown(archive[ed]);
+        renderGallery();
       } else {
-        document.getElementById("mainStage").innerHTML = `
-          <div style="padding:60px; text-align:center; color:var(--text-muted);">
-            Belum ada data folder Drive yang terhubung.
-          </div>
-        `;
+        stageEl.innerHTML = `<div style="padding:64px; text-align:center; color:var(--text-muted);">Belum ada dokumentasi tersedia.</div>`;
       }
     }
 
-    // Render Tampilan Spilan / Teaser Acara 2026
-    function renderTeaser2026() {
-      const stage = document.getElementById("mainStage");
-      const agendaHtml = TEASER_2026.sneakPeekAgenda.map(item => `
-        <div class="agenda-item">
-          <span>${escapeHtml(item.title)}</span>
-          <span>${escapeHtml(item.tag)}</span>
+    function startHeroSlideshow(yearObj) {
+      if (slideTimer) clearInterval(slideTimer);
+      const photos = yearObj.media.filter(m => m.type === "image").slice(0, 6);
+      if (!photos.length) return;
+
+      heroEl.innerHTML = photos.map((p, i) => `
+        <div class="slide-item ${i === 0 ? 'active' : ''}">
+          <img src="${p.fullUrl}" alt="${escapeHtml(p.caption || p.name)}" />
+          <div class="slide-bar">
+            <span>${escapeHtml(p.caption || yearObj.yearTitle)}</span>
+            <span style="opacity:0.6; font-weight:600;">0${i + 1}/0${photos.length}</span>
+          </div>
         </div>
       `).join("");
 
-      stage.innerHTML = `
-        <div class="teaser-card">
-          <div>
-            <span class="teaser-tag">Upcoming Chapter · 2026</span>
-            <h1 class="teaser-title">${escapeHtml(TEASER_2026.headline)}</h1>
-            <p class="teaser-desc">${escapeHtml(TEASER_2026.description)}</p>
-            <div class="countdown-grid" id="countdownBox">
-              <div class="cd-box"><span class="cd-num" id="cdDays">--</span><span class="cd-lbl">Hari</span></div>
-              <div class="cd-box"><span class="cd-num" id="cdHours">--</span><span class="cd-lbl">Jam</span></div>
-              <div class="cd-box"><span class="cd-num" id="cdMins">--</span><span class="cd-lbl">Menit</span></div>
-            </div>
-            ${driveArchive.length > 0 ? `
-              <button class="btn-flip" style="background:#F5F2EB; color:#181817;" onclick="selectEdition(0)">
-                Lihat Arsip Tahun Sebelumnya &#8594;
-              </button>
-            ` : ""}
+      let idx = 0;
+      const slides = heroEl.querySelectorAll(".slide-item");
+      if (slides.length > 1) {
+        slideTimer = setInterval(() => {
+          slides[idx].classList.remove("active");
+          idx = (idx + 1) % slides.length;
+          slides[idx].classList.add("active");
+        }, 4500);
+      }
+    }
+
+    function renderTeaser() {
+      stageEl.innerHTML = `
+        <div class="teaser-panel">
+          <span class="teaser-kicker">2026 · Segera Hadir</span>
+          <h2 class="teaser-heading">${escapeHtml(TEASER_2026.headline)}</h2>
+          <p class="teaser-copy">${escapeHtml(TEASER_2026.description)}</p>
+          <div class="cd-row">
+            <div class="cd-card"><span class="cd-val" id="cdD">--</span><span class="cd-unit">Hari</span></div>
+            <div class="cd-card"><span class="cd-val" id="cdH">--</span><span class="cd-unit">Jam</span></div>
+            <div class="cd-card"><span class="cd-val" id="cdM">--</span><span class="cd-unit">Menit</span></div>
           </div>
-          <div class="teaser-agenda">
-            <h3>Bocoran Rangkaian Acara 2026</h3>
-            ${agendaHtml}
-          </div>
+          ${archive.length > 0 ? `
+            <button class="btn-dark" style="background:#F7F5F0; color:#141413; border:none; cursor:pointer;" onclick="selectEdition(0)">
+              Lihat Arsip Tahun Sebelumnya &#8594;
+            </button>
+          ` : ""}
         </div>
       `;
 
-      startCountdown();
-    }
-
-    function startCountdown() {
       const target = new Date(TEASER_2026.targetDate).getTime();
       function tick() {
-        const now = Date.now();
-        const diff = Math.max(0, target - now);
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const mins = Math.floor((diff / (1000 * 60)) % 60);
-
-        const dEl = document.getElementById("cdDays");
+        const diff = Math.max(0, target - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff / 3600000) % 24);
+        const m = Math.floor((diff / 60000) % 60);
+        const dEl = document.getElementById("cdD");
         if (!dEl) return;
-        dEl.textContent = String(days).padStart(2, "0");
-        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
-        document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        dEl.textContent = String(d).padStart(2, "0");
+        document.getElementById("cdH").textContent = String(h).padStart(2, "0");
+        document.getElementById("cdM").textContent = String(m).padStart(2, "0");
       }
       tick();
       countdownTimer = setInterval(tick, 30000);
     }
 
-    // Sub-Kategori Folder
-    function renderSubCategories(yearObj) {
-      const subEl = document.getElementById("subFilter");
+    function populateCategoryDropdown(yearObj) {
       const cats = yearObj.categories || ["Semua"];
-      if (cats.length <= 2 && cats.includes("Umum")) {
-        subEl.innerHTML = "";
-        return;
-      }
-      subEl.innerHTML = cats.map(c => `
-        <button class="sub-pill ${c === selectedCategory ? 'active' : ''}" onclick="setSubCategory('${escapeHtml(c)}')">
-          ${escapeHtml(c)}
-        </button>
-      `).join("");
+      catSelectEl.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c === "Semua" ? "Semua Kategori" : c)}</option>`).join("");
+      catSelectEl.value = activeCategory;
     }
 
-    function setSubCategory(cat) {
-      selectedCategory = cat;
-      currentPage = 0;
-      renderSubCategories(driveArchive[selectedEdition]);
-      filterAndRenderBook();
-    }
-
-    // Render Coffee-Table Photobook + Filmstrip
-    function filterAndRenderBook() {
-      const yearObj = driveArchive[selectedEdition];
-      filteredMedia = yearObj.media.filter(m =>
-        selectedCategory === "Semua" || m.category === selectedCategory
-      );
-
-      if (!filteredMedia.length) {
-        document.getElementById("mainStage").innerHTML = `<div style="padding:60px; text-align:center;">Tidak ada media di kategori ini.</div>`;
-        document.getElementById("filmstrip").innerHTML = "";
-        return;
-      }
-
-      renderBookPage();
-      renderFilmstrip();
-    }
-
-    function renderBookPage() {
-      const stage = document.getElementById("mainStage");
-      const item = filteredMedia[currentPage];
-      const yearObj = driveArchive[selectedEdition];
-      const pageNum = `${String(currentPage + 1).padStart(2, "0")} / ${String(filteredMedia.length).padStart(2, "0")}`;
-
-      const mediaHtml = item.type === "image"
-        ? `<div class="book-photo-backdrop" style="background-image:url('${item.thumbUrl}')"></div>
-           <img class="book-photo-main" id="bookPhoto" src="${item.fullUrl}" alt="${escapeHtml(item.caption || item.name)}" />`
-        : `<iframe src="${item.fullUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-
-      stage.innerHTML = `
-        <div class="photobook-stage">
-          <div class="book-left">
-            <button class="page-arrow arrow-prev" onclick="turnPage(-1)" title="Halaman Sebelumnya">&#8592;</button>
-            ${mediaHtml}
-            <button class="page-arrow arrow-next" onclick="turnPage(1)" title="Halaman Berikutnya">&#8594;</button>
-          </div>
-
-          <div class="book-right">
-            <div class="page-header-meta">
-              <span>Halaman ${pageNum}</span>
-              <span>${escapeHtml(item.category !== "Umum" ? item.category : "Dokumentasi")}</span>
-            </div>
-
-            <div class="page-story">
-              <div class="page-edition-label">${escapeHtml(yearObj.yearTitle)}</div>
-              <h2 class="page-caption">${escapeHtml(item.caption || "Momen Kebersamaan Green Pramuka Square")}</h2>
-              <p class="page-note">
-                Arsip dokumentasi internal perayaan ulang tahun Green Pramuka Square. Gunakan tombol panah atau klik deretan bingkai di bawah untuk menelusuri halaman berikutnya.
-              </p>
-            </div>
-
-            <div class="page-controls">
-              <button class="btn-flip" onclick="turnPage(-1)">&#8592; Sebelumnya</button>
-              <span style="font-size:12px; color:var(--text-muted);">${pageNum}</span>
-              <button class="btn-flip" onclick="turnPage(1)">Berikutnya &#8594;</button>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function turnPage(dir) {
-      if (!filteredMedia.length) return;
-      const photoEl = document.getElementById("bookPhoto");
-      if (photoEl) photoEl.classList.add("flipping");
-
-      setTimeout(() => {
-        currentPage = (currentPage + dir + filteredMedia.length) % filteredMedia.length;
-        renderBookPage();
-        updateFilmstripActive();
-      }, 180);
-    }
-
-    function goToPage(idx) {
-      currentPage = idx;
-      renderBookPage();
-      updateFilmstripActive();
-    }
-
-    function renderFilmstrip() {
-      const strip = document.getElementById("filmstrip");
-      strip.innerHTML = filteredMedia.map((item, idx) => `
-        <div class="strip-thumb ${idx === currentPage ? 'active' : ''}" id="strip-${idx}" onclick="goToPage(${idx})">
-          <img src="${item.thumbUrl}" alt="" loading="lazy" />
-        </div>
-      `).join("");
-    }
-
-    function updateFilmstripActive() {
-      document.querySelectorAll(".strip-thumb").forEach(el => el.classList.remove("active"));
-      const activeThumb = document.getElementById(`strip-${currentPage}`);
-      if (activeThumb) {
-        activeThumb.classList.add("active");
-        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-      }
-    }
-
-    // Navigasi Panah Keyboard untuk Photobook
-    document.addEventListener("keydown", (e) => {
-      if (selectedEdition === "teaser-2026" || !filteredMedia.length) return;
-      if (e.key === "ArrowLeft") turnPage(-1);
-      if (e.key === "ArrowRight") turnPage(1);
+    catSelectEl.addEventListener("change", (e) => {
+      activeCategory = e.target.value;
+      renderGallery();
     });
 
-    // Render Video Instagram Langsung dari URL (Tanpa Download)
-    function renderInstagramGrid() {
-      const grid = document.getElementById("igGrid");
-      grid.innerHTML = INSTAGRAM_VIDEOS.map(v => {
-        // Bersihkan URL dan ubah menjadi format /embed resmi Instagram
-        const cleanUrl = v.url.split("?")[0].replace(/\/$/, "");
-        const embedUrl = `${cleanUrl}/embed`;
+    document.querySelectorAll(".seg-toggle button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-toggle button").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeType = btn.dataset.type;
+        renderGallery();
+      });
+    });
 
+    function renderGallery() {
+      const yearObj = archive[selectedEdition];
+      filteredItems = yearObj.media.filter(item => {
+        const okCat = activeCategory === "Semua" || item.category === activeCategory;
+        const okType = activeType === "all" || item.type === activeType;
+        return okCat && okType;
+      });
+
+      if (!filteredItems.length) {
+        stageEl.innerHTML = `<div style="padding:64px; text-align:center; color:var(--text-muted);">Tidak ada foto atau video untuk filter ini.</div>`;
+        return;
+      }
+
+      const cards = filteredItems.map((item, idx) => {
+        const num = String(idx + 1).padStart(2, "0");
+        const text = item.caption || (item.category !== "Umum" ? item.category : "Dokumentasi GPS");
         return `
-          <div class="ig-card">
-            <div class="ig-frame-wrap">
-              <iframe src="${embedUrl}" allowtransparency="true" allowfullscreen="true" scrolling="no"></iframe>
+          <article class="media-tile" onclick="openModal(${idx})">
+            <div class="tile-frame">
+              <img src="${item.thumbUrl}" alt="${escapeHtml(text)}" loading="lazy" />
+              ${item.type === "video" ? `
+                <span class="video-tag">
+                  <svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  Video
+                </span>
+              ` : ""}
             </div>
-            <div class="ig-meta">
-              <span style="font-weight:500;">${escapeHtml(v.title)}</span>
-              <a href="${cleanUrl}" target="_blank" rel="noopener">Buka IG &#8599;</a>
+            <div class="tile-caption">
+              <p>${escapeHtml(text)}</p>
+              <span class="tile-idx">#${num}</span>
             </div>
-          </div>
+          </article>
         `;
       }).join("");
+
+      stageEl.innerHTML = `<div class="bento-grid">${cards}</div>`;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add("visible"), (i % 3) * 55);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      document.querySelectorAll(".media-tile").forEach(tile => observer.observe(tile));
     }
 
-    // Render Doa & Harapan
-    function renderPrayersGrid() {
-      const grid = document.getElementById("prayersGrid");
-      grid.innerHTML = CURATED_PRAYERS.map(p => `
-        <div class="prayer-card">
+    function renderPrayers() {
+      document.getElementById("prayersGrid").innerHTML = PRAYERS.map(p => `
+        <div class="prayer-box">
           <div>
-            <div class="prayer-tag">${escapeHtml(p.tag)}</div>
-            <p class="prayer-quote" style="margin-top:12px;">“${escapeHtml(p.text)}”</p>
+            <div class="prayer-label">${escapeHtml(p.tag)}</div>
+            <p class="prayer-words" style="margin-top:12px;">“${escapeHtml(p.text)}”</p>
           </div>
-          <div class="prayer-sub">${escapeHtml(p.sub)}</div>
+          <div class="prayer-foot">${escapeHtml(p.sub)}</div>
         </div>
       `).join("");
     }
+
+    // Story Modal
+    const modalEl = document.getElementById("storyModal");
+    const modalMediaEl = document.getElementById("modalMedia");
+    const modalBlurEl = document.getElementById("modalBlurBg");
+
+    function openModal(idx) {
+      currentIndex = idx;
+      renderModalItem();
+      modalEl.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      modalEl.classList.remove("open");
+      modalMediaEl.innerHTML = "";
+      document.body.style.overflow = "";
+    }
+
+    function renderModalItem() {
+      const item = filteredItems[currentIndex];
+      const yr = archive[selectedEdition];
+      document.getElementById("modalCount").textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(filteredItems.length).padStart(2, "0")} · ${yr.yearTitle}`;
+      document.getElementById("modalCaption").textContent = item.caption || item.name;
+      modalBlurEl.style.backgroundImage = `url('${item.thumbUrl}')`;
+
+      if (item.type === "image") {
+        modalMediaEl.innerHTML = `<img src="${item.fullUrl}" alt="${escapeHtml(item.caption || item.name)}" />`;
+      } else {
+        modalMediaEl.innerHTML = `<iframe src="${item.fullUrl}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      }
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length;
+      renderModalItem();
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % filteredItems.length;
+      renderModalItem();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!modalEl.classList.contains("open")) return;
+      if (e.key === "Escape") closeModal();
+      if (e.key === "ArrowLeft") { currentIndex = (currentIndex - 1 + filteredItems.length) % filteredItems.length; renderModalItem(); }
+      if (e.key === "ArrowRight") { currentIndex = (currentIndex + 1) % filteredItems.length; renderModalItem(); }
+    });
 
     function escapeHtml(str) {
       if (!str) return "";
