@@ -1273,9 +1273,15 @@
     }
 
     function renderExtraordinaryTeaser(yearObj) {
-      filteredItems = yearObj.media || [];
-      const sneakPhoto = filteredItems.find(m => m.type === "image");
-      const sneakVideo = filteredItems.find(m => m.type === "video");
+      const all2026 = yearObj.media || [];
+      // Ambil foto & video paling awal di-upload (poster & video teaser utama)
+      // supaya tidak tergeser jika ada rekan yang upload file baru sebelum 19 Des
+      const oldestFirst = [...all2026].reverse();
+      const sneakPhoto = oldestFirst.find(m => m.type === "image");
+      const sneakVideo = oldestFirst.find(m => m.type === "video");
+      
+      // Batasi filteredItems di modal lightbox hanya 2 item teaser ini selama belum hari-H
+      filteredItems = [sneakPhoto, sneakVideo].filter(Boolean);
       const hasUploadLink = CONTRIBUTE_DRIVE_URL && !CONTRIBUTE_DRIVE_URL.includes("GANTI_DENGAN");
 
       let sneakMasonryHtml = "";
