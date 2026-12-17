@@ -2611,6 +2611,9 @@ function hitungTotalInputBayar() {
 }
 
 async function perbaruiInfoPeriodeBayar() {
+  const pesanAlert = document.getElementById('pesanWarga');
+  if (pesanAlert) pesanAlert.style.display = 'none';
+
   const blok = $('#blokWargaIuran').val();
   const bln = document.getElementById('bulanWarga')?.value;
   const thn = document.getElementById('tahunWarga')?.value;
