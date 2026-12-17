@@ -1001,7 +1001,25 @@ body {
               </div>
               <div class="col-5"><label class="form-label">Tahun</label><select class="form-select" id="tahunWarga" name="tahunForm" required></select></div>
             </div>
-            <div class="mb-3"><label class="form-label">Jumlah Transfer (Rp)</label><input type="text" class="form-control" id="jumlahInput" placeholder="Contoh: 150.000" onkeyup="formatRibuan(this)" required></div>
+            <div id="infoPanduanPeriode" class="alert alert-info py-2 px-3 small mb-3 hidden"></div>
+
+            <div class="row g-2 mb-2">
+              <div class="col-6">
+                <label class="form-label">Bayar Pokok IPL (Rp)</label>
+                <input type="text" class="form-control" id="inputPokokBayar" placeholder="Contoh: 150.000" onkeyup="formatRibuan(this); hitungTotalInputBayar()">
+              </div>
+              <div class="col-6">
+                <label class="form-label">Bayar Denda (Rp)</label>
+                <input type="text" class="form-control" id="inputDendaBayar" placeholder="0 bila belum" onkeyup="formatRibuan(this); hitungTotalInputBayar()">
+              </div>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Total Transfer (Rp)</label>
+              <input type="text" class="form-control bg-light fw-bold" id="jumlahInput" readonly required>
+            </div>
+            <div class="small text-muted mb-3">
+              Ingin bayar sekaligus beberapa bulan? Silakan <strong>hubungi admin terlebih dahulu</strong> sebelum transfer.
+            </div>
             <div class="mb-3"><label class="form-label">Upload Bukti Transfer</label><input type="file" class="form-control" id="fileInput" accept="image/*" required></div>
             <button type="submit" id="submitBtn" class="btn btn-primary btn-upgrade w-100">Kirim Konfirmasi</button>
           </form>
@@ -1730,6 +1748,14 @@ document.getElementById('formIuran').addEventListener('submit', function(e) {
   const blokValue = $('#blokWargaIuran').val();
   if(!blokValue) { alert("Silakan pilih Blok Rumah terlebih dahulu."); return; }
 
+  const pokokVal = Number((document.getElementById('inputPokokBayar')?.value || '0').replace(/[^0-9]/g, '')) || 0;
+  const dendaVal = Number((document.getElementById('inputDendaBayar')?.value || '0').replace(/[^0-9]/g, '')) || 0;
+  const totalVal = pokokVal + dendaVal;
+  if (totalVal <= 0) {
+    alert("Isi nominal pokok IPL atau denda terlebih dahulu.");
+    return;
+  }
+
   submitBtn.disabled = true; submitBtn.innerText = "Sedang Mengirim...";
   const file = document.getElementById('fileInput').files[0];
   if (file) {
@@ -1739,13 +1765,18 @@ document.getElementById('formIuran').addEventListener('submit', function(e) {
         nama: document.getElementById('namaWargaIuran').value,
         blok: blokValue,
         bulan: "'" + document.getElementById('bulanWarga').value + " " + document.getElementById('tahunWarga').value,
-        jumlah: document.getElementById('jumlahInput').value.replace(/[^0-9]/g, ''),
+        jumlah: String(totalVal),
+        jumlahPokok: String(pokokVal),
+        jumlahDenda: String(dendaVal),
         buktiTf: ev.target.result
       };
       try {
         const respon = await apiPost('prosesPembayaran', { dataForm: formData });
         pesanDiv.className = "alert alert-success mt-3"; pesanDiv.innerText = respon; pesanDiv.style.display = "block";
         document.getElementById('formIuran').reset(); bikinOpsiTahunFormWarga();
+        document.getElementById('inputPokokBayar').readOnly = false;
+        document.getElementById('inputPokokBayar').classList.remove('bg-light');
+        document.getElementById('infoPanduanPeriode').classList.add('hidden');
         $('#blokWargaIuran').val(null).trigger('change');
       } catch(err) { alert("Gagal mengirim."); }
       submitBtn.disabled = false; submitBtn.innerText = "Kirim Konfirmasi";
@@ -2567,6 +2598,56 @@ async function kirimPesanCsGate() {
   }
   btn.disabled = false;
 }
+
+function hitungTotalInputBayar() {
+  const pokok = Number((document.getElementById('inputPokokBayar')?.value || '0').replace(/[^0-9]/g, '')) || 0;
+  const denda = Number((document.getElementById('inputDendaBayar')?.value || '0').replace(/[^0-9]/g, '')) || 0;
+  const total = pokok + denda;
+  const elTotal = document.getElementById('jumlahInput');
+  if (elTotal) elTotal.value = total > 0 ? total.toLocaleString('id-ID') : '';
+}
+
+async function perbaruiInfoPeriodeBayar() {
+  const blok = $('#blokWargaIuran').val();
+  const bln = document.getElementById('bulanWarga')?.value;
+  const thn = document.getElementById('tahunWarga')?.value;
+  const box = document.getElementById('infoPanduanPeriode');
+  const inpPokok = document.getElementById('inputPokokBayar');
+  const inpDenda = document.getElementById('inputDendaBayar');
+  if (!box || !inpPokok || !inpDenda) return;
+
+  if (!blok || !bln || !thn) {
+    box.classList.add('hidden');
+    inpPokok.readOnly = false;
+    inpPokok.classList.remove('bg-light');
+    return;
+  }
+
+  try {
+    const info = await apiGet('cekStatusPeriodeWarga', { blok: blok, bulanTahun: `${bln} ${thn}` });
+    if (!info || !info.sukses) return;
+
+    box.classList.remove('hidden');
+    if (info.pokokSudahLunas) {
+      inpPokok.value = '0';
+      inpPokok.readOnly = true;
+      inpPokok.classList.add('bg-light');
+      box.innerHTML = `Pokok IPL <strong>${bln} ${thn}</strong> sudah <strong>Lunas</strong> (tarif pokok Rp ${Number(info.pokokTarif || 0).toLocaleString('id-ID')}). Sisa denda periode ini: <strong class="text-danger">Rp ${Number(info.sisaDenda || 0).toLocaleString('id-ID')}</strong>. Silakan isi kolom <strong>Bayar Denda</strong> saja.`;
+    } else {
+      inpPokok.readOnly = false;
+      inpPokok.classList.remove('bg-light');
+      if (!inpPokok.value) inpPokok.value = Number(info.pokokTarif || 0).toLocaleString('id-ID');
+      box.innerHTML = `Info <strong>${bln} ${thn}</strong> · Pokok IPL: <strong>Rp ${Number(info.pokokTarif || 0).toLocaleString('id-ID')}</strong> · Estimasi Denda (lewat tgl 5): <strong class="text-danger">Rp ${Number(info.estimasiDenda || 0).toLocaleString('id-ID')}</strong>. Inputkan nominal pokok &amp; denda sesuai yang dibayar.`;
+    }
+    hitungTotalInputBayar();
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+$('#blokWargaIuran').on('change', perbaruiInfoPeriodeBayar);
+document.getElementById('bulanWarga')?.addEventListener('change', perbaruiInfoPeriodeBayar);
+document.getElementById('tahunWarga')?.addEventListener('change', perbaruiInfoPeriodeBayar);
 
 </script>
 </body>
