@@ -1576,10 +1576,31 @@ async function prosesCekMandiriWarga() {
     const pokokAcuan = Number(res.tarifPokokAcuan || 0);
     const estPokok = Number(res.estimasiPokok || 0);
     const estTotal = estPokok + dendaVal;
-    const infoPokokText = pokokAcuan > 0
-      ? `Estimasi Pokok (${res.totalTunggakan} bln · tarif acuan Rp ${pokokAcuan.toLocaleString('id-ID')}): Rp ${estPokok.toLocaleString('id-ID')} · Estimasi Denda (lewat tgl 5, Rp 10.000/bln): Rp ${dendaVal.toLocaleString('id-ID')} (${res.rincianDenda || '-'}) · Perkiraan Total: Rp ${estTotal.toLocaleString('id-ID')}`
-      : `Estimasi Denda (lewat tgl 5, Rp 10.000/bln): Rp ${dendaVal.toLocaleString('id-ID')} (${res.rincianDenda || '-'}) · Pokok iuran disesuaikan tarif blok.`;
-    document.getElementById('resInfoDendaPokok').innerText = infoPokokText;
+
+    const rincianList = (res.rincianDenda || '')
+      .split(' | ')
+      .filter(Boolean)
+      .map(item => `<li class="mb-0">${item}</li>`)
+      .join('');
+
+    const htmlRincianDenda = rincianList
+      ? `<ul class="mb-2 ps-3 small text-secondary">${rincianList}</ul>`
+      : '';
+
+    const pokokHtml = pokokAcuan > 0
+      ? `<div><strong>Estimasi Pokok (${res.totalTunggakan} bln · acuan Rp ${pokokAcuan.toLocaleString('id-ID')}):</strong> Rp ${estPokok.toLocaleString('id-ID')}</div>`
+      : `<div><strong>Pokok Iuran:</strong> Disesuaikan tarif masing-masing blok</div>`;
+
+    const totalHtml = pokokAcuan > 0
+      ? `<div class="pt-2 mt-2 border-top fw-bold text-primary">Perkiraan Total Tagihan: Rp ${estTotal.toLocaleString('id-ID')}</div>`
+      : '';
+
+    document.getElementById('resInfoDendaPokok').innerHTML = `
+      ${pokokHtml}
+      <div class="mt-2"><strong>Estimasi Denda (lewat tgl 5, Rp 10.000/bln):</strong> <span class="text-danger fw-bold">Rp ${dendaVal.toLocaleString('id-ID')}</span></div>
+      <div class="mt-1">${htmlRincianDenda}</div>
+      ${totalHtml}
+    `;
     
     // Simpan data riwayat ke variabel global agar bisa difilter lokal
     riwayatCekGlobal = res.riwayat;
