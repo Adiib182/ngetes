@@ -1710,9 +1710,10 @@ function renderRiwayatCekWarga() {
   } else {
     dataTampil.forEach(i => {
       let badgeStatus = '';
-      if (i.status === "Lunas") {
+      const stTeks = (i.status || '').toString();
+      if (stTeks === "Lunas") {
         badgeStatus = '<span class="badge bg-success">Lunas</span>';
-      } else if (i.status.indexOf("Pokok Lunas") === 0) {
+      } else if (stTeks.indexOf("Pokok Lunas") === 0) {
         badgeStatus = '<span class="badge bg-info text-dark">Pokok Lunas · Sisa Denda</span>';
       } else if (i.status === "Ditolak") {
         badgeStatus = '<span class="badge bg-danger">Ditolak</span>';
@@ -2638,8 +2639,9 @@ async function perbaruiInfoPeriodeBayar() {
     } else {
       inpPokok.readOnly = false;
       inpPokok.classList.remove('bg-light');
-      if (!inpPokok.value) inpPokok.value = Number(info.pokokTarif || 0).toLocaleString('id-ID');
-      box.innerHTML = `Info <strong>${bln} ${thn}</strong> · Pokok IPL: <strong>Rp ${Number(info.pokokTarif || 0).toLocaleString('id-ID')}</strong> · Estimasi Denda (lewat tgl 5): <strong class="text-danger">Rp ${Number(info.estimasiDenda || 0).toLocaleString('id-ID')}</strong>. Inputkan nominal pokok &amp; denda sesuai yang dibayar.`;
+      const tarifPokokPeriode = Number(info.pokokTarif || 0);
+      inpPokok.value = tarifPokokPeriode > 0 ? tarifPokokPeriode.toLocaleString('id-ID') : '';
+      box.innerHTML = `Info <strong>${bln} ${thn}</strong> · Pokok IPL: <strong>Rp ${tarifPokokPeriode.toLocaleString('id-ID')}</strong> · Estimasi Denda (lewat tgl 5): <strong class="text-danger">Rp ${Number(info.estimasiDenda || 0).toLocaleString('id-ID')}</strong>. Inputkan nominal pokok &amp; denda sesuai yang dibayar.`;
     }
     hitungTotalInputBayar();
   } catch (e) {
