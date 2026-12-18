@@ -1054,7 +1054,7 @@ body {
     <div class="table-responsive">
     <table class="table table-sm table-bordered bg-white text-center small mb-0">
       <thead class="table-light">
-        <tr><th>Bulan/Thn</th><th>Nominal</th><th>Status</th></tr>
+        <tr><th>Bulan/Thn</th><th>Pokok</th><th>Denda</th><th>Total</th><th>Status</th></tr>
       </thead>
       <tbody id="bodyRiwayatCekWarga"></tbody>
     </table>
@@ -1151,11 +1151,33 @@ body {
                 </div>
               </div>
               <div class="col-12">
-                <div class="p-2 bg-white border rounded text-muted" id="rincianCatatanDendaTeks">-</div>
+                <div class="p-2 bg-white border rounded">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <strong class="text-dark">Rincian Per Bulan (Sesuai Pembayaran Masuk)</strong>
+                    <span class="small text-muted" id="rincianCatatanDendaTeks">-</span>
+                  </div>
+                  <div class="table-responsive">
+                    <table class="table table-sm table-bordered mb-0 align-middle text-center" style="font-size:11.5px;">
+                      <thead class="table-light">
+                        <tr>
+                          <th>Bulan</th>
+                          <th>Pokok</th>
+                          <th>Sudah Bayar</th>
+                          <th>Sisa Pokok</th>
+                          <th>Denda</th>
+                          <th>Denda Bayar</th>
+                          <th>Sisa Denda</th>
+                          <th>Status</th>
+                        </tr>
+                      </thead>
+                      <tbody id="bodyRincianPerBulanAdmin"></tbody>
+                    </table>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-          <div class="table-responsive"><table class="table table-bordered table-striped align-middle mb-0 small" id="tabelTunggakan" style="display: none;"><thead class="table-dark"><tr><th>Blok</th><th>Nama</th><th class="text-center">Total</th><th>Detail Bulan</th><th class="text-center">Rincian Tunggakan</th></tr></thead><tbody id="bodyTunggakan"></tbody></table></div>
+          <div class="table-responsive"><table class="table table-bordered table-striped align-middle mb-0 small" id="tabelTunggakan" style="display: none;"><thead class="table-dark"><tr><th>Blok</th><th>Nama</th><th class="text-center">Total</th><th class="text-end">Sisa Tagihan</th><th>Detail Bulan</th><th class="text-center">Rincian Tunggakan</th></tr></thead><tbody id="bodyTunggakan"></tbody></table></div>
           <div id="tunggakanKosong" class="alert alert-success text-center mt-2" style="display: none;">Semua warga lunas.</div>
         </div>
         
@@ -1212,7 +1234,43 @@ body {
               <button class="btn btn-primary btn-sm fw-bold px-3" onclick="tambahDataWarga()">Simpan Warga</button>
             </div>
           </div>
-          <div class="card p-3 mb-4 bg-light border-success">
+          
+            <div class="card p-3 mb-4 bg-light border-warning">
+            <h6 class="fw-bold text-dark mb-1">⚙️ Pengaturan Denda Keterlambatan</h6>
+            <p class="small text-muted mb-2">Bulan sebelum periode mulai denda otomatis <strong>bebas denda (Rp 0)</strong>. Bisa diubah kapan saja.</p>
+            <div class="row g-2 align-items-end">
+              <div class="col-sm-3">
+                <label class="form-label small mb-1">Mulai Bulan</label>
+                <select class="form-select form-select-sm" id="setDendaBulan">
+                  <option value="Januari">Januari</option><option value="Februari">Februari</option><option value="Maret">Maret</option>
+                  <option value="April">April</option><option value="Mei">Mei</option><option value="Juni">Juni</option>
+                  <option value="Juli">Juli</option><option value="Agustus">Agustus</option><option value="September">September</option>
+                  <option value="Oktober">Oktober</option><option value="November">November</option><option value="Desember" selected>Desember</option>
+                </select>
+              </div>
+              <div class="col-sm-2">
+                <label class="form-label small mb-1">Tahun</label>
+                <select class="form-select form-select-sm" id="setDendaTahun">
+                  <option value="2026" selected>2026</option>
+                  <option value="2027">2027</option>
+                  <option value="2028">2028</option>
+                </select>
+              </div>
+              <div class="col-sm-3">
+                <label class="form-label small mb-1">Denda/Bulan (Rp)</label>
+                <input type="text" class="form-control form-control-sm" id="setDendaNominal" value="10.000" onkeyup="formatRibuan(this)">
+              </div>
+              <div class="col-sm-2">
+                <label class="form-label small mb-1">Lewat Tgl</label>
+                <input type="number" class="form-control form-control-sm" id="setDendaTempo" value="5" min="1" max="28">
+              </div>
+              <div class="col-sm-2">
+                <button type="button" class="btn btn-warning btn-sm fw-bold w-100" id="btnSimpanDenda" onclick="simpanPengaturanDendaAdmin()">Simpan</button>
+              </div>
+            </div>
+            <div id="infoStatusPengaturanDenda" class="small text-muted mt-2">Memuat pengaturan denda aktif...</div>
+          </div>
+           <div class="card p-3 mb-4 bg-light border-success">
             <h6 class="fw-bold text-success mb-2">📊 Buat Polling Baru</h6>
             <div class="mb-2">
               <input type="text" class="form-control" id="inputJudulPolling" placeholder="Judul Polling (Contoh: Rencana Pemasangan CCTV)">
@@ -1283,7 +1341,7 @@ body {
         </div>
       </div>
 
-    </div> </div> </div> <script>
+    </div> </div> </div> </div> </div> <script>
 // ==============================================================
 // KONFIGURASI PENTING (Kode JS tidak ada yang diubah fungsinya)
 // ==============================================================
@@ -1628,33 +1686,62 @@ async function prosesCekMandiriWarga() {
     document.getElementById('resBlokWarga').innerText = res.blok; 
     document.getElementById('resDetailTunggakan').innerText = res.detailBulanTunggakan;
     const dendaVal = Number(res.totalDenda || 0);
-    const pokokAcuan = Number(res.tarifPokokAcuan || 0);
     const estPokok = Number(res.estimasiPokok || 0);
+    const sudahDibayarVal = Number(res.totalSudahDibayar || 0);
     const estTotal = estPokok + dendaVal;
+    const mulaiDendaTeks = res.aturanDendaMulai || 'Desember 2026';
+    const nomDendaBln = Number(res.nominalDendaPerBulan || 10000);
+    const tglTempoDenda = Number(res.tglJatuhTempoDenda || 5);
+    const daftarBulanDetail = Array.isArray(res.rincianPerBulan) ? res.rincianPerBulan : [];
 
-    const rincianList = (res.rincianDenda || '')
-      .split(' | ')
-      .filter(Boolean)
-      .map(item => `<li class="mb-0">${item}</li>`)
-      .join('');
+    let tabelRincianHtml = '';
+    if (daftarBulanDetail.length > 0) {
+      const rowsHtml = daftarBulanDetail.map(item => {
+        const bdgPokok = item.statusPokok === 'Lunas'
+          ? '<span class="badge bg-success">Pokok Lunas</span>'
+          : (item.statusPokok === 'Cicilan Pokok'
+            ? '<span class="badge bg-warning text-dark">Cicilan Pokok</span>'
+            : '<span class="badge bg-danger">Pokok Belum</span>');
+        const bdgDenda = item.statusDenda === 'Bebas Denda'
+          ? '<span class="badge bg-secondary">Bebas Denda</span>'
+          : (item.statusDenda === 'Lunas'
+            ? '<span class="badge bg-success">Denda Lunas</span>'
+            : (item.statusDenda === 'Cicilan Denda'
+              ? '<span class="badge bg-warning text-dark">Cicilan Denda</span>'
+              : '<span class="badge bg-danger">Denda Belum</span>'));
 
-    const htmlRincianDenda = rincianList
-      ? `<ul class="mb-2 ps-3 small text-secondary">${rincianList}</ul>`
-      : '';
+        return `
+          <tr>
+            <td class="fw-semibold text-start">${item.bulan}</td>
+            <td>Rp ${Number(item.pokokDibayar || 0).toLocaleString('id-ID')} / ${Number(item.tarifPokok || 0).toLocaleString('id-ID')}</td>
+            <td class="fw-bold ${item.sisaPokok > 0 ? 'text-dark' : 'text-success'}">Rp ${Number(item.sisaPokok || 0).toLocaleString('id-ID')}</td>
+            <td class="fw-bold ${item.sisaDenda > 0 ? 'text-danger' : 'text-success'}">Rp ${Number(item.sisaDenda || 0).toLocaleString('id-ID')}</td>
+            <td>${bdgPokok} ${bdgDenda}</td>
+          </tr>
+        `;
+      }).join('');
 
-    const pokokHtml = pokokAcuan > 0
-      ? `<div><strong>Estimasi Pokok (${res.totalTunggakan} bln · acuan Rp ${pokokAcuan.toLocaleString('id-ID')}):</strong> Rp ${estPokok.toLocaleString('id-ID')}</div>`
-      : `<div><strong>Pokok Iuran:</strong> Disesuaikan tarif masing-masing blok</div>`;
-
-    const totalHtml = pokokAcuan > 0
-      ? `<div class="pt-2 mt-2 border-top fw-bold text-primary">Perkiraan Total Tagihan: Rp ${estTotal.toLocaleString('id-ID')}</div>`
-      : '';
+      tabelRincianHtml = `
+        <div class="table-responsive mt-2">
+          <table class="table table-sm table-bordered mb-0 text-center align-middle" style="font-size:11.5px;">
+            <thead class="table-light">
+              <tr><th>Bulan</th><th>Pokok Dibayar</th><th>Sisa Pokok</th><th>Sisa Denda</th><th>Status</th></tr>
+            </thead>
+            <tbody>${rowsHtml}</tbody>
+          </table>
+        </div>
+      `;
+    }
 
     document.getElementById('resInfoDendaPokok').innerHTML = `
-      ${pokokHtml}
-      <div class="mt-2"><strong>Estimasi Denda (lewat tgl 5, Rp 10.000/bln):</strong> <span class="text-danger fw-bold">Rp ${dendaVal.toLocaleString('id-ID')}</span></div>
-      <div class="mt-1">${htmlRincianDenda}</div>
-      ${totalHtml}
+      <div class="d-flex flex-wrap justify-content-between gap-2">
+        <div><strong>Sisa Pokok:</strong> Rp ${estPokok.toLocaleString('id-ID')}</div>
+        <div><strong>Sisa Denda:</strong> <span class="text-danger fw-bold">Rp ${dendaVal.toLocaleString('id-ID')}</span></div>
+        ${sudahDibayarVal > 0 ? `<div class="text-success"><strong>Sudah Dibayar (bulan tertunggak):</strong> Rp ${sudahDibayarVal.toLocaleString('id-ID')}</div>` : ''}
+      </div>
+      <div class="text-muted mt-1" style="font-size:11.5px;">Aturan denda mulai berlaku <strong>${mulaiDendaTeks}</strong> (Rp ${nomDendaBln.toLocaleString('id-ID')}/bln lewat tgl ${tglTempoDenda}).</div>
+      ${tabelRincianHtml}
+      <div class="pt-2 mt-2 border-top fw-bold text-primary">Total Sisa Tagihan: Rp ${estTotal.toLocaleString('id-ID')}</div>
     `;
     
     // Simpan data riwayat ke variabel global agar bisa difilter lokal
@@ -1706,22 +1793,36 @@ function renderRiwayatCekWarga() {
   }
   
   if (dataTampil.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="3" class="text-muted text-center py-2">Belum ada riwayat pembayaran di tahun ini.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" class="text-muted text-center py-2">Belum ada riwayat pembayaran di tahun ini.</td></tr>';
   } else {
     dataTampil.forEach(i => {
-      let badgeStatus = '';
       const stTeks = (i.status || '').toString();
-      if (stTeks === "Lunas") {
-        badgeStatus = '<span class="badge bg-success">Lunas</span>';
-      } else if (stTeks.indexOf("Pokok Lunas") === 0) {
-        badgeStatus = '<span class="badge bg-info text-dark">Pokok Lunas · Sisa Denda</span>';
-      } else if (i.status === "Ditolak") {
-        badgeStatus = '<span class="badge bg-danger">Ditolak</span>';
+      let badgeVerif = '';
+      if (stTeks === "Lunas" || stTeks.indexOf("Pokok Lunas") === 0) {
+        badgeVerif = '<span class="badge bg-success">Terverifikasi</span>';
+      } else if (stTeks === "Ditolak") {
+        badgeVerif = '<span class="badge bg-danger">Ditolak</span>';
       } else {
-        badgeStatus = '<span class="badge bg-warning text-dark">Pending</span>';
+        badgeVerif = '<span class="badge bg-warning text-dark">Pending</span>';
       }
-      
-      tbody.insertAdjacentHTML('beforeend', `<tr><td>${i.bulanTahun}</td><td>Rp ${Number(i.jumlah).toLocaleString('id-ID')}</td><td>${badgeStatus}</td></tr>`);
+
+      const subStatus = (i.statusPokok || i.statusDenda)
+        ? `<div style="font-size:10.5px;" class="text-muted mt-1">Pokok: <strong>${i.statusPokok || '-'}</strong><br>Denda: <strong>${i.statusDenda || '-'}</strong></div>`
+        : '';
+
+      const pokokVal = Number(i.bayarPokok !== undefined ? i.bayarPokok : i.jumlah || 0);
+      const dendaVal = Number(i.bayarDenda || 0);
+      const totalVal = Number(i.jumlah || 0);
+
+      tbody.insertAdjacentHTML('beforeend', `
+        <tr>
+          <td>${i.bulanTahun}</td>
+          <td>Rp ${pokokVal.toLocaleString('id-ID')}</td>
+          <td>Rp ${dendaVal.toLocaleString('id-ID')}</td>
+          <td class="fw-bold">Rp ${totalVal.toLocaleString('id-ID')}</td>
+          <td>${badgeVerif}${subStatus}</td>
+        </tr>
+      `);
     });
   }
 }
@@ -1775,12 +1876,20 @@ document.getElementById('formIuran').addEventListener('submit', function(e) {
       };
       try {
         const respon = await apiPost('prosesPembayaran', { dataForm: formData });
-        pesanDiv.className = "alert alert-success mt-3"; pesanDiv.innerText = respon; pesanDiv.style.display = "block";
-        document.getElementById('formIuran').reset(); bikinOpsiTahunFormWarga();
-        document.getElementById('inputPokokBayar').readOnly = false;
-        document.getElementById('inputPokokBayar').classList.remove('bg-light');
-        document.getElementById('infoPanduanPeriode').classList.add('hidden');
-        $('#blokWargaIuran').val(null).trigger('change');
+        const isGagal = typeof respon === 'string' && respon.includes('Gagal');
+        pesanDiv.className = isGagal ? "alert alert-danger mt-3" : "alert alert-success mt-3";
+        pesanDiv.innerText = respon;
+        pesanDiv.style.display = "block";
+        if (!isGagal) {
+          document.getElementById('formIuran').reset();
+          bikinOpsiTahunFormWarga();
+          document.getElementById('inputPokokBayar').readOnly = false;
+          document.getElementById('inputPokokBayar').classList.remove('bg-light');
+          document.getElementById('inputDendaBayar').readOnly = false;
+          document.getElementById('inputDendaBayar').classList.remove('bg-light');
+          document.getElementById('infoPanduanPeriode').classList.add('hidden');
+          $('#blokWargaIuran').val(null).trigger('change');
+        }
       } catch(err) { alert("Gagal mengirim."); }
       submitBtn.disabled = false; submitBtn.innerText = "Kirim Konfirmasi";
     };
@@ -1831,7 +1940,10 @@ async function muatDataAdmin() {
         <div class="form-check me-3 mt-1"><input class="form-check-input cb-pending" type="checkbox" value="${item.rowId}"></div>
         <div class="flex-grow-1">
           <h6>${item.nama} (${item.blok})</h6>
-          <p class="mb-1 small"><strong>Bulan:</strong> ${item.bulan} | <strong>Jumlah:</strong> Rp ${Number(item.jumlah).toLocaleString('id-ID')}</p>
+          <p class="mb-1 small">
+            <strong>Bulan:</strong> ${item.bulan} | <strong>Total:</strong> Rp ${Number(item.jumlah).toLocaleString('id-ID')}<br>
+            <span class="text-muted">Pokok: <strong>Rp ${Number(item.jumlahPokok || 0).toLocaleString('id-ID')}</strong> · Denda: <strong class="text-danger">Rp ${Number(item.jumlahDenda || 0).toLocaleString('id-ID')}</strong></span>
+          </p>
           <div class="mt-2">
             <a href="${item.buktiUrl}" target="_blank" class="btn btn-sm btn-outline-secondary py-0 px-2 me-1">Buka Foto</a>
             <button onclick="verifikasi(${item.rowId}, this)" class="btn btn-sm btn-success py-0 px-2 me-1">Setuju</button>
@@ -1878,11 +1990,13 @@ async function muatRekapAkumulasi() {
     document.getElementById('tabelTunggakan').style.display = "table";
     const tbody = document.getElementById('bodyTunggakan');
     rekapTunggakanGlobal.forEach((item, idx) => {
+      const sisaTotal = Number(item.totalTagihan || 0);
       tbody.insertAdjacentHTML('beforeend', `
         <tr>
           <td class="fw-bold">${item.blok}</td>
           <td>${item.nama}</td>
           <td class="text-center"><span class="badge bg-danger rounded-pill">${item.totalTunggakan} Bulan</span></td>
+          <td class="text-end fw-bold text-danger text-nowrap">Rp ${sisaTotal.toLocaleString('id-ID')}</td>
           <td class="text-muted small">${item.detailBulan}</td>
           <td class="text-center text-nowrap">
             <button type="button" class="btn btn-sm btn-outline-primary py-0 px-2 fw-semibold" onclick="bukaRincianTunggakan(${idx})">Lihat Rincian</button>
@@ -1902,16 +2016,39 @@ function bukaRincianTunggakan(index) {
   const grandTotal = Number(item.totalTagihan !== undefined ? item.totalTagihan : (pokok + denda));
 
   document.getElementById('judulRincianTunggakan').innerText = `Rincian Tunggakan · Blok ${item.blok}`;
-  document.getElementById('subJudulRincianTunggakan').innerText = `${item.nama} (${item.totalTunggakan} Bulan)`;
+  document.getElementById('subJudulRincianTunggakan').innerText = `${item.nama} (${item.totalTunggakan} Bulan · Denda berlaku mulai ${item.aturanDendaMulai || 'Desember 2026'})`;
   document.getElementById('rincianBulanTeks').innerText = item.detailBulan || '-';
   document.getElementById('rincianPokokTeks').innerText = `Rp ${pokok.toLocaleString('id-ID')}`;
   document.getElementById('rincianDendaTeks').innerText = `Rp ${denda.toLocaleString('id-ID')}`;
   document.getElementById('rincianGrandTotalTeks').innerText = `Rp ${grandTotal.toLocaleString('id-ID')}`;
-  document.getElementById('rincianCatatanDendaTeks').innerText = item.rincianDenda
-    ? `Rincian denda: ${item.rincianDenda}`
-    : 'Tidak ada rincian denda tambahan.';
+  document.getElementById('rincianCatatanDendaTeks').innerText = Number(item.totalSudahDibayar || 0) > 0
+    ? `Sudah dibayar (periode tertunggak): Rp ${Number(item.totalSudahDibayar).toLocaleString('id-ID')}`
+    : 'Belum ada cicilan masuk pada bulan-bulan ini.';
 
-  document.getElementById('panelRincianTunggakan')?.classList.remove('hidden');
+  const tbodyDetail = document.getElementById('bodyRincianPerBulanAdmin');
+  if (tbodyDetail) {
+    const daftarBulan = Array.isArray(item.rincianPerBulan) ? item.rincianPerBulan : [];
+    if (daftarBulan.length === 0) {
+      tbodyDetail.innerHTML = '<tr><td colspan="8" class="text-muted">Tidak ada rincian.</td></tr>';
+    } else {
+      tbodyDetail.innerHTML = daftarBulan.map(b => `
+        <tr>
+          <td class="fw-bold text-start">${b.bulan}</td>
+          <td>Rp ${Number(b.tarifPokok || 0).toLocaleString('id-ID')}</td>
+          <td class="text-success">Rp ${Number(b.pokokDibayar || 0).toLocaleString('id-ID')}</td>
+          <td class="fw-bold ${b.sisaPokok > 0 ? 'text-dark' : 'text-success'}">Rp ${Number(b.sisaPokok || 0).toLocaleString('id-ID')}</td>
+          <td>Rp ${Number(b.totalDenda || 0).toLocaleString('id-ID')}</td>
+          <td class="text-success">Rp ${Number(b.dendaDibayar || 0).toLocaleString('id-ID')}</td>
+          <td class="fw-bold ${b.sisaDenda > 0 ? 'text-danger' : 'text-success'}">Rp ${Number(b.sisaDenda || 0).toLocaleString('id-ID')}</td>
+          <td>
+            <span class="badge ${b.statusPokok === 'Lunas' ? 'bg-success' : (b.statusPokok === 'Cicilan Pokok' ? 'bg-warning text-dark' : 'bg-danger')}">${b.statusPokok}</span>
+            <span class="badge ${b.statusDenda === 'Bebas Denda' ? 'bg-secondary' : (b.statusDenda === 'Lunas' ? 'bg-success' : (b.statusDenda === 'Cicilan Denda' ? 'bg-warning text-dark' : 'bg-danger'))}">${b.statusDenda}</span>
+          </td>
+        </tr>
+      `).join('');
+    }
+  }
+
   const panelEl = document.getElementById('panelRincianTunggakan');
   if (panelEl) {
     panelEl.classList.remove('hidden');
@@ -1929,7 +2066,7 @@ function bukaSubAdmin(sub) {
   if (sub === 'verifikasi') { document.getElementById('subVerifikasi').classList.remove('hidden'); document.getElementById('btnSubVerifikasi').classList.add('active'); muatDataAdmin(); }
   else if (sub === 'tunggakan') { document.getElementById('subTunggakan').classList.remove('hidden'); document.getElementById('btnSubTunggakan').classList.add('active'); muatRekapAkumulasi(); }
   else if (sub === 'pengeluaran') { document.getElementById('subPengeluaran').classList.remove('hidden'); document.getElementById('btnSubPengeluaran').classList.add('active'); document.getElementById('tglKeluar').valueAsDate = new Date(); }
-  else if (sub === 'kelola') { document.getElementById('subKelola').classList.remove('hidden'); document.getElementById('btnSubKelola').classList.add('active'); muatTabelKelola(); }
+  else if (sub === 'kelola') { document.getElementById('subKelola').classList.remove('hidden'); document.getElementById('btnSubKelola').classList.add('active'); muatTabelKelola(); muatPengaturanDendaAdmin(); }
 }
 
 async function muatTabelKelola() {
@@ -1943,7 +2080,7 @@ async function muatTabelKelola() {
     const data = await apiGet('ambilSemuaDataUntukAdmin', { pilihanSheet: sheet, keyword: keywordCari, tahun: thnKelola, bulan: blnKelola });
     document.getElementById('loadingKelola').style.display = "none";
     let headers;
-    if (sheet === "Data_Pembayaran") headers = ["Tgl Input", "Nama", "Blok", "Bulan", "Nominal", "Bukti URL", "Status", "Aksi"];
+    if (sheet === "Data_Pembayaran") headers = ["Tgl Input", "Nama", "Blok", "Bulan", "Nominal", "Bukti URL", "Status", "Bayar Pokok", "Bayar Denda", "Status Pokok", "Status Denda", "Aksi"];
     else if (sheet === "Master_Warga") headers = ["Blok", "Nama Warga", "Aksi"];
     else if (sheet === "Suara_Warga") headers = ["Timestamp", "ID Polling", "Blok", "Pilihan", "Komentar", "Balasan Admin", "Aksi"];
     else if (sheet === "Data_Polling") headers = ["ID Polling", "Judul", "Deskripsi", "Status", "Aksi"];
@@ -1973,7 +2110,7 @@ function tampilkanTabelKelola() {
     for(let index = 0; index < headers.length - 1; index++) {
       let val = rowData[index] !== undefined ? rowData[index] : "";
       let text = val.toString();
-      if ((sheet === "Data_Pembayaran" && index === 4) || ((sheet === "Data_Pemasukan_Lain" || sheet === "Data_Pengeluaran") && index === 2)) {
+      if ((sheet === "Data_Pembayaran" && (index === 4 || index === 7 || index === 8)) || ((sheet === "Data_Pemasukan_Lain" || sheet === "Data_Pengeluaran") && index === 2)) {
         let num = Number(text.replace(/[^0-9]/g, ''));
         if (!isNaN(num) && text.trim() !== "") { text = num.toLocaleString('id-ID'); }
       } else {
@@ -2001,7 +2138,7 @@ function bukaFormEdit(rowData, rowId) {
   document.getElementById('formEditKelola').classList.remove('hidden'); document.getElementById('editRowId').innerText = rowId;
   document.getElementById('editSheetName').value = sheet;
   let headers;
-  if (sheet === "Data_Pembayaran") headers = ["Tgl Input", "Nama", "Blok", "Bulan", "Nominal", "Bukti URL", "Status"];
+  if (sheet === "Data_Pembayaran") headers = ["Tgl Input", "Nama", "Blok", "Bulan", "Nominal", "Bukti URL", "Status", "Bayar Pokok", "Bayar Denda", "Status Pokok", "Status Denda"];
   else if (sheet === "Master_Warga") headers = ["Blok", "Nama Warga"];
   else if (sheet === "Suara_Warga") headers = ["Timestamp", "ID Polling", "Blok", "Pilihan", "Komentar", "Balasan Admin"];
   else if (sheet === "Data_Polling") headers = ["ID Polling", "Judul", "Deskripsi", "Status"];
@@ -2125,7 +2262,7 @@ async function muatDataPolling() {
             let totalSuara = totalSetuju + totalTidak;
             
             html += `
-            <div class="card-custom mb-4" style="border: 2px solid var(--secondary-color);">
+            <div class="card-custom mb-4" style="border: 1.5px solid var(--line-subtle);">
                 <h5 class="fw-bold text-primary border-bottom pb-2">${p.judul}</h5>
                 <p class="small text-muted mb-3">${p.deskripsi}</p>
                 <div class="row g-2 mb-3">
@@ -2620,12 +2757,16 @@ async function perbaruiInfoPeriodeBayar() {
   const box = document.getElementById('infoPanduanPeriode');
   const inpPokok = document.getElementById('inputPokokBayar');
   const inpDenda = document.getElementById('inputDendaBayar');
+  const btnSubmit = document.getElementById('submitBtn');
   if (!box || !inpPokok || !inpDenda) return;
 
   if (!blok || !bln || !thn) {
     box.classList.add('hidden');
     inpPokok.readOnly = false;
     inpPokok.classList.remove('bg-light');
+    inpDenda.readOnly = false;
+    inpDenda.classList.remove('bg-light');
+    if (btnSubmit) btnSubmit.disabled = false;
     return;
   }
 
@@ -2633,23 +2774,98 @@ async function perbaruiInfoPeriodeBayar() {
     const info = await apiGet('cekStatusPeriodeWarga', { blok: blok, bulanTahun: `${bln} ${thn}` });
     if (!info || !info.sukses) return;
 
+    const sisaPokok = Number(info.sisaPokok || 0);
+    const sisaDenda = Number(info.sisaDenda || 0);
+    const pokokTerbayar = Number(info.pokokSudahDibayar || 0);
+    const dendaTerbayar = Number(info.dendaSudahDibayar || 0);
+    const tarifPokok = Number(info.pokokTarif || 0);
+    const totalDenda = Number(info.estimasiDenda || 0);
+
     box.classList.remove('hidden');
-    if (info.pokokSudahLunas) {
+
+    // Atur kolom Pokok (kunci hanya jika pokok sudah lunas)
+    if (sisaPokok <= 0) {
       inpPokok.value = '0';
       inpPokok.readOnly = true;
       inpPokok.classList.add('bg-light');
-      box.innerHTML = `Pokok IPL <strong>${bln} ${thn}</strong> sudah <strong>Lunas</strong> (tarif pokok Rp ${Number(info.pokokTarif || 0).toLocaleString('id-ID')}). Sisa denda periode ini: <strong class="text-danger">Rp ${Number(info.sisaDenda || 0).toLocaleString('id-ID')}</strong>. Silakan isi kolom <strong>Bayar Denda</strong> saja.`;
     } else {
       inpPokok.readOnly = false;
       inpPokok.classList.remove('bg-light');
-      const tarifPokokPeriode = Number(info.pokokTarif || 0);
-      inpPokok.value = tarifPokokPeriode > 0 ? tarifPokokPeriode.toLocaleString('id-ID') : '';
-      box.innerHTML = `Info <strong>${bln} ${thn}</strong> · Pokok IPL: <strong>Rp ${tarifPokokPeriode.toLocaleString('id-ID')}</strong> · Estimasi Denda (lewat tgl 5): <strong class="text-danger">Rp ${Number(info.estimasiDenda || 0).toLocaleString('id-ID')}</strong>. Inputkan nominal pokok &amp; denda sesuai yang dibayar.`;
+      inpPokok.value = sisaPokok.toLocaleString('id-ID');
     }
+
+    // Atur kolom Denda (kunci hanya jika bebas denda / denda sudah lunas)
+    if (sisaDenda <= 0) {
+      inpDenda.value = '0';
+      inpDenda.readOnly = true;
+      inpDenda.classList.add('bg-light');
+    } else {
+      inpDenda.readOnly = false;
+      inpDenda.classList.remove('bg-light');
+      inpDenda.value = sisaDenda.toLocaleString('id-ID');
+    }
+
+    if (info.adaPendingAktif) {
+      box.className = 'alert alert-warning py-2 px-3 small mb-3';
+      box.innerHTML = `⚠️ Periode <strong>${bln} ${thn}</strong> masih memiliki transaksi berstatus <strong>Menunggu Verifikasi</strong>. Harap tunggu ACC admin sebelum mengirim cicilan/pembayaran berikutnya.`;
+      if (btnSubmit) btnSubmit.disabled = true;
+    } else if (sisaPokok <= 0 && sisaDenda <= 0) {
+      box.className = 'alert alert-success py-2 px-3 small mb-3';
+      box.innerHTML = `✅ Periode <strong>${bln} ${thn}</strong> sudah <strong>LUNAS</strong> (Pokok: ${info.statusPokok} · Denda: ${info.statusDenda}). Tidak perlu kirim konfirmasi lagi.`;
+      if (btnSubmit) btnSubmit.disabled = true;
+    } else {
+      box.className = 'alert alert-info py-2 px-3 small mb-3';
+      box.innerHTML = `
+        <div><strong>Status Periode ${bln} ${thn}</strong> (Denda mulai ${info.aturanDendaMulai || 'Desember 2026'}):</div>
+        <div>• <strong>Pokok IPL:</strong> ${info.statusPokok} — Dibayar Rp ${pokokTerbayar.toLocaleString('id-ID')} / Rp ${tarifPokok.toLocaleString('id-ID')} · <strong>Sisa: Rp ${sisaPokok.toLocaleString('id-ID')}</strong></div>
+        <div>• <strong>Denda:</strong> ${info.statusDenda} (${info.keteranganDenda || '-'}) — Dibayar Rp ${dendaTerbayar.toLocaleString('id-ID')} / Rp ${totalDenda.toLocaleString('id-ID')} · <strong class="text-danger">Sisa: Rp ${sisaDenda.toLocaleString('id-ID')}</strong></div>
+        <div class="text-muted mt-1" style="font-size:11.5px;">Anda bisa mengubah nominal di bawah jika ingin mencicil pokok atau mencicil denda.</div>
+      `;
+      if (btnSubmit) btnSubmit.disabled = false;
+    }
+
     hitungTotalInputBayar();
   } catch (e) {
     console.error(e);
   }
+}
+
+async function muatPengaturanDendaAdmin() {
+  const infoEl = document.getElementById('infoStatusPengaturanDenda');
+  try {
+    const cfg = await apiGet('ambilPengaturanDenda');
+    if (cfg && cfg.sukses) {
+      if (document.getElementById('setDendaBulan')) document.getElementById('setDendaBulan').value = cfg.bulanMulai;
+      if (document.getElementById('setDendaTahun')) document.getElementById('setDendaTahun').value = cfg.tahunMulai;
+      if (document.getElementById('setDendaNominal')) document.getElementById('setDendaNominal').value = Number(cfg.nominalPerBulan || 10000).toLocaleString('id-ID');
+      if (document.getElementById('setDendaTempo')) document.getElementById('setDendaTempo').value = cfg.tglJatuhTempo || 5;
+      if (infoEl) {
+        infoEl.innerHTML = `Aturan aktif saat ini: mulai <strong>${cfg.mulaiPeriode}</strong> · Rp ${Number(cfg.nominalPerBulan || 10000).toLocaleString('id-ID')}/bulan lewat tgl ${cfg.tglJatuhTempo || 5}.`;
+      }
+    }
+  } catch (e) {
+    if (infoEl) infoEl.innerText = 'Gagal memuat pengaturan denda.';
+  }
+}
+
+async function simpanPengaturanDendaAdmin() {
+  const btn = document.getElementById('btnSimpanDenda');
+  const bulanMulai = document.getElementById('setDendaBulan')?.value;
+  const tahunMulai = document.getElementById('setDendaTahun')?.value;
+  const nominalPerBulan = (document.getElementById('setDendaNominal')?.value || '10000').replace(/[^0-9]/g, '');
+  const tglJatuhTempo = document.getElementById('setDendaTempo')?.value || '5';
+
+  if (btn) { btn.disabled = true; btn.innerText = 'Menyimpan...'; }
+  try {
+    const res = await apiPost('simpanPengaturanDenda', {
+      data: { bulanMulai, tahunMulai, nominalPerBulan, tglJatuhTempo }
+    });
+    alert(res.pesan || 'Pengaturan disimpan.');
+    if (res.sukses) muatPengaturanDendaAdmin();
+  } catch (e) {
+    alert('Gagal menyimpan pengaturan denda.');
+  }
+  if (btn) { btn.disabled = false; btn.innerText = 'Simpan'; }
 }
 
 $('#blokWargaIuran').on('change', perbaruiInfoPeriodeBayar);
