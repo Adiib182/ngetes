@@ -1876,10 +1876,8 @@ document.getElementById('formIuran').addEventListener('submit', function(e) {
       };
       try {
         const respon = await apiPost('prosesPembayaran', { dataForm: formData });
-        const isGagal = typeof respon === 'string' && respon.includes('Gagal');
-        pesanDiv.className = isGagal ? "alert alert-danger mt-3" : "alert alert-success mt-3";
-        pesanDiv.innerText = respon;
-        pesanDiv.style.display = "block";
+        const teksRespon = typeof respon === 'string' ? respon : (respon?.pesan || respon?.error || 'Konfirmasi berhasil diproses.');
+        const isGagal = teksRespon.includes('Gagal') || Boolean(respon?.error);
         if (!isGagal) {
           document.getElementById('formIuran').reset();
           bikinOpsiTahunFormWarga();
@@ -1890,6 +1888,11 @@ document.getElementById('formIuran').addEventListener('submit', function(e) {
           document.getElementById('infoPanduanPeriode').classList.add('hidden');
           $('#blokWargaIuran').val(null).trigger('change');
         }
+        pesanDiv.className = isGagal ? "alert alert-danger mt-3 fw-semibold" : "alert alert-success mt-3 fw-semibold";
+        pesanDiv.innerText = isGagal ? teksRespon : ("✅ " + teksRespon);
+        pesanDiv.style.display = "block";
+        pesanDiv.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (!isGagal) alert("✅ " + teksRespon);
       } catch(err) { alert("Gagal mengirim."); }
       submitBtn.disabled = false; submitBtn.innerText = "Kirim Konfirmasi";
     };
@@ -2748,10 +2751,9 @@ function hitungTotalInputBayar() {
 }
 
 async function perbaruiInfoPeriodeBayar() {
-  const pesanAlert = document.getElementById('pesanWarga');
-  if (pesanAlert) pesanAlert.style.display = 'none';
-
   const blok = $('#blokWargaIuran').val();
+  const pesanAlert = document.getElementById('pesanWarga');
+  if (blok && pesanAlert) pesanAlert.style.display = 'none';
   const bln = document.getElementById('bulanWarga')?.value;
   const thn = document.getElementById('tahunWarga')?.value;
   const box = document.getElementById('infoPanduanPeriode');
