@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Halaman sederhana untuk menampilkan data tabel pembayaran dari Supabase menggunakan Tailwind CSS dan supabase-js CDN." />
+  <title>Data Pembayaran — Supabase</title>
+
+  <!-- Font Inter untuk keterbacaan tabel dan angka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN (v3 Play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- @supabase/supabase-js v2 via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
+  <main class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+    <!-- Header -->
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold tracking-tight text-slate-900">
+          Data Pembayaran
+        </h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Menampilkan data dari tabel <code class="rounded bg-slate-200/70 px-1.5 py-0.5 text-xs font-medium text-slate-800">pembayaran</code> di Supabase.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <span
+          id="connection-badge"
+          class="inline-flex items-center gap-1.5 rounded-full bg-slate-200/70 px-3 py-1 text-xs font-medium text-slate-700"
+        >
+          <span id="connection-dot" class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+          <span id="connection-text">Belum terhubung</span>
+        </span>
+
+        <button
+          id="toggle-config-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400/50"
+          aria-expanded="true"
+          aria-controls="config-section"
+        >
+          <svg class="h-4 w-4 text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c0 .66.26 1.3.73 1.77.47.47 1.11.73 1.77.73H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          Konfigurasi
+        </button>
+
+        <button
+          id="refresh-btn"
+          type="button"
+          class="hidden inline-flex items-center gap-1.5 rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500/50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <svg id="refresh-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+            <path d="M3 3v5h5"></path>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+            <path d="M16 16h5v5"></path>
+          </svg>
+          Muat Ulang
+        </button>
+      </div>
+    </header>
+
+    <!-- Panel Konfigurasi Supabase -->
+    <section
+      id="config-section"
+      aria-labelledby="config-heading"
+      class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+    >
+      <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="config-heading" class="text-sm font-semibold text-slate-900">
+            Koneksi Supabase
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Tempel Project URL dan anon key dari menu <strong>Project Settings &rarr; API</strong>. Anda juga dapat mengisi langsung di bagian atas tag <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-slate-700">&lt;script&gt;</code> file ini.
+          </p>
+        </div>
+      </div>
+
+      <form id="config-form" class="mt-4 space-y-4">
+        <div class="grid gap-4 md:grid-cols-2">
+          <div>
+            <label for="supabase-url" class="block text-xs font-medium text-slate-700">
+              Project URL
+            </label>
+            <input
+              id="supabase-url"
+              name="supabaseUrl"
+              type="url"
+              required
+              autocomplete="off"
+              placeholder="https://xxxxxxxxxxxx.supabase.co"
+              class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+            />
+          </div>
+
+          <div>
+            <label for="supabase-anon-key" class="block text-xs font-medium text-slate-700">
+              Anon Key (public)
+            </label>
+            <div class="relative mt-1.5">
+              <input
+                id="supabase-anon-key"
+                name="supabaseAnonKey"
+                type="password"
+                required
+                autocomplete="off"
+                placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+                class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-3 pr-10 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+              />
+              <button
+                id="toggle-key-visibility"
+                type="button"
+                aria-label="Tampilkan atau sembunyikan anon key"
+                class="absolute inset-y-0 right-0 flex items-center px-3 text-slate-400 transition hover:text-slate-600 focus:outline-none"
+              >
+                <svg id="eye-icon" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs text-slate-500">
+            Nilai yang ditempel disimpan di <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-slate-700">localStorage</code> browser ini agar tidak perlu diisi ulang.
+          </p>
+
+          <div class="flex items-center gap-2">
+            <button
+              id="reset-config-btn"
+              type="button"
+              class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-400/40"
+            >
+              Hapus
+            </button>
+            <button
+              id="connect-btn"
+              type="submit"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500/50 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              Simpan &amp; Muat Data
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Pesan Error -->
+    <div
+      id="error-banner"
+      role="alert"
+      class="mt-6 hidden rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800"
+    >
+      <div class="flex items-start gap-3">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-rose-900">Gagal memuat data</p>
+          <p id="error-message" class="mt-0.5 break-words text-xs text-rose-700"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Area Tabel -->
+    <section
+      aria-labelledby="table-heading"
+      class="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"
+    >
+      <!-- Toolbar Tabel -->
+      <div class="flex flex-col gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="table-heading" class="text-sm font-semibold text-slate-900">
+            Daftar Transaksi
+          </h2>
+          <p id="summary-text" class="mt-0.5 text-xs text-slate-500">
+            Belum ada data yang dimuat.
+          </p>
+        </div>
+
+        <div id="table-controls" class="hidden flex-col gap-2 sm:flex-row sm:items-center">
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Cari nama..."
+              class="w-full rounded-lg border border-slate-300 bg-white py-1.5 pl-8 pr-3 text-sm text-slate-900 placeholder-slate-400 transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20 sm:w-48"
+            />
+          </div>
+
+          <select
+            id="status-filter"
+            aria-label="Filter status pembayaran"
+            class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+          >
+            <option value="">Semua Status</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Tabel Responsif -->
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-left text-sm">
+          <thead class="bg-slate-50/80 text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <tr>
+              <th scope="col" class="w-14 px-5 py-3 text-center">No</th>
+              <th scope="col" class="px-5 py-3">Nama</th>
+              <th scope="col" class="px-5 py-3 text-right">Jumlah</th>
+              <th scope="col" class="w-40 px-5 py-3">Status</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-100 bg-white">
+            <tr>
+              <td colspan="4" class="px-5 py-12 text-center text-sm text-slate-500">
+                Masukkan <span class="font-medium text-slate-700">Project URL</span> dan <span class="font-medium text-slate-700">anon key</span> di atas untuk menampilkan data pembayaran.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Footer Tabel (Total) -->
+      <div
+        id="table-footer"
+        class="hidden flex-col gap-1 border-t border-slate-200 bg-slate-50/60 px-5 py-3 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <span id="row-count-text">0 baris</span>
+        <span class="font-medium text-slate-900">
+          Total Jumlah: <span id="total-amount-text" class="tabular-nums">Rp0</span>
+        </span>
+      </div>
+    </section>
+
+    <footer class="mt-6 text-center text-xs text-slate-400">
+      Menggunakan <code class="font-mono">@supabase/supabase-js@2</code> &middot; Pastikan Row Level Security (RLS) mengizinkan <code class="font-mono">SELECT</code> pada tabel <code class="font-mono">pembayaran</code>.
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI LANGSUNG (OPSIONAL)
+    // Anda dapat menempelkan Project URL dan anon key langsung di bawah ini,
+    // ATAU mengisinya lewat form di halaman web (tersimpan di localStorage).
+    // =========================================================================
+    const SUPABASE_URL = 'https://gpnfzyecodrofmxvpmxy.supabase.co/rest/v1/';      // Contoh: 'https://xxxxxxxxxxxx.supabase.co'
+    const SUPABASE_ANON_KEY = 'sb_publishable_4kyG6bRGWOVRFEYjAZ607A_qA2Tzu24'; // Contoh: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...'
+    const TABLE_NAME = 'pembayaran';
+
+    const STORAGE_KEY_URL = 'supabase_pembayaran_url';
+    const STORAGE_KEY_ANON_KEY = 'supabase_pembayaran_anon_key';
+
+    // Referensi elemen DOM
+    const configSection = document.getElementById('config-section');
+    const toggleConfigBtn = document.getElementById('toggle-config-btn');
+    const configForm = document.getElementById('config-form');
+    const urlInput = document.getElementById('supabase-url');
+    const anonKeyInput = document.getElementById('supabase-anon-key');
+    const toggleKeyVisibilityBtn = document.getElementById('toggle-key-visibility');
+    const eyeIcon = document.getElementById('eye-icon');
+    const resetConfigBtn = document.getElementById('reset-config-btn');
+    const connectBtn = document.getElementById('connect-btn');
+    const refreshBtn = document.getElementById('refresh-btn');
+    const refreshIcon = document.getElementById('refresh-icon');
+
+    const connectionBadge = document.getElementById('connection-badge');
+    const connectionDot = document.getElementById('connection-dot');
+    const connectionText = document.getElementById('connection-text');
+
+    const errorBanner = document.getElementById('error-banner');
+    const errorMessage = document.getElementById('error-message');
+
+    const summaryText = document.getElementById('summary-text');
+    const tableControls = document.getElementById('table-controls');
+    const searchInput = document.getElementById('search-input');
+    const statusFilter = document.getElementById('status-filter');
+    const tableBody = document.getElementById('table-body');
+    const tableFooter = document.getElementById('table-footer');
+    const rowCountText = document.getElementById('row-count-text');
+    const totalAmountText = document.getElementById('total-amount-text');
+
+    // State aplikasi
+    let supabaseClient = null;
+    let allRows = [];
+    let isLoading = false;
+
+    const currencyFormatter = new Intl.NumberFormat('id-ID', {
+      style: 'currency',
+      currency: 'IDR',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+
+    function getActiveConfig() {
+      const codeUrl = SUPABASE_URL.trim();
+      const codeKey = SUPABASE_ANON_KEY.trim();
+      if (codeUrl && codeKey) {
+        return { url: codeUrl, anonKey: codeKey, source: 'code' };
+      }
+
+      const savedUrl = (localStorage.getItem(STORAGE_KEY_URL) || '').trim();
+      const savedKey = (localStorage.getItem(STORAGE_KEY_ANON_KEY) || '').trim();
+      if (savedUrl && savedKey) {
+        return { url: savedUrl, anonKey: savedKey, source: 'storage' };
+      }
+
+      return null;
+    }
+
+    function setConfigVisible(visible) {
+      configSection.classList.toggle('hidden', !visible);
+      toggleConfigBtn.setAttribute('aria-expanded', String(visible));
+    }
+
+    function setConnectionStatus(state, label) {
+      connectionText.textContent = label;
+      connectionBadge.className = 'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium';
+      connectionDot.className = 'h-1.5 w-1.5 rounded-full';
+
+      if (state === 'connected') {
+        connectionBadge.classList.add('bg-emerald-50', 'text-emerald-700', 'ring-1', 'ring-inset', 'ring-emerald-200');
+        connectionDot.classList.add('bg-emerald-500');
+      } else if (state === 'loading') {
+        connectionBadge.classList.add('bg-amber-50', 'text-amber-700', 'ring-1', 'ring-inset', 'ring-amber-200');
+        connectionDot.classList.add('bg-amber-500', 'animate-pulse');
+      } else if (state === 'error') {
+        connectionBadge.classList.add('bg-rose-50', 'text-rose-700', 'ring-1', 'ring-inset', 'ring-rose-200');
+        connectionDot.classList.add('bg-rose-500');
+      } else {
+        connectionBadge.classList.add('bg-slate-200/70', 'text-slate-700');
+        connectionDot.classList.add('bg-slate-400');
+      }
+    }
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorBanner.classList.remove('hidden');
+    }
+
+    function hideError() {
+      errorBanner.classList.add('hidden');
+      errorMessage.textContent = '';
+    }
+
+    function parseNumericAmount(value) {
+      if (typeof value === 'number' && Number.isFinite(value)) return value;
+      if (typeof value === 'string') {
+        const cleaned = value.trim();
+        if (cleaned !== '' && /^-?\d+(\.\d+)?$/.test(cleaned)) {
+          return Number(cleaned);
+        }
+      }
+      return null;
+    }
+
+    function formatJumlah(value) {
+      if (value === null || value === undefined || value === '') return '—';
+      const numeric = parseNumericAmount(value);
+      return numeric !== null ? currencyFormatter.format(numeric) : String(value);
+    }
+
+    function getStatusBadgeClasses(statusText) {
+      const normalized = statusText.toLowerCase().trim();
+      if (['lunas', 'selesai', 'berhasil', 'sukses', 'paid', 'success', 'completed', 'active', 'aktif'].some((k) => normalized.includes(k))) {
+        return 'bg-emerald-50 text-emerald-700 ring-emerald-200';
+      }
+      if (['pending', 'menunggu', 'proses', 'diproses', 'belum', 'waiting', 'processing', 'unpaid'].some((k) => normalized.includes(k))) {
+        return 'bg-amber-50 text-amber-700 ring-amber-200';
+      }
+      if (['gagal', 'batal', 'dibatalkan', 'ditolak', 'kedaluwarsa', 'expired', 'failed', 'cancelled', 'canceled', 'rejected'].some((k) => normalized.includes(k))) {
+        return 'bg-rose-50 text-rose-700 ring-rose-200';
+      }
+      return 'bg-slate-100 text-slate-700 ring-slate-200';
+    }
+
+    function renderMessageRow(text, isMuted = true) {
+      tableBody.innerHTML = '';
+      const tr = document.createElement('tr');
+      const td = document.createElement('td');
+      td.colSpan = 4;
+      td.className = `px-5 py-12 text-center text-sm ${isMuted ? 'text-slate-500' : 'text-slate-700'}`;
+      td.textContent = text;
+      tr.appendChild(td);
+      tableBody.appendChild(tr);
+    }
+
+    function renderLoadingRows() {
+      tableBody.innerHTML = '';
+      for (let i = 0; i < 4; i++) {
+        const tr = document.createElement('tr');
+        tr.className = 'animate-pulse';
+        tr.innerHTML = `
+          <td class="px-5 py-4"><div class="mx-auto h-4 w-5 rounded bg-slate-200"></div></td>
+          <td class="px-5 py-4"><div class="h-4 w-40 rounded bg-slate-200"></div></td>
+          <td class="px-5 py-4"><div class="ml-auto h-4 w-24 rounded bg-slate-200"></div></td>
+          <td class="px-5 py-4"><div class="h-5 w-20 rounded-full bg-slate-200"></div></td>
+        `;
+        tableBody.appendChild(tr);
+      }
+    }
+
+    function updateStatusFilterOptions(rows) {
+      const currentValue = statusFilter.value;
+      const uniqueStatuses = [...new Set(
+        rows
+          .map((row) => (row.status === null || row.status === undefined ? '' : String(row.status).trim()))
+          .filter(Boolean)
+      )].sort((a, b) => a.localeCompare(b, 'id'));
+
+      statusFilter.innerHTML = '';
+      const allOption = document.createElement('option');
+      allOption.value = '';
+      allOption.textContent = 'Semua Status';
+      statusFilter.appendChild(allOption);
+
+      for (const status of uniqueStatuses) {
+        const option = document.createElement('option');
+        option.value = status;
+        option.textContent = status;
+        statusFilter.appendChild(option);
+      }
+
+      if (uniqueStatuses.includes(currentValue)) {
+        statusFilter.value = currentValue;
+      }
+    }
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+
+      const filtered = allRows.filter((row) => {
+        const nama = String(row.nama ?? '').toLowerCase();
+        const status = String(row.status ?? '').trim();
+        const matchNama = !query || nama.includes(query);
+        const matchStatus = !selectedStatus || status === selectedStatus;
+        return matchNama && matchStatus;
+      });
+
+      if (allRows.length === 0) {
+        renderMessageRow('Tabel "pembayaran" belum memiliki data (0 baris). Jika data seharusnya ada, periksa kebijakan RLS (SELECT) di Supabase.');
+        tableFooter.classList.add('hidden');
+        tableFooter.classList.remove('flex');
+        summaryText.textContent = 'Terhubung, tetapi belum ada baris data yang dikembalikan.';
+        return;
+      }
+
+      if (filtered.length === 0) {
+        renderMessageRow('Tidak ada data yang cocok dengan pencarian atau filter status.');
+        tableFooter.classList.remove('hidden');
+        tableFooter.classList.add('flex');
+        rowCountText.textContent = `Menampilkan 0 dari ${allRows.length} data`;
+        totalAmountText.textContent = currencyFormatter.format(0);
+        return;
+      }
+
+      tableBody.innerHTML = '';
+      let totalNumeric = 0;
+      let hasNumericValue = false;
+
+      filtered.forEach((row, index) => {
+        const tr = document.createElement('tr');
+        tr.className = 'transition hover:bg-slate-50/80';
+
+        // Kolom No
+        const tdNo = document.createElement('td');
+        tdNo.className = 'px-5 py-3.5 text-center text-xs tabular-nums text-slate-400';
+        tdNo.textContent = String(index + 1);
+
+        // Kolom Nama
+        const tdNama = document.createElement('td');
+        tdNama.className = 'px-5 py-3.5 font-medium text-slate-900';
+        tdNama.textContent = row.nama ?? '—';
+
+        // Kolom Jumlah
+        const numeric = parseNumericAmount(row.jumlah);
+        if (numeric !== null) {
+          totalNumeric += numeric;
+          hasNumericValue = true;
+        }
+        const tdJumlah = document.createElement('td');
+        tdJumlah.className = 'px-5 py-3.5 text-right tabular-nums text-slate-700';
+        tdJumlah.textContent = formatJumlah(row.jumlah);
+
+        // Kolom Status
+        const tdStatus = document.createElement('td');
+        tdStatus.className = 'px-5 py-3.5';
+        const statusValue = row.status === null || row.status === undefined || String(row.status).trim() === ''
+          ? '—'
+          : String(row.status).trim();
+
+        const badge = document.createElement('span');
+        badge.className = `inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${getStatusBadgeClasses(statusValue)}`;
+        badge.textContent = statusValue;
+        tdStatus.appendChild(badge);
+
+        tr.append(tdNo, tdNama, tdJumlah, tdStatus);
+        tableBody.appendChild(tr);
+      });
+
+      const isFiltered = query !== '' || selectedStatus !== '';
+      rowCountText.textContent = isFiltered
+        ? `Menampilkan ${filtered.length} dari ${allRows.length} data`
+        : `Total ${filtered.length} data`;
+      totalAmountText.textContent = hasNumericValue ? currencyFormatter.format(totalNumeric) : '—';
+      tableFooter.classList.remove('hidden');
+      tableFooter.classList.add('flex');
+      summaryText.textContent = `${allRows.length} baris dimuat dari tabel "${TABLE_NAME}".`;
+    }
+
+    function setLoadingState(loading) {
+      isLoading = loading;
+      connectBtn.disabled = loading;
+      refreshBtn.disabled = loading;
+      refreshIcon.classList.toggle('animate-spin', loading);
+      connectBtn.textContent = loading ? 'Memuat...' : 'Simpan & Muat Data';
+    }
+
+    async function loadPembayaran(url, anonKey, { collapseOnSuccess = false } = {}) {
+      if (isLoading) return;
+
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        showError('Library @supabase/supabase-js gagal dimuat dari CDN. Periksa koneksi internet Anda.');
+        setConnectionStatus('error', 'CDN gagal');
+        return;
+      }
+
+      hideError();
+      setLoadingState(true);
+      setConnectionStatus('loading', 'Memuat...');
+      renderLoadingRows();
+
+      try {
+        supabaseClient = window.supabase.createClient(url, anonKey);
+
+        const { data, error } = await supabaseClient
+          .from(TABLE_NAME)
+          .select('nama, jumlah, status');
+
+        if (error) {
+          throw error;
+        }
+
+        allRows = Array.isArray(data) ? data : [];
+        updateStatusFilterOptions(allRows);
+        tableControls.classList.remove('hidden');
+        tableControls.classList.add('flex');
+        refreshBtn.classList.remove('hidden');
+
+        renderTable();
+        setConnectionStatus('connected', 'Terhubung');
+
+        if (collapseOnSuccess) {
+          setConfigVisible(false);
+        }
+      } catch (err) {
+        const message = err?.message || 'Terjadi kesalahan saat mengambil data dari Supabase.';
+        const hint = /permission|policy|rls/i.test(message)
+          ? ' Pastikan kebijakan RLS mengizinkan operasi SELECT untuk role anon.'
+          : '';
+        showError(`${message}${hint}`);
+        setConnectionStatus('error', 'Gagal terhubung');
+        tableControls.classList.add('hidden');
+        tableControls.classList.remove('flex');
+        tableFooter.classList.add('hidden');
+        tableFooter.classList.remove('flex');
+        summaryText.textContent = 'Gagal memuat data. Periksa Project URL, anon key, dan kebijakan RLS.';
+        renderMessageRow('Tidak dapat menampilkan data. Lihat pesan kesalahan di atas.');
+      } finally {
+        setLoadingState(false);
+      }
+    }
+
+    // Event Listeners
+    toggleConfigBtn.addEventListener('click', () => {
+      const isHidden = configSection.classList.contains('hidden');
+      setConfigVisible(isHidden);
+    });
+
+    toggleKeyVisibilityBtn.addEventListener('click', () => {
+      const isPassword = anonKeyInput.type === 'password';
+      anonKeyInput.type = isPassword ? 'text' : 'password';
+      eyeIcon.innerHTML = isPassword
+        ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-10-7-10-7a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 10 7 10 7a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line>'
+        : '<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle>';
+    });
+
+    configForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const url = urlInput.value.trim();
+      const anonKey = anonKeyInput.value.trim();
+
+      if (!url || !anonKey) {
+        showError('Project URL dan anon key wajib diisi.');
+        return;
+      }
+
+      localStorage.setItem(STORAGE_KEY_URL, url);
+      localStorage.setItem(STORAGE_KEY_ANON_KEY, anonKey);
+      await loadPembayaran(url, anonKey, { collapseOnSuccess: true });
+    });
+
+    refreshBtn.addEventListener('click', async () => {
+      const config = getActiveConfig();
+      if (!config) {
+        setConfigVisible(true);
+        return;
+      }
+      await loadPembayaran(config.url, config.anonKey);
+    });
+
+    resetConfigBtn.addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY_URL);
+      localStorage.removeItem(STORAGE_KEY_ANON_KEY);
+      urlInput.value = '';
+      anonKeyInput.value = '';
+      supabaseClient = null;
+      allRows = [];
+      searchInput.value = '';
+      statusFilter.value = '';
+      hideError();
+      setConnectionStatus('idle', 'Belum terhubung');
+      refreshBtn.classList.add('hidden');
+      tableControls.classList.add('hidden');
+      tableControls.classList.remove('flex');
+      tableFooter.classList.add('hidden');
+      tableFooter.classList.remove('flex');
+      summaryText.textContent = 'Belum ada data yang dimuat.';
+      renderMessageRow('Konfigurasi dihapus. Masukkan Project URL dan anon key di atas untuk menampilkan data pembayaran.');
+      setConfigVisible(true);
+    });
+
+    searchInput.addEventListener('input', renderTable);
+    statusFilter.addEventListener('change', renderTable);
+
+    // Inisialisasi saat halaman dibuka
+    (function init() {
+      const config = getActiveConfig();
+      if (config) {
+        urlInput.value = config.url;
+        anonKeyInput.value = config.anonKey;
+        loadPembayaran(config.url, config.anonKey, { collapseOnSuccess: true });
+      }
+    })();
+  </script>
+</body>
+</html>
