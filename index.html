@@ -181,11 +181,123 @@
           <line x1="12" y1="16" x2="12.01" y2="16"></line>
         </svg>
         <div class="min-w-0 flex-1">
-          <p class="font-medium text-rose-900">Gagal memuat data</p>
+          <p id="error-title" class="font-medium text-rose-900">Gagal memuat data</p>
           <p id="error-message" class="mt-0.5 break-words text-xs text-rose-700"></p>
         </div>
       </div>
     </div>
+
+    <!-- Notifikasi Sukses -->
+    <div
+      id="success-banner"
+      role="status"
+      aria-live="polite"
+      class="mt-6 hidden rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+    >
+      <div class="flex items-start gap-3">
+        <svg class="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10"></circle>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+        <div class="min-w-0 flex-1">
+          <p class="font-medium text-emerald-900">Berhasil disimpan</p>
+          <p id="success-message" class="mt-0.5 break-words text-xs text-emerald-700"></p>
+        </div>
+        <button
+          id="dismiss-success-btn"
+          type="button"
+          aria-label="Tutup notifikasi"
+          class="rounded p-0.5 text-emerald-600 transition hover:bg-emerald-100 hover:text-emerald-800 focus:outline-none"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Form Tambah Data -->
+    <section
+      id="add-section"
+      aria-labelledby="add-heading"
+      class="mt-6 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6"
+    >
+      <div class="flex flex-col gap-0.5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 id="add-heading" class="text-sm font-semibold text-slate-900">
+            Tambah Pembayaran
+          </h2>
+          <p class="mt-0.5 text-xs text-slate-500">
+            Masukkan data baru ke tabel <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-slate-700">pembayaran</code>.
+          </p>
+        </div>
+      </div>
+
+      <form id="add-form" class="mt-4 grid gap-3 sm:grid-cols-2 md:grid-cols-[1fr_180px_140px_auto] md:items-end">
+        <div>
+          <label for="input-nama" class="block text-xs font-medium text-slate-700">
+            Nama
+          </label>
+          <input
+            id="input-nama"
+            name="nama"
+            type="text"
+            required
+            placeholder="Contoh: Budi Santoso"
+            class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+          />
+        </div>
+
+        <div>
+          <label for="input-jumlah" class="block text-xs font-medium text-slate-700">
+            Jumlah
+          </label>
+          <div class="relative mt-1.5">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-xs font-medium text-slate-400">
+              Rp
+            </span>
+            <input
+              id="input-jumlah"
+              name="jumlah"
+              type="number"
+              min="0"
+              step="any"
+              required
+              placeholder="50000"
+              class="block w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm tabular-nums text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="input-status" class="block text-xs font-medium text-slate-700">
+            Status
+          </label>
+          <select
+            id="input-status"
+            name="status"
+            required
+            class="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition focus:border-slate-500 focus:outline-none focus:ring-2 focus:ring-slate-500/20"
+          >
+            <option value="Lunas">Lunas</option>
+            <option value="Belum">Belum</option>
+          </select>
+        </div>
+
+        <button
+          id="add-submit-btn"
+          type="submit"
+          class="inline-flex h-[38px] items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-500/50 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span id="add-submit-text">Simpan</span>
+        </button>
+      </form>
+    </section>
 
     <!-- Area Tabel -->
     <section
@@ -261,7 +373,7 @@
     </section>
 
     <footer class="mt-6 text-center text-xs text-slate-400">
-      Menggunakan <code class="font-mono">@supabase/supabase-js@2</code> &middot; Pastikan Row Level Security (RLS) mengizinkan <code class="font-mono">SELECT</code> pada tabel <code class="font-mono">pembayaran</code>.
+      Menggunakan <code class="font-mono">@supabase/supabase-js@2</code> &middot; Pastikan Row Level Security (RLS) mengizinkan <code class="font-mono">SELECT</code> dan <code class="font-mono">INSERT</code> pada tabel <code class="font-mono">pembayaran</code>.
     </footer>
   </main>
 
@@ -296,7 +408,19 @@
     const connectionText = document.getElementById('connection-text');
 
     const errorBanner = document.getElementById('error-banner');
+    const errorTitle = document.getElementById('error-title');
     const errorMessage = document.getElementById('error-message');
+
+    const successBanner = document.getElementById('success-banner');
+    const successMessage = document.getElementById('success-message');
+    const dismissSuccessBtn = document.getElementById('dismiss-success-btn');
+
+    const addForm = document.getElementById('add-form');
+    const inputNama = document.getElementById('input-nama');
+    const inputJumlah = document.getElementById('input-jumlah');
+    const inputStatus = document.getElementById('input-status');
+    const addSubmitBtn = document.getElementById('add-submit-btn');
+    const addSubmitText = document.getElementById('add-submit-text');
 
     const summaryText = document.getElementById('summary-text');
     const tableControls = document.getElementById('table-controls');
@@ -311,6 +435,8 @@
     let supabaseClient = null;
     let allRows = [];
     let isLoading = false;
+    let isSubmitting = false;
+    let successTimer = null;
 
     const currencyFormatter = new Intl.NumberFormat('id-ID', {
       style: 'currency',
@@ -360,7 +486,8 @@
       }
     }
 
-    function showError(message) {
+    function showError(message, title = 'Gagal memuat data') {
+      errorTitle.textContent = title;
       errorMessage.textContent = message;
       errorBanner.classList.remove('hidden');
     }
@@ -368,6 +495,30 @@
     function hideError() {
       errorBanner.classList.add('hidden');
       errorMessage.textContent = '';
+    }
+
+    function showSuccess(message, autoHideMs = 5000) {
+      if (successTimer) {
+        clearTimeout(successTimer);
+        successTimer = null;
+      }
+      successMessage.textContent = message;
+      successBanner.classList.remove('hidden');
+
+      if (autoHideMs > 0) {
+        successTimer = setTimeout(() => {
+          hideSuccess();
+        }, autoHideMs);
+      }
+    }
+
+    function hideSuccess() {
+      if (successTimer) {
+        clearTimeout(successTimer);
+        successTimer = null;
+      }
+      successBanner.classList.add('hidden');
+      successMessage.textContent = '';
     }
 
     function parseNumericAmount(value) {
@@ -544,13 +695,22 @@
       connectBtn.textContent = loading ? 'Memuat...' : 'Simpan & Muat Data';
     }
 
+    function setSubmittingState(submitting) {
+      isSubmitting = submitting;
+      addSubmitBtn.disabled = submitting;
+      inputNama.disabled = submitting;
+      inputJumlah.disabled = submitting;
+      inputStatus.disabled = submitting;
+      addSubmitText.textContent = submitting ? 'Menyimpan...' : 'Simpan';
+    }
+
     async function loadPembayaran(url, anonKey, { collapseOnSuccess = false } = {}) {
-      if (isLoading) return;
+      if (isLoading) return false;
 
       if (!window.supabase || typeof window.supabase.createClient !== 'function') {
         showError('Library @supabase/supabase-js gagal dimuat dari CDN. Periksa koneksi internet Anda.');
         setConnectionStatus('error', 'CDN gagal');
-        return;
+        return false;
       }
 
       hideError();
@@ -581,12 +741,13 @@
         if (collapseOnSuccess) {
           setConfigVisible(false);
         }
+        return true;
       } catch (err) {
         const message = err?.message || 'Terjadi kesalahan saat mengambil data dari Supabase.';
         const hint = /permission|policy|rls/i.test(message)
           ? ' Pastikan kebijakan RLS mengizinkan operasi SELECT untuk role anon.'
           : '';
-        showError(`${message}${hint}`);
+        showError(`${message}${hint}`, 'Gagal memuat data');
         setConnectionStatus('error', 'Gagal terhubung');
         tableControls.classList.add('hidden');
         tableControls.classList.remove('flex');
@@ -594,6 +755,7 @@
         tableFooter.classList.remove('flex');
         summaryText.textContent = 'Gagal memuat data. Periksa Project URL, anon key, dan kebijakan RLS.';
         renderMessageRow('Tidak dapat menampilkan data. Lihat pesan kesalahan di atas.');
+        return false;
       } finally {
         setLoadingState(false);
       }
@@ -605,6 +767,8 @@
       setConfigVisible(isHidden);
     });
 
+    dismissSuccessBtn.addEventListener('click', hideSuccess);
+
     toggleKeyVisibilityBtn.addEventListener('click', () => {
       const isPassword = anonKeyInput.type === 'password';
       anonKeyInput.type = isPassword ? 'text' : 'password';
@@ -615,17 +779,97 @@
 
     configForm.addEventListener('submit', async (event) => {
       event.preventDefault();
+      hideSuccess();
       const url = urlInput.value.trim();
       const anonKey = anonKeyInput.value.trim();
 
       if (!url || !anonKey) {
-        showError('Project URL dan anon key wajib diisi.');
+        showError('Project URL dan anon key wajib diisi.', 'Konfigurasi belum lengkap');
         return;
       }
 
       localStorage.setItem(STORAGE_KEY_URL, url);
       localStorage.setItem(STORAGE_KEY_ANON_KEY, anonKey);
       await loadPembayaran(url, anonKey, { collapseOnSuccess: true });
+    });
+
+    addForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (isSubmitting) return;
+
+      const config = getActiveConfig();
+      if (!config) {
+        hideSuccess();
+        showError('Hubungkan Project URL dan anon key terlebih dahulu sebelum menambah data.', 'Belum terhubung');
+        setConfigVisible(true);
+        urlInput.focus();
+        return;
+      }
+
+      if (!window.supabase || typeof window.supabase.createClient !== 'function') {
+        hideSuccess();
+        showError('Library @supabase/supabase-js gagal dimuat dari CDN. Periksa koneksi internet Anda.', 'Gagal menyimpan data');
+        return;
+      }
+
+      const nama = inputNama.value.trim();
+      const rawJumlah = inputJumlah.value.trim();
+      const jumlah = Number(rawJumlah);
+      const status = inputStatus.value.trim();
+
+      if (!nama) {
+        hideSuccess();
+        showError('Kolom nama wajib diisi.', 'Data tidak valid');
+        inputNama.focus();
+        return;
+      }
+
+      if (rawJumlah === '' || !Number.isFinite(jumlah) || jumlah < 0) {
+        hideSuccess();
+        showError('Kolom jumlah harus berupa angka 0 atau lebih.', 'Data tidak valid');
+        inputJumlah.focus();
+        return;
+      }
+
+      hideError();
+      hideSuccess();
+      setSubmittingState(true);
+
+      let saved = false;
+      try {
+        if (!supabaseClient) {
+          supabaseClient = window.supabase.createClient(config.url, config.anonKey);
+        }
+
+        const { error } = await supabaseClient
+          .from(TABLE_NAME)
+          .insert([{ nama, jumlah, status }]);
+
+        if (error) {
+          throw error;
+        }
+
+        saved = true;
+        addForm.reset();
+        const refreshed = await loadPembayaran(config.url, config.anonKey);
+
+        if (refreshed) {
+          showSuccess(`Data "${nama}" (${currencyFormatter.format(jumlah)} - ${status}) berhasil disimpan dan tabel telah diperbarui.`);
+        } else {
+          showSuccess(`Data "${nama}" berhasil disimpan, tetapi tabel gagal dimuat ulang otomatis.`);
+        }
+      } catch (err) {
+        const message = err?.message || 'Terjadi kesalahan saat menyimpan data ke Supabase.';
+        const hint = /permission|policy|rls/i.test(message)
+          ? ' Pastikan kebijakan RLS mengizinkan operasi INSERT untuk role anon.'
+          : '';
+        showError(`${message}${hint}`, 'Gagal menyimpan data');
+      } finally {
+        setSubmittingState(false);
+        if (saved) {
+          inputNama.focus();
+        }
+      }
     });
 
     refreshBtn.addEventListener('click', async () => {
@@ -647,6 +891,7 @@
       searchInput.value = '';
       statusFilter.value = '';
       hideError();
+      hideSuccess();
       setConnectionStatus('idle', 'Belum terhubung');
       refreshBtn.classList.add('hidden');
       tableControls.classList.add('hidden');
